@@ -138,7 +138,9 @@ not yet establish a supervised classifier.
 | Speed variation (within-ride CV) | Yes | Weak / confounded | Earlier archive: raw within-ride CV was slightly higher after Rose arrived (~0.49–0.57 vs ~0.39–0.48 moving-only), but distance bins explain much of it (CV rises from ~0.30 for 0–3 km to ~0.63 for 15+ km). Not a clean bike discriminator yet. |
 | Max speed | Planned/partial | Unclear | Needs consistent recorded-GPX extraction and exclusion of GPS spikes; likely overlaps heavily between city and gravel bikes on shared paths. |
 | Heart rate & speed-vs-HR | Yes (72 Strava rides) | Separates effort modes, not bikes cleanly | Speed–HR correlation r=0.70 (R²≈0.49); HR alone separates slow/fast modes slightly better than speed (silhouette 0.60 vs 0.53), but combining both drops to 0.47. Median HR cost differs little between speed clusters; HR adds effort context, not a bike ID by itself. |
-| Cornering speed | Yes (182 recorded Strava rides, 18,894 corners) | Not cleanly | Median corner speed ~6.6 km/h; BBF (5 rides, 173 corners) ~8.6 km/h and corner/average ~0.63, almost identical to the 176-ride unknown group (~0.63). Sample for BBF is tiny. |
+| Cornering speed (labeled subset) | Yes (30 Strava rides; 2,405 corners) | Not cleanly | Median corner speed gravel 13.9 vs Rabeneick 14.2 vs BBF 7.6 km/h (BBF: 5 slow utility rides); corner/approach ratio ~0.84 gravel vs ~0.89 city. At 152 locations used by both gravel and city, paired corner-speed difference median −0.4 km/h (ratio −0.05): no consistent gravel-faster cornering. Route/purpose confounds; corner features help the supervised model mainly through route shape. |
+| Acceleration after stops | Yes (30 Strava rides; 710 stop events) | Not cleanly | Time from standstill to 10 km/h median 6 s gravel vs 5 s city; peak acceleration 2.9 vs 3.6 km/h/s. No evidence that city hub gears accelerate slower; city initial acceleration is if anything slightly quicker, likely trip-purpose/load/traffic-phase confounding. Same-location stop clusters are sparse and mixed (27 shared locations, only 22 comparable). Stops per km is a strong ride-purpose proxy. |
+| Pedal-pause / gear-shift signature | Partial | Not observable yet | GPX has no cadence channel; all 75 Polar FIT files also carry null cadence/power fields. Position-speed dips before 10 km/h after starts occur in 21% of gravel vs 17% of city starts (plateau ≥2 s: 16% vs 8%), not diagnostic; traffic, obstacles and GPS noise produce similar traces in both classes. |
 | Route geometry / lake loops / time-of-day | Partly | Weak-to-moderate context cue | Lake-loop and weekday patterns reflect purpose and schedule; useful as features, but easily confounded with which bike was available. |
 | Terrain/surface (elevation/slope variation) | Planned | Likely useful for gravel vs city | Not yet extracted; related GPS-only surface work suggests slope/direction variation carries surface signal. |
 
@@ -147,8 +149,10 @@ logistic regression with distance/duration/speed/straightness features reached
 about 0.67–0.70 leave-one-out accuracy (AUC 0.79; date-grouped AUC 0.74–0.76).
 Adding corner-speed and elevation features reached about 0.77–0.80
 leave-one-out accuracy (AUC 0.80–0.81) and 0.77 date-grouped accuracy
-(AUC 0.77–0.79). These numbers are unstable with 11 city versus 19 gravel
-rides and deliberately chosen feature sets; heart rate is available for only
+(AUC 0.77–0.79). Adding stop/acceleration features raised leave-one-out to
+0.83 but date-grouped accuracy was only 0.70 (AUC 0.70), consistent with
+purpose-proxy overfitting. These numbers are unstable with 11 city versus 19
+gravel rides and deliberately chosen feature sets; heart rate is available for only
 9 labeled rides (7 labeled Rose HR rides plus 1 Rabeneick and 1 BBF), so HR
 cannot yet be validated. Short/slow Rose rides with children and long/fast
 city rides remain systematic failure cases.
@@ -170,6 +174,9 @@ specific bike was used on every ride is not solved by simple speed thresholds.
 - Small, single-rider archive with seasonal and fitness confounding.
 - Semi-trusted labels and default-bike bias; no large manually verified set.
 - Strava extension has no gear field; intervals.icu gear was not reliable.
+- No cadence or power channel is available in the Strava GPX or the imported
+  Polar FIT files, so hub-gear pedalling pauses and shift signatures cannot be
+  measured directly with the current data.
 - Timeline routes are map-matched from sparse anchors, so their speed and
   cornering statistics are weaker than recorded GPX.
 - 44 Strava rides failed to download as GPX and are missing from the current
@@ -180,8 +187,9 @@ specific bike was used on every ride is not solved by simple speed thresholds.
 
 - Complete a small manual verification set (including Rose rides) and report
   sample counts per bike and source.
-- Add elevation/slope, acceleration and route-context features; compare
-  models and ablations.
+- Expand manual labels (especially city rides with Polar FIT/HR), add
+  route-context and elevation/slope features, and compare models/ablations;
+  collect a cadence/power channel if available to test gear-shift signatures.
 - Rewrite the results as a proper supervised evaluation with uncertainty
   intervals and explicit failure cases.
 - Add citations in a consistent bibliography style and consider whether this
