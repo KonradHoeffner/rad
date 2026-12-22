@@ -17,9 +17,9 @@ change.
 - **2026:** **714 activities, 7,792.4 km overall**: 532 Timeline (529
   `map_matched` / 4,293.0 km, 3 `approximate` / 11.5 km) and 182 recorded
   Strava GPX rides (3,487.9 km; heart-rate metrics from GPX extensions on 72
-  rides). Resolved bikes: 377 rides / 2,997.8 km — Rabeneick 336 rides /
-  2,852.4 km, BBF Vaasa 41 rides / 145.4 km, Rose 0 rides; 337 rides /
-  4,794.6 km have no resolved bike yet.
+  rides). Resolved bikes: 402 rides / 3,774.9 km — Rabeneick 342 rides /
+  2,954.3 km, BBF Vaasa 41 rides / 145.4 km, Rose Backroad 19 rides /
+  675.2 km; 312 rides / 4,017.6 km have no resolved bike yet.
 - **Combined:** 1,255 rides, 13,094.2 km (generated poster locally in
   `reports/video/`, gitignored). Existing local posters show the older
   `12.607 km · 1.202 Fahrten` until rerendered; current archive totals are
@@ -80,8 +80,10 @@ change.
   through 2026-12-09; its wheels were swapped back from BBF on the evening of
   2026-12-09, so it is usable again from 2026-12-10 (`active_until: null`).
 - **Rose Backroad** (gravel): first ride 2026-06-15, active. No automatic rule
-  assigns Rose yet; manual labels or future Strava gear must supply it. The
-  extension export has no gear column, so Rose remains 0 auto-resolved rides.
+  assigns Rose yet; 19 manually confirmed Strava rides (including explicit
+  Strava titles such as `rose`) are assigned `rose` manually as of 2026-12-22.
+  The extension export has no gear column; further labels or a classifier must
+  supply the rest.
 - **BBF Vaasa** (city bike): substitute during the Rabeneick outage from
   2026-10-20 through 2026-12-09. Provisional rule
   `rabeneick-outage-short-bbf` assigns rides ≤ 6 km in that window to BBF;
@@ -248,7 +250,7 @@ result.
       `Strava has no GPX` (exactly 200 were exported; maybe another page/API
       limit or transient failure).
 - [ ] Replace provisional bike rules with manual labels or real gear labels
-      from a complete Strava archive/export; review the 337 unresolved-bike
+      from a complete Strava archive/export; review the 312 unresolved-bike
       rides (especially 2026-10-20..2026-12-09 long rides and post-2026-12-10
       rides).
 - [ ] Update/refresh stale exploratory cluster summaries (several still quote

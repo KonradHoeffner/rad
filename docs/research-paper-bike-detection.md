@@ -86,9 +86,12 @@ Three bicycles are in scope:
 
 ### Semi-trusted labels and default-bike prior
 
-Only a very small set of rides is manually verified. Most labels come from
-availability rules and, where available, Strava gear fields, and should be
-treated as semi-trusted rather than ground truth.
+As of 2026-12-22 there are 30 labeled Strava rides: 19 confirmed Rose
+(including title evidence such as `rose`), 6 Rabeneick (including titles such
+as `abeneick`), and 5 BBF Vaasa rides from the provisional outage rule. The
+remaining 312 rides are unresolved; pre-2026-06-15 Timeline rides are city by
+availability rules, not individually verified. Labels have mixed provenance
+and should be treated as semi-trusted rather than ground truth.
 
 A key observation is an asymmetric labelling prior: a rider is likely to
 leave the default bike selected when using the default bike, and less likely
@@ -139,17 +142,28 @@ not yet establish a supervised classifier.
 | Route geometry / lake loops / time-of-day | Partly | Weak-to-moderate context cue | Lake-loop and weekday patterns reflect purpose and schedule; useful as features, but easily confounded with which bike was available. |
 | Terrain/surface (elevation/slope variation) | Planned | Likely useful for gravel vs city | Not yet extracted; related GPS-only surface work suggests slope/direction variation carries surface signal. |
 
+**Supervised check (30 Strava labels, exploratory):** a standardized
+logistic regression with distance/duration/speed/straightness features reached
+about 0.67–0.70 leave-one-out accuracy (AUC 0.79; date-grouped AUC 0.74–0.76).
+Adding corner-speed and elevation features reached about 0.77–0.80
+leave-one-out accuracy (AUC 0.80–0.81) and 0.77 date-grouped accuracy
+(AUC 0.77–0.79). These numbers are unstable with 11 city versus 19 gravel
+rides and deliberately chosen feature sets; heart rate is available for only
+9 labeled rides (7 labeled Rose HR rides plus 1 Rabeneick and 1 BBF), so HR
+cannot yet be validated. Short/slow Rose rides with children and long/fast
+city rides remain systematic failure cases.
+
 **Preliminary conclusion:** the problem looks **easy for coarse ride-style
 clustering** (short utility vs long/fast leisure; effort modes from HR and
-speed) but **hard for individual-bike identification** with the current data.
-City bikes Rabeneick and BBF Vaasa have similar speed/cornering behaviour and
-mostly short overlapping trips, while label noise and the missing gear column
-in the Strava extension limit supervised separation. Gravel Rose Backroad
-versus city bikes may be more separable using speed/terrain/route features,
-but that hypothesis needs a manually verified Rose sample. Distinguishing
-"easy vs hard" depends on the target: detecting ride purpose is easy;
-identifying which specific bike was used on every ride is a medium-to-hard
-labeling-and-classification problem, not solved by simple speed thresholds.
+speed) but **medium-to-hard for individual-bike identification** with the
+current data. City bikes Rabeneick and BBF Vaasa have similar speed/cornering
+behaviour and mostly short overlapping trips, while label noise and the
+missing gear column in the Strava extension limit supervised separation.
+Gravel Rose Backroad versus city bikes may become more separable with
+cornering/terrain features and more labels, but the current sample is too
+small for confident automatic assignment. Distinguishing "easy vs hard"
+depends on the target: detecting ride purpose is easy; identifying which
+specific bike was used on every ride is not solved by simple speed thresholds.
 
 ## 5. Limitations
 

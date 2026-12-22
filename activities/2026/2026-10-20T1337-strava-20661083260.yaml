@@ -9,8 +9,8 @@ activity_type: Ride
 start: '2026-10-20T13:37:23+02:00'
 end: '2026-10-20T15:44:54+02:00'
 gear: null
-bike: unknown
-bike_source: unknown
+bike: rose
+bike_source: manual
 route:
   file: tracks/2026-10-20T1337-strava-20661083260.gpx
   quality: recorded

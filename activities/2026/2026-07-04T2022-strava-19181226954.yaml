@@ -9,8 +9,8 @@ activity_type: Ride
 start: '2026-07-04T20:22:56+02:00'
 end: '2026-07-04T22:25:44+02:00'
 gear: null
-bike: unknown
-bike_source: unknown
+bike: rabeneick
+bike_source: manual
 route:
   file: tracks/2026-07-04T2022-strava-19181226954.gpx
   quality: recorded
