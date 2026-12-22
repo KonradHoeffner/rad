@@ -9,7 +9,8 @@ change.
 
 - `activities/` and `activities/<year>/tracks/` are the curated source of
   truth: one YAML + GPX per ride. `data/<year>.csv`, `reports/<year>.md`,
-  `reports/plots/`, `reports/clusters/`, `reports/corners/` are reproducible
+  `reports/plots/`, `reports/clusters/`, `reports/corners/`,
+  `reports/surfaces/` are reproducible
   outputs.
 - **2025:** 541 rides, 5,301.8 km, all Google Timeline (`map_matched`, bike
   Rabeneick). Earliest retained Timeline data starts 2025-03-08; first ride is

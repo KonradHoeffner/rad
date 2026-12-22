@@ -361,6 +361,19 @@ braking. The report prints anchor-distance diagnostics and a data-quality
 warning; use `reports/corners/2026-recorded/` for trustworthy cornering-speed
 comparisons on recorded Strava GPX tracks.
 
+### OSM surface enrichment
+
+`./rad surfaces --year 2026 --source strava` sends a distance-downsampled
+(20 m) track to the local Valhalla container's `/trace_attributes` endpoint
+(`costing=bicycle`, `shape_match=map_snap`) and aggregates OSM `surface`
+exposure per ride and per named way. Raw responses are cached under gitignored
+`work/surfaces/`; the tracked run writes
+`reports/surfaces/2026-recorded/{summary.md,surfaces.csv,streets.csv}`. The
+latest run matched 181/182 Strava rides (one Valhalla map-match failure and 7
+matched-length warnings are listed in the report), with 73,320 edge records
+and 518 named ways. Off-paved fractions overlap between labeled gravel and
+city rides; see the report and the research draft for details and caveats.
+
 Manual bike corrections always win over rules and Strava gear:
 
 ```sh
@@ -411,6 +424,8 @@ Manual bike corrections always win over rules and Strava gear:
   report and plot for recorded rides with GPX/FIT heart rate.
 - Corner detection and cornering-speed ratios (`./rad corners`), with Timeline
   timestamp-quality diagnostics.
+- OSM surface enrichment through local Valhalla (`./rad surfaces`) with cached
+  per-ride edge exposures, frequent-way surface mix and CSV/report outputs.
 - GPX validation, consistent activity schema, Markdown/CSV statistics with an
   all-activity overview and resolved per-bike totals.
 - Unit tests with synthetic exports.

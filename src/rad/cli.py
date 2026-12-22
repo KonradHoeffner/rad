@@ -34,6 +34,7 @@ from .routing import refine_timeline
 from .site import build_site
 from .stats import write_stats
 from .strava import import_strava
+from .surfaces import analyze_surfaces
 from .timeline import import_timeline
 from .timeline_edits import enrich_timeline_from_edits
 from .util import default_root
@@ -428,6 +429,42 @@ def _cmd_corners(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_surfaces(args: argparse.Namespace) -> int:
+    result = analyze_surfaces(
+        _repo(args),
+        year=args.year,
+        date_from=args.date_from,
+        date_to=args.date_to,
+        sources=[item.strip() for item in args.sources.split(",")] if args.sources else None,
+        bikes=[item.strip() for item in args.bikes.split(",")] if args.bikes else None,
+        step_m=args.step_m,
+        base_url=args.valhalla_url,
+        costing=args.costing,
+        cache_dir=args.cache_dir,
+        out_dir=args.out,
+        refresh=args.refresh,
+        timeout=args.timeout,
+    )
+    print(
+        f"Activities analysed: {result['activities']}, edges: {result['edges']}, "
+        f"named ways: {result['streets']} (cache hits: {result['cache_hits']})"
+    )
+    for key, group in result["summary"].items():
+        print(
+            f"  {key}: n={group['rides']}, median distance {group['median_distance_km']} km, "
+            f"median speed {group['median_speed_kmh']} km/h, "
+            f"median off-paved {group['median_off_paved_frac']:.3f}"
+        )
+    for warning in result["warnings"][:20]:
+        print(f"  warning: {warning}")
+    if len(result["warnings"]) > 20:
+        print(f"  ... and {len(result['warnings']) - 20} more warnings")
+    print(f"Output: {result['out_dir']}")
+    for path in result["generated"]:
+        print(f"  {path}")
+    return 0
+
+
 def _cmd_plots(args: argparse.Namespace) -> int:
     result = generate_overview_plots(_repo(args), year=args.year, out_dir=args.out)
     print(f"Overview plots for {result['year']}:")
@@ -729,6 +766,28 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--angle-deg", type=float, default=25.0)
     p.add_argument("--out", help="Output directory (default: reports/corners/<year>).")
     p.set_defaults(func=_cmd_corners)
+
+    p = sub.add_parser(
+        "surfaces",
+        help="Map-match recorded rides to Valhalla edges and summarise OSM surface exposure.",
+    )
+    p.add_argument("--year", type=int, default=2026)
+    p.add_argument("--from", dest="date_from", help="First local start date (YYYY-MM-DD).")
+    p.add_argument("--to", dest="date_to", help="Last local start date (YYYY-MM-DD).")
+    p.add_argument("--bike", dest="bikes", help="Comma-separated bike keys to include (default: all).")
+    p.add_argument("--source", dest="sources", help="Comma-separated sources to include (default: all).")
+    p.add_argument("--step-m", type=float, default=20.0,
+                   help="Spatial downsample step for Valhalla shape matching (default: 20 m).")
+    p.add_argument("--valhalla-url", default="http://127.0.0.1:8002",
+                   help="Valhalla base URL (default: http://127.0.0.1:8002).")
+    p.add_argument("--costing", default="bicycle", help="Valhalla costing mode (default: bicycle).")
+    p.add_argument("--cache-dir", help="Cached Valhalla responses (default: work/surfaces).")
+    p.add_argument("--refresh", action="store_true",
+                   help="Ignore matching cache entries and query Valhalla again.")
+    p.add_argument("--timeout", type=float, default=90.0,
+                   help="Valhalla request timeout in seconds (default: 90).")
+    p.add_argument("--out", help="Output directory (default: reports/surfaces/<year>-recorded).")
+    p.set_defaults(func=_cmd_surfaces)
 
     p = sub.add_parser(
         "plots",

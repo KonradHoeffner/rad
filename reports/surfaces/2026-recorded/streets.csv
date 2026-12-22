@@ -1,0 +1,519 @@
+name,total_km,rides,rose_rides,city_rides,paved_pct,compacted_pct,unpaved_pct,unknown_pct,dominant_surface,raw_surfaces
+(unnamed),1260.123,180,19,11,70.81,15.5,13.69,0.0,paved,compacted:195.295|paved:892.274|unpaved:172.554
+Neue Linie,127.707,80,9,3,31.13,63.5,5.37,0.0,compacted,compacted:81.094|paved:39.756|unpaved:6.857
+Lauerscher Weg,110.513,56,10,1,97.09,2.91,0.0,0.0,paved,compacted:3.215|paved:107.298
+Ostuferweg,108.517,45,9,1,100.0,0.0,0.0,0.0,paved,paved:108.517
+Kurt-Eisner-Straße,96.801,65,6,4,100.0,0.0,0.0,0.0,paved,paved:96.801
+Semmelweisstraße,72.497,77,8,5,100.0,0.0,0.0,0.0,paved,paved:72.497
+An der Tabaksmühle,48.961,81,8,4,100.0,0.0,0.0,0.0,paved,paved:48.961
+Riebeckstraße,47.074,93,10,7,100.0,0.0,0.0,0.0,paved,paved:47.074
+Dieskaustraße,44.252,38,7,5,100.0,0.0,0.0,0.0,paved,paved:44.252
+Am Teilungswehr,42.292,56,8,6,100.0,0.0,0.0,0.0,paved,paved:42.292
+Prager Straße,41.485,77,6,4,100.0,0.0,0.0,0.0,paved,paved:41.485
+Richard-Lehmann-Straße,41.4,47,7,2,100.0,0.0,0.0,0.0,paved,paved:41.400
+Kregelstraße,41.011,77,8,2,100.0,0.0,0.0,0.0,paved,paved:41.011
+Holsteinstraße,40.462,86,9,2,100.0,0.0,0.0,0.0,paved,paved:40.462
+Friedhofsweg,39.049,78,9,2,100.0,0.0,0.0,0.0,paved,paved:39.049
+Möbiusstraße,36.7,153,19,8,100.0,0.0,0.0,0.0,paved,paved:36.700
+Oststraße,36.647,56,6,5,100.0,0.0,0.0,0.0,paved,paved:36.647
+Equipagenweg,34.747,45,7,1,100.0,0.0,0.0,0.0,paved,paved:34.747
+Kelchsteinlinie,34.072,32,5,1,100.0,0.0,0.0,0.0,paved,paved:34.072
+Die Linie,33.228,50,6,2,70.11,28.82,1.08,0.0,paved,compacted:9.575|paved:23.295|unpaved:0.358
+Zwickauer Straße,32.892,82,8,3,100.0,0.0,0.0,0.0,paved,paved:32.892
+Kurt-Günther-Straße,32.844,131,16,4,100.0,0.0,0.0,0.0,paved,paved:32.844
+Schleußiger Weg,32.084,65,8,4,100.0,0.0,0.0,0.0,paved,paved:32.084
+Willi-Bredel-Straße,31.314,70,5,4,100.0,0.0,0.0,0.0,paved,paved:31.314
+Lerchenrain,30.882,53,4,1,100.0,0.0,0.0,0.0,paved,paved:30.882
+Raschwitzer Straße,24.68,58,7,2,100.0,0.0,0.0,0.0,paved,paved:24.680
+Hans-Marchwitza-Straße,24.227,89,7,4,100.0,0.0,0.0,0.0,paved,paved:24.227
+Frau-Holle-Weg,21.94,70,5,4,100.0,0.0,0.0,0.0,paved,paved:21.940
+Siegfriedstraße,19.975,56,6,2,100.0,0.0,0.0,0.0,paved,paved:19.975
+Brückenstraße,19.208,25,3,5,100.0,0.0,0.0,0.0,paved,paved:19.208
+Beethovenstraße,18.703,27,3,0,100.0,0.0,0.0,0.0,paved,paved:18.703
+Albersdorfer Straße,18.558,21,2,5,100.0,0.0,0.0,0.0,paved,paved:18.558
+Anton-Bruckner-Allee,17.055,33,3,0,100.0,0.0,0.0,0.0,paved,paved:17.055
+Lauersche Straße,16.169,43,8,0,100.0,0.0,0.0,0.0,paved,paved:16.169
+Wildentensteig,16.02,20,5,0,100.0,0.0,0.0,0.0,paved,paved:16.020
+Kees'scher Park,14.858,41,8,0,100.0,0.0,0.0,0.0,paved,paved:14.858
+Liebigstraße,14.777,21,1,1,100.0,0.0,0.0,0.0,paved,paved:14.777
+Dankwartstraße,14.661,58,6,2,100.0,0.0,0.0,0.0,paved,paved:14.661
+Bornaische Straße,14.245,64,7,2,100.0,0.0,0.0,0.0,paved,paved:14.245
+Lipsiusstraße,13.654,67,7,5,100.0,0.0,0.0,0.0,paved,paved:13.654
+Koburger Straße,12.993,31,5,0,100.0,0.0,0.0,0.0,paved,paved:12.993
+Wildschweinpfad,12.889,38,7,5,100.0,0.0,0.0,0.0,paved,paved:12.889
+Dürrstraße,12.727,51,5,2,100.0,0.0,0.0,0.0,paved,paved:12.727
+Ritter-Pflugk-Straße,11.815,16,4,0,100.0,0.0,0.0,0.0,paved,paved:11.815
+Zum Wildwasser,11.748,5,1,0,100.0,0.0,0.0,0.0,paved,paved:11.748
+Sterntalerweg,10.72,56,5,2,100.0,0.0,0.0,0.0,paved,paved:10.720
+Nonnenweg,10.585,13,2,1,100.0,0.0,0.0,0.0,paved,paved:10.585
+Unterer Uferweg,10.376,5,1,0,20.59,79.41,0.0,0.0,compacted,compacted:8.240|paved:2.136
+Kaninchensteig,10.032,20,2,5,100.0,0.0,0.0,0.0,paved,paved:10.032
+Philipp-Rosenthal-Straße,9.461,82,8,2,100.0,0.0,0.0,0.0,paved,paved:9.461
+Straße des 18. Oktober,9.433,20,1,1,100.0,0.0,0.0,0.0,paved,paved:9.433
+Johannisallee,8.867,30,1,1,100.0,0.0,0.0,0.0,paved,paved:8.867
+An der Märchenwiese,8.445,70,5,4,100.0,0.0,0.0,0.0,paved,paved:8.445
+Zur Göselmündung,8.403,3,1,0,100.0,0.0,0.0,0.0,paved,paved:8.403
+Meusdorfer Straße,8.389,9,2,0,100.0,0.0,0.0,0.0,paved,paved:8.389
+Mühlstraße,8.309,19,1,1,100.0,0.0,0.0,0.0,paved,paved:8.309
+Witzgallstraße,7.391,37,2,2,100.0,0.0,0.0,0.0,paved,paved:7.391
+Fockestraße,7.232,20,0,1,100.0,0.0,0.0,0.0,paved,paved:7.232
+Uferweg,6.813,32,6,4,0.0,0.0,100.0,0.0,unpaved,unpaved:6.813
+Riesaer Straße,6.792,2,1,0,100.0,0.0,0.0,0.0,paved,paved:6.792
+Karl-Siegismund-Straße,6.475,46,2,1,100.0,0.0,0.0,0.0,paved,paved:6.475
+Am Bogen,6.421,18,1,3,100.0,0.0,0.0,0.0,paved,paved:6.421
+Härtelstraße,6.06,35,3,2,100.0,0.0,0.0,0.0,paved,paved:6.060
+Reiskestraße,6.007,29,0,2,100.0,0.0,0.0,0.0,paved,paved:6.007
+Chemnitzer Straße,6.0,4,1,0,100.0,0.0,0.0,0.0,paved,paved:6.000
+Güntzstraße,5.906,8,2,0,100.0,0.0,0.0,0.0,paved,paved:5.906
+Regensburger Straße,5.772,1,1,0,100.0,0.0,0.0,0.0,paved,paved:5.772
+Hirschfelder Straße,5.638,2,2,0,100.0,0.0,0.0,0.0,paved,paved:5.638
+Brandvorwerkstraße,5.145,17,0,0,100.0,0.0,0.0,0.0,paved,paved:5.145
+Hafenstraße,5.124,44,8,1,100.0,0.0,0.0,0.0,paved,paved:5.124
+Leinestraße,5.099,3,1,0,100.0,0.0,0.0,0.0,paved,paved:5.099
+Dresdner Straße,5.08,7,1,0,100.0,0.0,0.0,0.0,paved,paved:5.080
+Brandiser Straße,5.025,2,2,0,100.0,0.0,0.0,0.0,paved,paved:5.025
+Arno-Nitzsche-Straße,5.005,8,2,0,100.0,0.0,0.0,0.0,paved,paved:5.005
+Probstheidaer Straße,4.938,8,0,0,100.0,0.0,0.0,0.0,paved,paved:4.938
+Straße des 17. Juni,4.829,27,3,0,100.0,0.0,0.0,0.0,paved,paved:4.829
+Eythraer Kante,4.243,1,1,0,100.0,0.0,0.0,0.0,paved,paved:4.243
+Connewitzer Straße,4.19,5,0,0,100.0,0.0,0.0,0.0,paved,paved:4.190
+Karl-Tauchnitz-Straße,4.173,32,4,0,100.0,0.0,0.0,0.0,paved,paved:4.173
+Seumestraße,4.13,18,4,1,100.0,0.0,0.0,0.0,paved,paved:4.130
+Triftweg,4.027,70,5,4,100.0,0.0,0.0,0.0,paved,paved:4.027
+Leipziger Straße,4.014,7,3,0,100.0,0.0,0.0,0.0,paved,paved:4.014
+Sommerfelder Straße,3.939,4,2,0,100.0,0.0,0.0,0.0,paved,paved:3.939
+Expressweg,3.825,14,2,0,0.0,100.0,0.0,0.0,compacted,compacted:3.825
+Arthur-Hoffmann-Straße,3.707,6,0,0,100.0,0.0,0.0,0.0,paved,paved:3.707
+Gerhard-Ellrodt-Straße,3.572,7,0,0,100.0,0.0,0.0,0.0,paved,paved:3.572
+Wildwasserkehre,3.562,5,1,0,100.0,0.0,0.0,0.0,paved,paved:3.562
+Sehliser Straße,3.54,3,1,0,100.0,0.0,0.0,0.0,paved,paved:3.540
+Zur Alten Bäckerei,3.36,15,2,3,100.0,0.0,0.0,0.0,paved,paved:3.360
+Karl-Liebknecht-Straße,3.327,6,0,0,100.0,0.0,0.0,0.0,paved,paved:3.327
+Friedrich-Ebert-Straße,3.233,9,1,0,100.0,0.0,0.0,0.0,paved,paved:3.233
+Maßlauer Linie,3.168,1,1,0,0.0,45.77,54.23,0.0,unpaved,compacted:1.450|unpaved:1.718
+Eigenheimstraße,3.156,4,1,0,83.4,0.0,16.6,0.0,paved,paved:2.632|unpaved:0.524
+Dösner Straße,3.101,2,0,0,71.59,28.41,0.0,0.0,paved,compacted:0.881|paved:2.220
+Gundorfer Linie,3.04,1,1,0,0.0,58.68,41.32,0.0,compacted,compacted:1.784|unpaved:1.256
+Martin-Luther-Ring,3.006,15,1,0,100.0,0.0,0.0,0.0,paved,paved:3.006
+Max-Reger-Allee,2.996,10,0,0,100.0,0.0,0.0,0.0,paved,paved:2.996
+Zweinaundorfer Straße,2.963,6,2,0,100.0,0.0,0.0,0.0,paved,paved:2.963
+Hauptstraße,2.937,5,2,0,100.0,0.0,0.0,0.0,paved,paved:2.937
+Alte Messe,2.876,13,0,0,100.0,0.0,0.0,0.0,paved,paved:2.876
+Kirschallee,2.829,8,3,0,64.51,0.0,35.49,0.0,paved,paved:1.825|unpaved:1.004
+Rennbahnweg,2.749,21,1,0,79.27,0.0,20.73,0.0,paved,paved:2.179|unpaved:0.570
+Engelsdorfer Straße,2.649,4,2,0,100.0,0.0,0.0,0.0,paved,paved:2.649
+Johannes-R.-Becher-Straße,2.619,22,1,3,100.0,0.0,0.0,0.0,paved,paved:2.619
+Eilenburger Straße,2.572,13,1,1,100.0,0.0,0.0,0.0,paved,paved:2.572
+Dorfstraße,2.461,4,2,0,100.0,0.0,0.0,0.0,paved,paved:2.461
+Seepromenade,2.434,4,1,0,100.0,0.0,0.0,0.0,paved,paved:2.434
+Pistorisstraße,2.387,3,0,0,100.0,0.0,0.0,0.0,paved,paved:2.387
+Schönbergstraße,2.355,15,3,0,100.0,0.0,0.0,0.0,paved,paved:2.355
+Liechtensteinstraße,2.339,8,0,0,100.0,0.0,0.0,0.0,paved,paved:2.339
+Stötteritzer Straße,2.337,40,2,4,100.0,0.0,0.0,0.0,paved,paved:2.337
+Althener Straße,2.313,3,2,0,100.0,0.0,0.0,0.0,paved,paved:2.313
+Windmühlenstraße,2.235,9,1,0,100.0,0.0,0.0,0.0,paved,paved:2.235
+Prinz-Eugen-Straße,2.221,3,0,0,100.0,0.0,0.0,0.0,paved,paved:2.221
+Schillerstraße,2.089,15,2,0,100.0,0.0,0.0,0.0,paved,paved:2.089
+Kirchweg,2.06,1,1,0,77.43,22.57,0.0,0.0,paved,compacted:0.465|paved:1.595
+Gretelweg,2.055,15,0,2,100.0,0.0,0.0,0.0,paved,paved:2.055
+Cunnersdorfer Straße,2.042,3,1,0,100.0,0.0,0.0,0.0,paved,paved:2.042
+Am Güterring,2.004,3,1,0,100.0,0.0,0.0,0.0,paved,paved:2.004
+Deutscher Platz,1.986,8,0,1,100.0,0.0,0.0,0.0,paved,paved:1.986
+Breite Straße,1.932,5,1,0,100.0,0.0,0.0,0.0,paved,paved:1.932
+Waldstraße,1.927,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.927
+Steinstraße,1.918,21,0,1,100.0,0.0,0.0,0.0,paved,paved:1.918
+Nepperwitzer Weg,1.902,1,1,0,68.35,0.0,31.65,0.0,paved,paved:1.300|unpaved:0.602
+Oberer Uferweg,1.894,1,0,0,100.0,0.0,0.0,0.0,paved,paved:1.894
+Hirschfelder Flur,1.864,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.864
+Rathausstraße,1.863,3,1,0,100.0,0.0,0.0,0.0,paved,paved:1.863
+Albrechtshainer Straße,1.843,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.843
+K 8366,1.839,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.839
+Zum KAP,1.76,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.760
+Böllberger Weg,1.753,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.753
+Paunsdorfer Straße,1.678,3,1,0,100.0,0.0,0.0,0.0,paved,paved:1.678
+Riemannstraße,1.678,4,0,0,100.0,0.0,0.0,0.0,paved,paved:1.678
+Am Sportforum,1.606,1,0,0,100.0,0.0,0.0,0.0,paved,paved:1.606
+Jahnallee,1.567,3,1,0,100.0,0.0,0.0,0.0,paved,paved:1.567
+Kaiserslauterer Straße,1.548,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.548
+Pflaumenallee,1.547,2,1,0,100.0,0.0,0.0,0.0,paved,paved:1.547
+Nimrodstraße,1.53,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.530
+Püchauer Straße,1.507,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.507
+Weg 5,1.494,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.494
+Peterssteinweg,1.44,28,3,0,100.0,0.0,0.0,0.0,paved,paved:1.440
+Petersstraße,1.438,10,1,0,100.0,0.0,0.0,0.0,paved,paved:1.438
+K 8367,1.434,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.434
+Burgplatz,1.43,8,1,0,100.0,0.0,0.0,0.0,paved,paved:1.430
+Sigebandweg,1.395,4,0,0,100.0,0.0,0.0,0.0,paved,paved:1.395
+Johannaparkweg,1.355,4,0,0,0.0,100.0,0.0,0.0,compacted,compacted:1.355
+Marschnerstraße,1.341,2,1,0,100.0,0.0,0.0,0.0,paved,paved:1.341
+Kolonnadenstraße,1.337,7,0,0,100.0,0.0,0.0,0.0,paved,paved:1.337
+Nürnberger Straße,1.331,13,1,0,100.0,0.0,0.0,0.0,paved,paved:1.331
+An der Stadtmühle,1.268,2,1,0,100.0,0.0,0.0,0.0,paved,paved:1.268
+Kurt-Masur-Platz,1.204,6,1,0,100.0,0.0,0.0,0.0,paved,paved:1.204
+Emil-Teich-Straße,1.18,20,5,0,100.0,0.0,0.0,0.0,paved,paved:1.180
+Beuchaer Straße,1.179,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.179
+Dösner Weg,1.173,3,0,0,100.0,0.0,0.0,0.0,paved,paved:1.173
+Otto-Schill-Straße,1.149,5,0,0,100.0,0.0,0.0,0.0,paved,paved:1.149
+Täubchenweg,1.146,4,0,0,100.0,0.0,0.0,0.0,paved,paved:1.146
+Bayrischer Platz,1.124,12,1,0,100.0,0.0,0.0,0.0,paved,paved:1.124
+Markgrafenstraße,1.122,8,1,0,100.0,0.0,0.0,0.0,paved,paved:1.122
+Ostplatz,1.1,17,2,1,100.0,0.0,0.0,0.0,paved,paved:1.100
+Wilhelm-Leuschner-Platz,1.083,7,0,0,100.0,0.0,0.0,0.0,paved,paved:1.083
+Mückenhainer Weg,1.08,1,0,0,100.0,0.0,0.0,0.0,paved,paved:1.080
+Lyoner Straße,1.073,1,0,0,100.0,0.0,0.0,0.0,paved,paved:1.073
+C-Weg,1.049,1,1,0,0.0,0.0,100.0,0.0,unpaved,unpaved:1.049
+Wolfshainer Straße,1.032,3,2,0,100.0,0.0,0.0,0.0,paved,paved:1.032
+Neumarkt,1.022,8,1,0,100.0,0.0,0.0,0.0,paved,paved:1.022
+Hofer Straße,1.015,6,2,0,100.0,0.0,0.0,0.0,paved,paved:1.015
+Zum Förderturm,1.015,1,0,0,100.0,0.0,0.0,0.0,paved,paved:1.015
+Teichstraße,1.007,31,3,2,100.0,0.0,0.0,0.0,paved,paved:1.007
+Jakobspilgerweg,1.005,2,1,0,100.0,0.0,0.0,0.0,paved,paved:1.005
+Merseburger Straße,1.001,1,1,0,100.0,0.0,0.0,0.0,paved,paved:1.001
+Siegfriedplatz,0.993,8,1,0,100.0,0.0,0.0,0.0,paved,paved:0.993
+Hans-Otto-Straße,0.974,4,0,0,100.0,0.0,0.0,0.0,paved,paved:0.974
+Bornaer Chaussee,0.965,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.965
+Robert-Volkmann-Straße,0.96,10,0,1,100.0,0.0,0.0,0.0,paved,paved:0.960
+Viktoriastraße,0.96,6,0,1,100.0,0.0,0.0,0.0,paved,paved:0.960
+Am Wolfswinkel,0.933,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.933
+Seebenischer Straße,0.931,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.931
+Zum Althener Sportplatz,0.927,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.927
+Geithainer Straße,0.925,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.925
+Waldseeweg,0.914,2,0,0,0.0,100.0,0.0,0.0,compacted,compacted:0.914
+Peterskirchhof,0.896,9,1,0,100.0,0.0,0.0,0.0,paved,paved:0.896
+Lützner Straße,0.893,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.893
+Möbiusplatz,0.892,7,0,0,100.0,0.0,0.0,0.0,paved,paved:0.892
+Hans-Weigel-Straße,0.891,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.891
+Markkleeberger Straße,0.885,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.885
+Plagwitzer Weg,0.874,1,1,0,40.39,0.0,59.61,0.0,unpaved,paved:0.353|unpaved:0.521
+Werkstättenstraße,0.868,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.868
+Murmansker Straße,0.855,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.855
+Plovdiver Straße,0.855,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.855
+Theodor-Neubauer-Straße,0.843,4,2,0,100.0,0.0,0.0,0.0,paved,paved:0.843
+Elsterstraße,0.827,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.827
+Weg 8.1,0.806,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.806
+Lößniger Straße,0.791,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.791
+Mühlholzgasse,0.76,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.760
+Kohlenstraße,0.759,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.759
+Eggebrechtstraße,0.758,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.758
+August-Bebel-Straße,0.756,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.756
+Alte Leipziger Straße,0.75,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.750
+Am Alten Flugplatz,0.749,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.749
+Saturnstraße,0.749,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.749
+Mölkauer Straße,0.732,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.732
+Wolfgang-Heinze-Straße,0.714,9,2,0,100.0,0.0,0.0,0.0,paved,paved:0.714
+Mönchereistraße,0.708,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.708
+Wundtstraße,0.685,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.685
+Baalsdorfer Straße,0.68,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.680
+Dorfring,0.678,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.678
+Stünz-Mölkauer Weg,0.674,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.674
+Stammstraße,0.672,7,0,1,100.0,0.0,0.0,0.0,paved,paved:0.672
+Lotterstraße,0.665,5,1,0,100.0,0.0,0.0,0.0,paved,paved:0.665
+Arthur-Winkler-Straße,0.661,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.661
+Mozartstraße,0.66,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.660
+Zugangsweg Kleingarten,0.641,1,1,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.641
+Albert-Ebert-Straße,0.633,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.633
+Paul-Gerhardt-Weg,0.633,7,0,0,0.0,100.0,0.0,0.0,compacted,compacted:0.633
+Ferdinand-Lassalle-Straße,0.625,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.625
+Augustusplatz,0.617,4,1,0,100.0,0.0,0.0,0.0,paved,paved:0.617
+Sachsenbrücke,0.612,9,1,0,100.0,0.0,0.0,0.0,paved,paved:0.612
+Carpzovstraße,0.61,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.610
+Windscheidstraße,0.607,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.607
+An den Äckern,0.605,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.605
+An der Teeplantage,0.603,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.603
+Gosestraße,0.602,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.602
+Shakespearestraße,0.59,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.590
+Tauchaer Weg,0.58,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.580
+Am Sportpark,0.577,1,0,0,66.9,33.1,0.0,0.0,paved,compacted:0.191|paved:0.386
+Laternenweg,0.576,2,0,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.576
+Anna-Kuhnow-Straße,0.574,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.574
+Szendreistraße,0.573,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.573
+Ratsfreischulstraße,0.568,4,0,0,100.0,0.0,0.0,0.0,paved,paved:0.568
+Bootssteig,0.56,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.560
+Watestraße,0.558,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.558
+Grubnitzer Dorfstraße,0.557,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.557
+Eierweg,0.551,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.551
+Dohnaweg,0.546,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.546
+Martinstraße,0.546,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.546
+Gorbitzer Straße,0.537,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.537
+Waldsiedlung,0.529,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.529
+Am Teich,0.528,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.528
+Lobstädter Straße,0.522,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.522
+Schulstraße,0.513,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.513
+Karl-Jungbluth-Straße,0.506,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.506
+K 6520,0.493,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.493
+Rathenaustraße,0.489,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.489
+Bergstraße,0.483,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.483
+Ernst-Schneller-Straße,0.472,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.472
+Zum Leutzscher Holz,0.458,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.458
+Nonnenstraße,0.456,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.456
+Freundschaftsring,0.453,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.453
+Thonberger Straße,0.45,4,2,0,100.0,0.0,0.0,0.0,paved,paved:0.450
+Rosa-Luxemburg-Straße,0.444,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.444
+Parkstraße,0.441,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.441
+Am Wachtelbach,0.438,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.438
+Auenhainer Straße,0.429,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.429
+Zweenfurther Straße,0.42,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.420
+Albert-Schweitzer-Straße,0.415,5,1,0,100.0,0.0,0.0,0.0,paved,paved:0.415
+Greinerweg,0.414,1,0,0,46.86,0.0,53.14,0.0,unpaved,paved:0.194|unpaved:0.220
+Wurzner Straße,0.413,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.413
+Theodor-Heuss-Straße,0.412,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.412
+Amsterdamer Straße,0.41,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.410
+Julius-Krause-Straße,0.41,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.410
+Lilienstraße,0.407,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.407
+Auenstraße,0.403,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.403
+Rosenweg,0.392,2,2,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.392
+Borngasse,0.382,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.382
+Holzhäuser Straße,0.382,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.382
+Kirchberg,0.382,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.382
+Wasserstraße,0.382,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.382
+Heuweg,0.381,3,1,0,87.14,12.86,0.0,0.0,paved,compacted:0.049|paved:0.332
+Gaswerksweg,0.378,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.378
+Schönbachstraße,0.373,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.373
+Münzgasse,0.372,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.372
+Teichgräberstraße,0.372,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.372
+Universitätsstraße,0.371,4,1,0,100.0,0.0,0.0,0.0,paved,paved:0.371
+Querstraße,0.37,4,0,0,100.0,0.0,0.0,0.0,paved,paved:0.370
+Schmetterlingsweg,0.37,2,0,1,100.0,0.0,0.0,0.0,paved,paved:0.370
+Prof.-Andreas-Schubert-Straße,0.368,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.368
+Heilemannstraße,0.366,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.366
+Arndtstraße,0.365,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.365
+Heinrichstraße,0.358,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.358
+Südstadtring,0.344,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.344
+Hardenbergstraße,0.342,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.342
+Dittrichring,0.34,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.340
+Althener Anger,0.332,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.332
+Wiener Straße,0.327,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.327
+Schloßplatz,0.324,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.324
+Tauchaer Straße,0.323,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.323
+Ziegeleiweg,0.318,4,1,0,100.0,0.0,0.0,0.0,paved,paved:0.318
+Ernst-Thälmann-Straße,0.31,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.310
+Cröbernsche Straße,0.308,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.308
+Burgstädter Straße,0.306,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.306
+Georgi-Dimitroff-Straße,0.302,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.302
+Johannisplatz,0.302,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.302
+Lurgensteins Steg,0.3,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.300
+Braustraße,0.299,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.299
+Schönauer Straße,0.297,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.297
+Karl-Friedrich-Straße,0.295,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.295
+Poststraße,0.29,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.290
+Nibelungenring,0.289,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.289
+Perlickstraße,0.289,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.289
+Rehbacher Straße,0.289,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.289
+Ottostraße,0.288,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.288
+Schaltwerk,0.288,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.288
+Zum Waldbad,0.282,1,0,0,59.22,0.0,40.78,0.0,paved,paved:0.167|unpaved:0.115
+Edvard-Grieg-Allee,0.278,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.278
+Thierbacher Straße,0.273,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.273
+Bahnhofstraße,0.272,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.272
+Linnéstraße,0.272,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.272
+Seenallee,0.272,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.272
+Am Ritterschlößchen,0.271,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.271
+Crostewitzer Straße,0.27,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.270
+Göhrenzer Straße,0.27,2,0,1,100.0,0.0,0.0,0.0,paved,paved:0.270
+Kohlgartenstraße,0.266,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.266
+Ernst-Guhr-Straße,0.265,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.265
+Am Grünen Weg,0.263,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.263
+Neue Harth,0.262,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.262
+Friedrich-Dittes-Straße,0.261,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.261
+Nepperwitzer Straße,0.26,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.260
+Grüne Gasse,0.258,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.258
+Kröbelstraße,0.258,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.258
+Rotkäppchenweg,0.253,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.253
+Gartenallee,0.251,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.251
+Gottschalkstraße,0.249,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.249
+Reinhold-Krüger-Straße,0.244,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.244
+Altenbacher Straße,0.241,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.241
+Ingolstädter Straße,0.239,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.239
+Klemmstraße,0.238,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.238
+Schulze-Boysen-Straße,0.235,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.235
+Schloßgasse,0.231,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.231
+Max-Seyfert-Straße,0.23,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.230
+Taurusweg,0.23,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.230
+Hauffweg,0.228,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.228
+Thomaskirchhof,0.228,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.228
+Rüdigerstraße,0.217,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.217
+Borsdorfer Straße,0.213,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.213
+Kohlgartenweg,0.213,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.213
+Pommernstraße,0.212,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.212
+Puschstraße,0.212,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.212
+Hans-Driesch-Straße,0.207,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.207
+Selneckerstraße,0.202,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.202
+Albert-Kuntz-Straße,0.195,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.195
+Mühlweg,0.195,3,2,0,100.0,0.0,0.0,0.0,paved,paved:0.195
+Am Stausee,0.192,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.192
+Grimmaische Straße,0.192,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.192
+Palmstraße,0.191,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.191
+Reichpietschstraße,0.191,4,0,0,100.0,0.0,0.0,0.0,paved,paved:0.191
+Schlegelstraße,0.189,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.189
+Grünewaldstraße,0.188,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.188
+Leisniger Straße,0.188,4,0,1,100.0,0.0,0.0,0.0,paved,paved:0.188
+Dölziger Straße,0.185,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.185
+Dauthestraße,0.184,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.184
+Rigaer Straße,0.184,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.184
+Thomasgasse,0.184,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.184
+Friedrich-List-Straße,0.182,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.182
+Leulitzer Straße,0.182,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.182
+Franz-Etzold-Straße,0.181,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.181
+Sigismundstraße,0.178,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.178
+Kirchstraße,0.177,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.177
+Am Wieseneck,0.175,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.175
+Alte Burghausener Straße,0.174,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.174
+Angerstraße,0.172,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.172
+Kriemhildstraße,0.171,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.171
+Fortunabadstraße,0.169,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.169
+Lilienweg,0.168,1,1,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.168
+Dalienweg,0.163,1,0,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.163
+Hänselweg,0.161,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.161
+Leplaystraße,0.161,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.161
+Max-Beckmann-Straße,0.161,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.161
+Harkortstraße,0.159,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.159
+Birkhahnsteig,0.158,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.158
+Hubertusstraße,0.158,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.158
+Karlsruher Allee,0.157,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.157
+Am Elsterwehr,0.153,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.153
+Biedermannstraße,0.153,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.153
+Naturlehrpfad,0.151,3,1,0,19.21,0.0,80.79,0.0,unpaved,paved:0.029|unpaved:0.122
+Wilhelm-Seyfferth-Straße,0.151,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.151
+Virchowstraße,0.15,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.150
+Gewerbestraße,0.143,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.143
+Paddelsteg,0.141,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.141
+Hasenweg,0.14,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.140
+Oberdorfstraße,0.138,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.138
+Ringstraße,0.135,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.135
+Willy-Brandt-Platz,0.135,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.135
+Hildebrandweg,0.133,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.133
+Schützenstraße,0.131,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.131
+Altböllberg,0.129,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.129
+Kiewer Straße,0.129,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.129
+Wiebelstraße,0.128,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.128
+Salpeterstraße,0.122,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.122
+Littstraße,0.119,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.119
+Am Sportbad,0.118,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.118
+Preußergäßchen,0.115,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.115
+Zehmischstraße,0.114,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.114
+Ahornweg,0.112,2,0,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.112
+Gustav-Esche-Straße,0.111,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.111
+Hohe Straße,0.111,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.111
+Weißenfelser Straße,0.11,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.110
+Blutbuchenallee,0.107,1,0,0,0.0,100.0,0.0,0.0,compacted,compacted:0.107
+Phoenixweg,0.107,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.107
+Sachsenseite,0.107,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.107
+Bauhofstraße,0.106,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.106
+Stünzer Weg,0.103,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.103
+Nahlesteg,0.102,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.102
+Denkmalsblick,0.1,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.100
+Oswaldstraße,0.099,8,0,1,100.0,0.0,0.0,0.0,paved,paved:0.099
+Grimmaischer Platz,0.098,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.098
+Ludwig-Erhard-Straße,0.097,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.097
+Tulpenbaumallee,0.096,1,0,0,0.0,100.0,0.0,0.0,compacted,compacted:0.096
+Zimmerstraße,0.095,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.095
+Kleiner Bogen,0.094,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.094
+Markt,0.094,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.094
+Peterssteg,0.092,3,0,0,0.0,100.0,0.0,0.0,compacted,compacted:0.092
+Reineckeplatz,0.092,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.092
+Wintergartenstraße,0.092,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.092
+Wächterstraße,0.092,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.092
+Milchstraße,0.091,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.091
+Scheibenholzweg,0.091,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.091
+Cläre-Kirstein-Straße,0.09,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.090
+Ernst-Mey-Straße,0.09,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.090
+Schuhmachergäßchen,0.089,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.089
+Fuchshainer Straße,0.088,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.088
+Manetstraße,0.088,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.088
+Ritterstraße,0.088,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.088
+Bernhardstraße,0.086,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.086
+Robert-Koch-Straße,0.086,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.086
+Uranusstraße,0.086,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.086
+Stötteritzer Landstraße,0.085,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.085
+Dorstigstraße,0.084,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.084
+Ernst-Toller-Straße,0.084,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.084
+Reichsstraße,0.084,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.084
+Am Schenkteich,0.083,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.083
+Josephinenstraße,0.079,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.079
+Nikolaikirchhof,0.079,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.079
+Hugo-Licht-Straße,0.078,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.078
+Plaußiger Straße,0.076,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.076
+Roßplatz,0.076,2,1,0,100.0,0.0,0.0,0.0,paved,paved:0.076
+Bruhnsstraße,0.074,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.074
+Stiftsstraße,0.074,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.074
+Lindenallee,0.072,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.072
+Alter Amtshof,0.071,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.071
+Grassistraße,0.069,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.069
+Rudolphstraße,0.069,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.069
+Wachauer Straße,0.068,3,0,0,100.0,0.0,0.0,0.0,paved,paved:0.068
+Zuckelhäuser Straße,0.068,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.068
+Im Dölitzer Holz,0.067,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.067
+Max-Pommer-Straße,0.067,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.067
+Walter-Cramer-Ring,0.067,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.067
+Krokusweg,0.063,1,1,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.063
+Neuseenbrücke,0.063,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.063
+Grimmaischer Steinweg,0.062,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.062
+Kupfergasse,0.062,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.062
+Fliederweg,0.06,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.060
+Friedrich-Engels-Straße,0.06,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.060
+Könneritzbrücke,0.06,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.060
+Margaretha-Rothe-Straße,0.058,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.058
+Ammendorf,0.057,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.057
+Mahlmannstraße,0.057,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.057
+Kilometerweg,0.053,1,0,0,0.0,0.0,100.0,0.0,unpaved,unpaved:0.053
+Magazingasse,0.051,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.051
+Gerichtsweg,0.046,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.046
+Mittelweg,0.046,1,1,0,21.74,78.26,0.0,0.0,compacted,compacted:0.036|paved:0.010
+Anglerstraße,0.044,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.044
+Fröschelstraße,0.044,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.044
+Am Park,0.043,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.043
+Nikolaistraße,0.04,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.040
+Dorotheenplatz,0.039,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.039
+Elsa-Brändström-Straße,0.039,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.039
+Gothische Brücke,0.039,2,0,0,0.0,100.0,0.0,0.0,compacted,compacted:0.039
+Wilhelm-Wundt-Platz,0.038,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.038
+Mozartbrücke,0.036,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.036
+Großer Bogen,0.034,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.034
+Cäcilienstraße,0.033,8,0,1,100.0,0.0,0.0,0.0,paved,paved:0.033
+Brünner Straße,0.031,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.031
+Riesenweg,0.03,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.030
+Grünauer Allee,0.029,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.029
+Paul-List-Straße,0.029,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.029
+Saarländer Straße,0.029,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.029
+Hülsmannstraße,0.026,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.026
+Harnischstraße,0.024,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.024
+Turmweg,0.024,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.024
+Wasserturmweg,0.024,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.024
+Diesterwegstraße,0.023,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.023
+Turnerstraße,0.023,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.023
+Wassertorbrücke,0.023,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.023
+Diamantstraße,0.021,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.021
+Weißdornstraße,0.021,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.021
+Spinnereistraße,0.02,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.020
+Franz-Mohr-Straße,0.019,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.019
+Emilienstraße,0.018,3,1,0,100.0,0.0,0.0,0.0,paved,paved:0.018
+Hersvelder Straße,0.018,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.018
+Körnerweg,0.018,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.018
+Mierendorffstraße,0.018,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.018
+Schirmerstraße,0.018,2,0,0,100.0,0.0,0.0,0.0,paved,paved:0.018
+B 87,0.017,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.017
+Schwägrichenstraße,0.017,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.017
+Luppesteg,0.016,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.016
+Paul-Suhr-Straße,0.015,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.015
+B 2,0.014,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.014
+Gottschedstraße,0.013,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.013
+Nieritzstraße,0.013,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.013
+Schönauer Lachen,0.013,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.013
+Engelmannstraße,0.011,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.011
+Gerte,0.01,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.010
+Hildesheimer Straße,0.01,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.010
+Hans-Sachs-Straße,0.009,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.009
+Schwarze Brücke,0.009,1,0,0,0.0,100.0,0.0,0.0,compacted,compacted:0.009
+Gustav-Bachmann-Straße,0.008,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.008
+Hildebrandstraße,0.008,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.008
+Am Bahndamm,0.007,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.007
+Grenzweg,0.006,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.006
+Könneritzstraße,0.006,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.006
+Pausitzer Straße,0.006,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.006
+Willi-Brundert-Straße,0.006,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.006
+Dörrienstraße,0.005,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.005
+Fabrikstraße,0.005,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.005
+Topasstraße,0.005,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.005
+Zur Elsteraue,0.005,1,1,0,100.0,0.0,0.0,0.0,paved,paved:0.005
+Schlichtingstraße,0.004,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.004
+Weststraße,0.003,1,0,0,100.0,0.0,0.0,0.0,paved,paved:0.003
