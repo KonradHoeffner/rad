@@ -86,12 +86,17 @@ Three bicycles are in scope:
 
 ### Semi-trusted labels and default-bike prior
 
-As of 2026-12-22 there are 30 labeled Strava rides: 19 confirmed Rose
-(including title evidence such as `rose`), 6 Rabeneick (including titles such
-as `abeneick`), and 5 BBF Vaasa rides from the provisional outage rule. The
-remaining 312 rides are unresolved; pre-2026-06-15 Timeline rides are city by
-availability rules, not individually verified. Labels have mixed provenance
-and should be treated as semi-trusted rather than ground truth.
+As of 2026-12-22 there are 32 trusted manual post-2026-06-15 labels: 19
+confirmed Rose (including explicit title evidence such as `rose`) and 13
+Rabeneick/city rides (including titles such as `[Abeneick]`/`abeneick` and
+user-provided labels for 2026-12-20..22; the latter include two Timeline rides).
+The 41 BBF Vaasa rides assigned by the provisional outage rule are **not**
+manually verified. The remaining 305 rides are unresolved; pre-2026-06-15
+Timeline rides are city by availability rules, not individually verified.
+Labels have mixed provenance and should be treated as semi-trusted rather than
+ground truth. The smaller 30-label subset used for the earlier exploratory
+corner/stop/surface tables also treated 5 provisional BBF-rule rides as city
+labels; keep that distinction when comparing results.
 
 A key observation is an asymmetric labelling prior: a rider is likely to
 leave the default bike selected when using the default bike, and less likely
@@ -146,7 +151,7 @@ not yet establish a supervised classifier.
 | Parking/dwell context (shops vs home/garden/work) | Partial (labeled + unlabeled recorded rides) | Soft prior / active-learning cue, not yet evaluated | Rider reports the gravel Rose is kept indoors and rarely left long outdoors at Aldi/REWE or other errands, whereas long outdoor stops away from home, garden, work or painting course tend to mean the city Rabeneick. In the 30 labeled Strava rides there is no long (>10 min) parking dwell at Aldi/REWE; the only long commercial-POI stop is a Rose ride's 7.5 min at a Konsum by the school (school-run context), and the Rose Decathlon ride had only ~1 min gaps at Petersbogen/Go Asia. Several unlabeled rides have 5–15 min dwells within 50 m of Aldi/Petersbogen/Hornbach/HIT/Go Asia, making them good active-learning queries. However, POI proximity ≠ parking (traffic/pickup), exceptions (garden, school, work, painting course) matter, and both bikes stop at the same garden/Cossi locations. Basement-vs-courtyard retrieval is not visible because recorded tracks start at the courtyard. |
 | Terrain/surface (OSM via Valhalla) | Yes (181 recorded Strava rides; 73,320 edges) | Weak / route-mix confounded | Valhalla `trace_attributes` (`bicycle`, `map_snap`, 20 m downsample) produced OSM surface exposure for 181/182 recorded Strava rides (1 map-match failure; 7 matched-length warnings). Median off-paved fraction: gravel 0.152 (n=19), city 0.096 (n=11; Rabeneick 0.190, BBF 0.000), unknown 0.130. Frequent ways are mostly paved, while `Neue Linie` (127.7 km, 80 rides) is 63.5% compacted and `Die Linie` 28.8% compacted; both labeled classes use compacted/unpaved paths. Surface-only logistic model is near chance (LOO accuracy 0.60–0.63, AUC 0.43–0.50); adding surface fractions to the corners/elevation model only slightly raises AUC (0.81–0.83) and lowers LOO/date-grouped accuracy (0.70–0.77 vs 0.77–0.80). Not a clean bike discriminator. |
 
-**Supervised check (30 Strava labels, exploratory):** a standardized
+**Supervised check (earlier 30 Strava labels, exploratory):** a standardized
 logistic regression with distance/duration/speed/straightness features reached
 about 0.67–0.70 leave-one-out accuracy (AUC 0.79; date-grouped AUC 0.74–0.76).
 Adding corner-speed and elevation features reached about 0.77–0.80
@@ -161,6 +166,39 @@ gravel rides and deliberately chosen feature sets; heart rate is available for o
 9 labeled rides (7 labeled Rose HR rides plus 1 Rabeneick and 1 BBF), so HR
 cannot yet be validated. Short/slow Rose rides with children and long/fast
 city rides remain systematic failure cases.
+
+**Current 32-label logistic check and soft attribution:** using the 32
+manually confirmed post-2026-06-15 labels (19 Rose, 13 city) with only
+log-distance, log-duration, average speed and straightness (standardized,
+L2 C=0.2), leave-one-out accuracy is 0.688 (AUC 0.765, log loss 0.540, Brier
+0.182). Month-grouped validation (train on other months, predict held-out
+month) drops to accuracy 0.531, AUC 0.668, log loss 0.634, Brier 0.223,
+showing temporal instability and that the simple features are not reliable for
+individual-bike assignment. The standardized coefficients are positive for
+all four features (log distance 0.464, log duration 0.459, average speed
+0.248, straightness 0.235; intercept 0.491).
+
+To test whether partial probabilities produce more useful overall statistics
+than forcing hard guesses, the report `reports/bike-model/2026.md` assigns
+fractional expected shares: manual/Strava-gear labels are certain (p=1),
+pre-2026-06-15 rides are deterministically Rabeneick, and all remaining
+post-availability rides (305 unknown + 41 provisional BBF-rule rides) receive
+the logistic probabilities. Rose vs city probability is mapped to exact bikes
+by assigning city probability to the city bike active on that date (BBF during
+the 2026-10-20..2026-12-09 outage, otherwise Rabeneick). This yields soft
+2026 totals of 3,131.0 expected km for Rose (150.75 expected rides), 4,197.5 km
+for Rabeneick (501.05) and 463.8 km for BBF (62.21), compared with hard
+resolved totals of 675.2 km Rose, 3,014.9 km Rabeneick and 145.4 km BBF (plus
+3,956.9 km unknown). A conservative "very sure" view at probability threshold
+0.9 includes manual/deterministic labels and only model predictions >=0.9:
+750.95 km Rose, 3,060.6 km city (Rabeneick/BBF) and 3,980.9 km unknown; at
+threshold 0.8 the modeled coverage grows (939.7 km Rose, 335.6 km city, 2,827.1
+km unknown). Because the labels are few and temporal validation is weak,
+these expected shares are uncertainty-weighted estimates for charts, not
+ground truth; high-confidence predictions are sparse and the exact mix is
+sensitive to the small training set. Curated YAML labels remain unchanged.
+The plots `reports/plots/2026/weekday_km_by_bike_probabilistic.png` and
+`weekday_km_by_bike_very_sure.png` show the expected and very-sure views.
 
 **Preliminary conclusion:** the problem looks **easy for coarse ride-style
 clustering** (short utility vs long/fast leisure; effort modes from HR and
@@ -182,6 +220,11 @@ specific bike was used on every ride is not solved by simple speed thresholds.
   bus) differ in load and routine while representing the same city-bike era;
   route/time features can learn logistics instead of bike identity.
 - Semi-trusted labels and default-bike bias; no large manually verified set.
+  The current 32 trusted labels (19 Rose, 13 city) are small, and the
+  probabilistic report's month-grouped AUC (~0.67) is much weaker than
+  leave-one-out (~0.77); treat soft bikes shares as uncertainty estimates, not
+  reliable per-ride identification. The 41 BBF-rule rides are provisional and
+  not manually confirmed.
 - Strava extension has no gear field; intervals.icu gear was not reliable.
 - No cadence or power channel is available in the Strava GPX or the imported
   Polar FIT files, so hub-gear pedalling pauses and shift signatures cannot be

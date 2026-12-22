@@ -5,7 +5,7 @@ import tempfile
 import threading
 import unittest
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -70,6 +70,36 @@ class MapAppTests(unittest.TestCase):
         self.assertGreaterEqual(len(feature["geometry"]["coordinates"]), 2)
         self.assertGreater(one_year["summary"]["heat_points"], 0)
         self.assertEqual(len(one_year["heat"]), one_year["summary"]["heat_points"])
+
+    def test_build_map_data_splits_teleport_into_multilinestring(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(Path(tmp) / "repo")
+            t0 = datetime(2026, 5, 2, 8, 0, tzinfo=timezone.utc)
+            points = [
+                TrackPoint(51.3400, 12.3700, time=t0),
+                TrackPoint(51.3401, 12.3700, time=t0 + timedelta(seconds=10)),
+                TrackPoint(51.3600, 12.3700, time=t0 + timedelta(seconds=20)),
+                TrackPoint(51.3601, 12.3700, time=t0 + timedelta(seconds=30)),
+            ]
+            _write_ride(
+                root,
+                2026,
+                "2026-05-02T0800-strava-1",
+                "2026-05-02T10:00:00+02:00",
+                points,
+            )
+            data = build_map_data(root, year=2026, heat_spacing_m=20.0)
+
+        feature = data["rides"]["features"][0]
+        self.assertEqual(feature["geometry"]["type"], "MultiLineString")
+        self.assertEqual(len(feature["geometry"]["coordinates"]), 2)
+        self.assertTrue(all(len(line) >= 2 for line in feature["geometry"]["coordinates"]))
+        self.assertTrue(
+            all(
+                not (51.341 < point[0] < 51.359)
+                for point in data["heat"]
+            )
+        )
 
     def test_local_server_serves_page_and_map_data(self):
         with tempfile.TemporaryDirectory() as tmp:

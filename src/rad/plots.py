@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+from datetime import date
 from pathlib import Path
 
 from .bikes import load_bikes
@@ -21,6 +22,17 @@ BIKE_COLORS = {
     "rabeneick": "#2e86ab",
     "bbf": "#6a994e",
     "unknown": "#9b9b9b",
+}
+VERY_SURE_ORDER = ["very_sure_rose", "very_sure_city", "unknown"]
+VERY_SURE_LABELS = {
+    "very_sure_rose": "Rose (very sure)",
+    "very_sure_city": "City: Rabeneick/BBF (very sure)",
+    "unknown": "Unknown",
+}
+VERY_SURE_COLORS = {
+    "very_sure_rose": BIKE_COLORS["rose"],
+    "very_sure_city": BIKE_COLORS["rabeneick"],
+    "unknown": BIKE_COLORS["unknown"],
 }
 
 
@@ -82,6 +94,52 @@ def weekday_bike_totals(
         bike = activity.get("bike") or "unknown"
         result[when.weekday()].setdefault(bike, 0.0)
         result[when.weekday()][bike] += _activity_km(activity)
+    return result
+
+
+def weekday_probabilistic_bike_totals(
+    attribution_rows: list[dict],
+    bike_order: list[str],
+    year: int | None = None,
+) -> dict[int, dict[str, float]]:
+    """Expected weekday km per exact bike from fractional probabilities."""
+    result = {
+        weekday: {bike: 0.0 for bike in bike_order} for weekday in range(7)
+    }
+    for row in attribution_rows:
+        date_text = str(row.get("date") or "")
+        if not date_text:
+            continue
+        if year is not None and not date_text.startswith(f"{year}-"):
+            continue
+        weekday = date.fromisoformat(date_text).weekday()
+        distance = float(row.get("distance_km") or 0.0)
+        for bike in bike_order:
+            result[weekday][bike] += (
+                distance * float(row.get(f"p_{bike}") or 0.0)
+            )
+    return result
+
+
+def weekday_very_sure_totals(
+    attribution_rows: list[dict],
+    year: int | None = None,
+) -> dict[int, dict[str, float]]:
+    """Weekday km for very-sure Rose/city and unknown rides."""
+    result = {
+        weekday: {label: 0.0 for label in VERY_SURE_ORDER}
+        for weekday in range(7)
+    }
+    for row in attribution_rows:
+        date_text = str(row.get("date") or "")
+        if not date_text:
+            continue
+        if year is not None and not date_text.startswith(f"{year}-"):
+            continue
+        weekday = date.fromisoformat(date_text).weekday()
+        label = str(row.get("very_sure_label") or "unknown")
+        result[weekday].setdefault(label, 0.0)
+        result[weekday][label] += float(row.get("distance_km") or 0.0)
     return result
 
 
@@ -225,10 +283,95 @@ def generate_overview_plots(
     plt.close(fig)
     generated.append(str(path))
 
+    warnings: list[str] = []
+    soft_weekday = None
+    very_sure_weekday = None
+    probabilistic_summary = None
+    try:
+        from .bike_model import compute_bike_probabilities
+
+        probabilistic = compute_bike_probabilities(root, year)
+        rows = probabilistic["rows"]
+        registered = [bike for bike in bike_order if bike != "unknown"]
+        soft_weekday = weekday_probabilistic_bike_totals(rows, registered, year)
+        active_bikes = [
+            bike for bike in registered
+            if any(soft_weekday[day].get(bike, 0.0) > 0 for day in range(7))
+        ] or registered
+        fig, ax = plt.subplots(figsize=(11, 6.0))
+        width = 0.8 / max(len(active_bikes), 1)
+        for index, bike in enumerate(active_bikes):
+            values = [soft_weekday[day].get(bike, 0.0) for day in range(7)]
+            offset = (index - (len(active_bikes) - 1) / 2.0) * width
+            ax.bar(
+                [day + offset for day in range(7)], values, width=width,
+                color=BIKE_COLORS.get(bike, "#8c6bb1"), label=bike,
+                edgecolor="#333333", linewidth=0.4,
+            )
+        ax.set_xticks(range(7))
+        ax.set_xticklabels(WEEKDAY_LABELS)
+        ax.set_ylabel("Expected distance cycled (km)")
+        ax.set_xlabel("Weekday")
+        ax.set_title(
+            f"{year} — expected distance per bike and weekday "
+            f"(soft probabilities, threshold {probabilistic['threshold']:g})"
+        )
+        ax.grid(axis="y", alpha=0.25)
+        ax.set_axisbelow(True)
+        ax.legend(title="Bike (fractional shares)", fontsize=8)
+        fig.tight_layout()
+        path = out_dir / "weekday_km_by_bike_probabilistic.png"
+        fig.savefig(path, dpi=160)
+        plt.close(fig)
+        generated.append(str(path))
+
+        very_sure_weekday = weekday_very_sure_totals(rows, year)
+        fig, ax = plt.subplots(figsize=(11, 6.0))
+        width = 0.8 / len(VERY_SURE_ORDER)
+        for index, label in enumerate(VERY_SURE_ORDER):
+            values = [
+                very_sure_weekday[day].get(label, 0.0) for day in range(7)
+            ]
+            offset = (index - (len(VERY_SURE_ORDER) - 1) / 2.0) * width
+            ax.bar(
+                [day + offset for day in range(7)], values, width=width,
+                color=VERY_SURE_COLORS[label],
+                label=VERY_SURE_LABELS[label],
+                edgecolor="#333333", linewidth=0.4,
+            )
+        ax.set_xticks(range(7))
+        ax.set_xticklabels(WEEKDAY_LABELS)
+        ax.set_ylabel("Distance cycled (km)")
+        ax.set_xlabel("Weekday")
+        ax.set_title(
+            f"{year} — weekday distance: very sure bikes vs unknown "
+            f"(p ≥ {probabilistic['threshold']:g})"
+        )
+        ax.grid(axis="y", alpha=0.25)
+        ax.set_axisbelow(True)
+        ax.legend(title="Class", fontsize=8)
+        fig.tight_layout()
+        path = out_dir / "weekday_km_by_bike_very_sure.png"
+        fig.savefig(path, dpi=160)
+        plt.close(fig)
+        generated.append(str(path))
+        probabilistic_summary = {
+            "threshold": probabilistic["threshold"],
+            "validation": probabilistic["validation"],
+            "soft_totals": probabilistic["soft_totals"],
+            "very_sure_totals": probabilistic["very_sure_totals"],
+        }
+    except (ImportError, RuntimeError, ValueError) as exc:
+        warnings.append(f"probabilistic bike plots skipped: {exc}")
+
     return {
         "year": year,
         "out_dir": str(out_dir),
         "generated": generated,
         "monthly": monthly,
         "weekday_bike": weekday,
+        "weekday_probabilistic": soft_weekday,
+        "weekday_very_sure": very_sure_weekday,
+        "probabilistic": probabilistic_summary,
+        "warnings": warnings,
     }

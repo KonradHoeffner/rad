@@ -4,6 +4,10 @@ import argparse
 import sys
 from pathlib import Path
 
+from .bike_model import (
+    DEFAULT_CONFIDENCE_THRESHOLD,
+    write_bike_model,
+)
 from .bikes import apply_to_all, load_bikes, set_manual_bike
 from .clusters import (
     DEFAULT_FEATURES,
@@ -20,8 +24,8 @@ from .heatmap_video import (
     DEFAULT_ENCODER,
     DEFAULT_HEAT_SCALE,
     DEFAULT_HEIGHT_KM,
-    DIN_A_SIZES,
     ENCODER_CHOICES,
+    POSTER_ORIENTATIONS,
     generate_heatmap_video,
 )
 from .heartrate import generate_heart_rate_analysis
@@ -470,6 +474,57 @@ def _cmd_plots(args: argparse.Namespace) -> int:
     print(f"Overview plots for {result['year']}:")
     for path in result["generated"]:
         print(f"  {path}")
+    for warning in result.get("warnings", []):
+        print(f"  warning: {warning}", file=sys.stderr)
+    return 0
+
+
+def _cmd_bike_model(args: argparse.Namespace) -> int:
+    root = _repo(args)
+    result = write_bike_model(
+        root,
+        year=args.year,
+        out_dir=args.out,
+        threshold=args.threshold,
+    )
+    config = load_bikes(root)
+    print(f"Probabilistic bike attribution ({args.year}):")
+    print(
+        f"  trusted labels: {result['training_rides']} "
+        f"(Rose {result['training_classes']['rose']}, "
+        f"city {result['training_classes']['city']})"
+    )
+    loo = result["validation"]["leave_one_out"]
+    grouped = result["validation"]["month_grouped"]
+    print(
+        f"  LOO validation: acc={loo['accuracy']:.3f}, AUC={loo['auc']}, "
+        f"log loss={loo['log_loss']:.3f}, Brier={loo['brier']:.3f}"
+    )
+    print(
+        f"  month-grouped validation: acc={grouped['accuracy']:.3f}, "
+        f"AUC={grouped['auc']}, log loss={grouped['log_loss']:.3f}, "
+        f"Brier={grouped['brier']:.3f}"
+    )
+    print("  soft expected totals:")
+    for bike in config.bikes:
+        bucket = result["soft_totals"].get(bike)
+        if not bucket:
+            continue
+        print(
+            f"    {bike}: {bucket['expected_rides']:.2f} rides, "
+            f"{bucket['expected_km']:.1f} km"
+        )
+    print(f"  confidence threshold: {result['threshold']:g}")
+    for key, label in (
+        ("very_sure_rose", "very sure rose"),
+        ("very_sure_city", "very sure city"),
+        ("unknown", "unknown"),
+    ):
+        bucket = result["very_sure_totals"].get(key)
+        if bucket:
+            print(f"    {label}: {bucket['rides']} rides, {bucket['km']:.1f} km")
+    print(f"  report: {result['report_path']}")
+    print(f"  csv:    {result['csv_path']}")
     return 0
 
 
@@ -508,14 +563,13 @@ def _cmd_video(args: argparse.Namespace) -> int:
         poster_path=args.poster,
         poster_width=args.poster_width,
         poster_height=args.poster_height,
-        poster_size=args.poster_size,
+        poster_orientation=args.poster_orientation,
         poster_only=args.poster_only,
         progress_callback=lambda message: print(message, file=sys.stderr),
     )
     if result.get("poster_only"):
         print(
-            f"Heatmap poster ({result['label']}, {result['start_date']} to {result['end_date']}): "
-            f"{result['poster_width']}x{result['poster_height']} (zoom {result['poster_zoom']})"
+            f"Heatmap posters ({result['label']}, {result['start_date']} to {result['end_date']}):"
         )
     else:
         print(
@@ -528,10 +582,11 @@ def _cmd_video(args: argparse.Namespace) -> int:
     print(f"  half-life: {result['half_life_days']:g} days")
     if result.get("output"):
         print(f"  video:  {result['output']}")
-    print(
-        f"  poster: {result['poster']} "
-        f"({result['poster_width']}x{result['poster_height']}, zoom {result['poster_zoom']})"
-    )
+    for poster in result["posters"]:
+        print(
+            f"  poster ({poster['orientation']}): {poster['path']} "
+            f"({poster['width']}x{poster['height']}, zoom {poster['zoom']})"
+        )
     return 0
 
 
@@ -688,6 +743,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--year", type=int, default=2026)
     p.add_argument("--no-write", action="store_true", help="Print summary without writing files.")
     p.set_defaults(func=_cmd_stats)
+
+    p = sub.add_parser(
+        "bike-model",
+        help="Estimate fractional Rose/city bike probabilities, soft totals and very-sure categories (optional analysis extras).",
+    )
+    p.add_argument("--year", type=int, default=2026)
+    p.add_argument(
+        "--threshold",
+        type=float,
+        default=DEFAULT_CONFIDENCE_THRESHOLD,
+        help="Model-probability threshold for very-sure categories (default: 0.9).",
+    )
+    p.add_argument("--out", help="Output directory (default: reports/bike-model).")
+    p.set_defaults(func=_cmd_bike_model)
 
     p = sub.add_parser("map", help="Serve a local interactive heatmap of recorded rides.")
     p.add_argument("--year", type=int, default=None,
@@ -848,19 +917,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--poster",
-        help="Poster path (default: reports/video/<year-or-range>-leipzig-heatmap-poster[-A0].jpg; .jpg/.png/.webp supported).",
+        help="Poster path (default: reports/video/<year-or-range>-leipzig-heatmap-poster[-portrait].jpg; .jpg/.png/.webp supported).",
     )
     p.add_argument(
-        "--poster-size", choices=DIN_A_SIZES, default=None,
-        help="Landscape German DIN A poster preset at 300 DPI (A0/A1/A2/A3/A4); default is 16K 16:9.",
+        "--poster-orientation", choices=POSTER_ORIENTATIONS, default="both",
+        help="Poster orientation: landscape, portrait, or both (default: both).",
     )
     p.add_argument(
         "--poster-width", type=int, default=None,
-        help="Poster width in pixels (default: 16K long edge, e.g. 15360x8640 for 16:9).",
+        help="Poster width in pixels for one orientation (default: 15360 landscape / 10861 portrait).",
     )
     p.add_argument(
         "--poster-height", type=int, default=None,
-        help="Poster height in pixels (default: preserves aspect at 16K long edge).",
+        help="Poster height in pixels for one orientation (default: 10861 landscape / 15360 portrait).",
     )
     p.add_argument(
         "--poster-only", action="store_true",

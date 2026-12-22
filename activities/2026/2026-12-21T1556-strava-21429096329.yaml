@@ -9,8 +9,8 @@ activity_type: Ride
 start: '2026-12-21T15:56:05+01:00'
 end: '2026-12-21T16:26:54+01:00'
 gear: null
-bike: unknown
-bike_source: unknown
+bike: rabeneick
+bike_source: manual
 route:
   file: tracks/2026-12-21T1556-strava-21429096329.gpx
   quality: recorded

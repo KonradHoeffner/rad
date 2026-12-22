@@ -53,6 +53,60 @@ def track_distance_m(points: list[TrackPoint]) -> float:
     )
 
 
+def split_track_segments(
+    points: list[TrackPoint],
+    *,
+    max_speed_kmh: float = 100.0,
+    max_jump_m: float = 500.0,
+    max_gap_s: float = 120.0,
+    min_gap_jump_m: float = 40.0,
+) -> list[list[TrackPoint]]:
+    """Split a track at GPS/recording discontinuities.
+
+    Multi-day recordings and broken exports can contain straight jumps between
+    unrelated positions. Drawing or interpolating those edges produces route
+    lines through buildings. An edge is cut when it is longer than
+    ``max_jump_m``, goes backwards in time, exceeds ``max_speed_kmh``, jumps
+    more than ``min_gap_jump_m`` at a zero or long (> ``max_gap_s``) time gap.
+    Distance-only jumps are still detected when points have no usable
+    timestamps (e.g. Timeline GPX).
+    """
+    if not points:
+        return []
+
+    times = [getattr(point, "time", None) for point in points]
+    timing_usable = any(
+        a is not None and b is not None and b != a
+        for a, b in zip(times, times[1:])
+    )
+
+    runs: list[list[TrackPoint]] = [[points[0]]]
+    for index in range(1, len(points)):
+        a = points[index - 1]
+        b = points[index]
+        distance = haversine_m(a.lat, a.lon, b.lat, b.lon)
+        cut = distance > max_jump_m
+        if not cut and timing_usable:
+            ta = times[index - 1]
+            tb = times[index]
+            if ta is not None and tb is not None:
+                dt = (tb - ta).total_seconds()
+                if dt < 0:
+                    cut = True
+                elif dt == 0:
+                    cut = distance > min_gap_jump_m
+                else:
+                    cut = (
+                        distance / dt * 3.6 > max_speed_kmh
+                        or (dt > max_gap_s and distance > min_gap_jump_m)
+                    )
+        if cut:
+            runs.append([b])
+        else:
+            runs[-1].append(b)
+    return runs
+
+
 def elevation_gain_m(points: list[TrackPoint], noise_m: float = 1.0) -> float | None:
     eles = [p.ele for p in points if p.ele is not None]
     if len(eles) < 2:

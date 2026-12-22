@@ -1,0 +1,715 @@
+id,date,source,name,distance_km,bike,bike_source,assigned_by,p_rose,p_city,p_rabeneick,p_bbf,very_sure_label
+2026-01-02T1201-timeline-106b8b94f3,2026-01-02,timeline,,11.25,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-02T1334-timeline-b119da3561,2026-01-02,timeline,,5.596,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-03T1102-timeline-46b744a6d4,2026-01-03,timeline,,37.935,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-03T2219-timeline-0256e54bb9,2026-01-03,timeline,,13.151,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-04T1312-timeline-953e35eb3b,2026-01-04,timeline,,3.865,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-04T1603-timeline-d815032e58,2026-01-04,timeline,,3.841,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-05T0834-timeline-08bf2c9c41,2026-01-05,timeline,,8.495,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-05T1054-timeline-40e60cfaf1,2026-01-05,timeline,,0.299,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-06T1530-timeline-e4b5603b5b,2026-01-06,timeline,,16.339,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-07T0948-timeline-c7bce88026,2026-01-07,timeline,,2.871,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-07T1259-timeline-281127d9a2,2026-01-07,timeline,,0.923,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-07T1622-timeline-600997d1b8,2026-01-07,timeline,,2.5,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-08T1250-timeline-bd1f276fc9,2026-01-08,timeline,,2.855,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-08T1725-timeline-d07911f0bf,2026-01-08,timeline,,3.084,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-13T1540-timeline-d149039304,2026-01-13,timeline,,13.271,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-14T0728-timeline-d61a161b93,2026-01-14,timeline,,9.654,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-14T1916-timeline-e7ae967329,2026-01-14,timeline,,2.931,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-15T0724-timeline-49445eb2ba,2026-01-15,timeline,,13.669,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-15T1558-timeline-48942a2c1c,2026-01-15,timeline,,7.027,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-16T1359-timeline-4fe370add7,2026-01-16,timeline,,2.353,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-16T1457-timeline-d0d8bfff5a,2026-01-16,timeline,,2.263,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-16T1618-timeline-e9e13e3bb8,2026-01-16,timeline,,0.983,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-16T1651-timeline-89d28df8e6,2026-01-16,timeline,,0.489,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-17T1348-timeline-73db0a1436,2026-01-17,timeline,,14.723,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-18T1313-timeline-b7899f4e32,2026-01-18,timeline,,7.949,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-19T0736-timeline-d32ff94a76,2026-01-19,timeline,,14.484,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-19T1552-timeline-ad10ce0bf9,2026-01-19,timeline,,2.854,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-20T0735-timeline-286a068160,2026-01-20,timeline,,16.003,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-20T1253-timeline-f3746d1f63,2026-01-20,timeline,,2.842,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-21T0740-timeline-36d6c639a7,2026-01-21,timeline,,22.526,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-21T1442-timeline-8670f52d38,2026-01-21,timeline,,0.515,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-21T1845-timeline-34e68a92cd,2026-01-21,timeline,,3.649,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-22T1037-timeline-004cead66c,2026-01-22,timeline,,2.763,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-22T1529-timeline-3d6db90546,2026-01-22,timeline,,2.841,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-22T1805-timeline-e9de4a8850,2026-01-22,timeline,,5.784,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-22T2304-timeline-43b671106c,2026-01-22,timeline,,7.182,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-23T1506-timeline-6110bc4524,2026-01-23,timeline,,5.971,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-23T1604-timeline-ef5e7c31cc,2026-01-23,timeline,,0.601,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-23T1659-timeline-ebec07229c,2026-01-23,timeline,,4.453,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-26T1536-timeline-7d5027dfed,2026-01-26,timeline,,4.465,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-26T1640-timeline-6f7036e9aa,2026-01-26,timeline,,3.808,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-27T1405-timeline-7be423e168,2026-01-27,timeline,,2.877,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-27T1617-timeline-25ec4a03ad,2026-01-27,timeline,,2.877,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-28T0715-timeline-a890ba4c0e,2026-01-28,timeline,,8.134,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-28T1537-timeline-bb76c7f45b,2026-01-28,timeline,,6.043,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-29T1543-timeline-fadeadf066,2026-01-29,timeline,,10.197,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-30T1058-timeline-23eed86260,2026-01-30,timeline,,2.907,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-01-30T1400-timeline-588d70381c,2026-01-30,timeline,,2.928,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-01T1329-timeline-a2cab84610,2026-02-01,timeline,,5.019,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-01T1814-timeline-8a647aacf6,2026-02-01,timeline,,3.72,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-02T1535-timeline-400b945645,2026-02-02,timeline,,10.977,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-02T1743-timeline-d5959ea13f,2026-02-02,timeline,,3.407,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-04T1803-timeline-ff4de79263,2026-02-04,timeline,,15.035,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-04T2252-timeline-f1368bd003,2026-02-04,timeline,,12.856,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-05T1135-timeline-ea85b9d3aa,2026-02-05,timeline,,2.806,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-05T1513-timeline-91d45fb07e,2026-02-05,timeline,,0.413,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-05T1521-timeline-d5ac3f0340,2026-02-05,timeline,,7.079,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-05T1624-timeline-5e9f1496e6,2026-02-05,timeline,,1.96,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-06T1044-timeline-7657385fc7,2026-02-06,timeline,,3.811,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-06T1540-timeline-65e0356bef,2026-02-06,timeline,,5.542,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-06T1753-timeline-2780662a5f,2026-02-06,timeline,,7.676,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-07T1506-timeline-6d95f559ac,2026-02-07,timeline,,3.875,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-07T2322-timeline-8f0f561062,2026-02-07,timeline,,3.879,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-08T0905-timeline-127de0cbd9,2026-02-08,timeline,,3.825,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-09T1432-timeline-87e6cde2fc,2026-02-09,timeline,,1.221,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-11T1009-timeline-e37ddf027f,2026-02-11,timeline,,0.465,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-13T0955-timeline-2872f3d39d,2026-02-13,timeline,,13.425,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-13T1803-timeline-c77c792b6f,2026-02-13,timeline,,15.019,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-14T1222-timeline-bbd77ad763,2026-02-14,timeline,,3.978,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-14T1745-timeline-e97647b7c6,2026-02-14,timeline,,3.954,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-15T0928-timeline-d2d1216105,2026-02-15,timeline,,15.009,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-15T1654-timeline-775bfdbeb9,2026-02-15,timeline,,4.354,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-15T2337-timeline-b712bf315f,2026-02-15,timeline,,4.095,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-16T0834-timeline-8892bb05e9,2026-02-16,timeline,,4.035,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-16T1316-timeline-26064db4bd,2026-02-16,timeline,,4.256,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-17T1043-timeline-6b55b14d8e,2026-02-17,timeline,,2.763,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-17T1909-timeline-75c5bd7a87,2026-02-17,timeline,,3.039,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-18T0934-timeline-a6b34a3617,2026-02-18,timeline,,25.502,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-18T1716-timeline-637561cc47,2026-02-18,timeline,,2.981,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-18T1903-timeline-e513d1bbde,2026-02-18,timeline,,3.296,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-19T1025-timeline-1ec8bfff54,2026-02-19,timeline,,2.93,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-19T1329-timeline-6783d49ad3,2026-02-19,timeline,,4.032,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-20T1002-timeline-122d140c8c,2026-02-20,timeline,,3.415,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-20T1324-timeline-2926a2f0fd,2026-02-20,timeline,,3.238,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-20T1524-timeline-43c9787df0,2026-02-20,timeline,,2.772,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-20T1807-timeline-705b54d3a6,2026-02-20,timeline,,3.855,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-21T0612-timeline-edd91c4540,2026-02-21,timeline,,3.168,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-21T2101-timeline-5c6ce2890a,2026-02-21,timeline,,3.089,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-23T0729-timeline-54ac55ef0f,2026-02-23,timeline,,1.757,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-23T0758-timeline-5c2425c8f4,2026-02-23,timeline,,22.753,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-23T1311-timeline-f824055dc6,2026-02-23,timeline,,3.323,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-24T0708-timeline-c47ab6c6c7,2026-02-24,timeline,,17.164,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-24T1431-timeline-21fdc0ee01,2026-02-24,timeline,,17.821,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-24T1600-timeline-29de87c73b,2026-02-24,timeline,,0.719,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-24T1710-timeline-7d675a4359,2026-02-24,timeline,,3.833,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-25T0729-timeline-161a85751d,2026-02-25,timeline,,2.003,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-25T0814-timeline-a20046e768,2026-02-25,timeline,,7.145,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-25T1546-timeline-24414faf84,2026-02-25,timeline,,12.406,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-27T0729-timeline-e53b833d5e,2026-02-27,timeline,,18.296,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-27T1542-timeline-897e8fab4e,2026-02-27,timeline,,7.977,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-27T1826-timeline-b04b9d5e30,2026-02-27,timeline,,6.412,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-02-28T0911-timeline-f7ec9fd5a1,2026-02-28,timeline,,8.387,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-01T1411-timeline-cb49e4c829,2026-03-01,timeline,,10.174,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-01T1815-timeline-e2c9183c00,2026-03-01,timeline,,12.628,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-02T0731-timeline-882759d9eb,2026-03-02,timeline,,14.791,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-02T1508-timeline-c80270f761,2026-03-02,timeline,,11.537,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-03T0729-timeline-6de61dfb19,2026-03-03,timeline,,18.46,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-03T1406-timeline-b2ca95e267,2026-03-03,timeline,,19.705,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-03T1556-timeline-b7fabfd050,2026-03-03,timeline,,9.831,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-04T1105-timeline-2374cf2340,2026-03-04,timeline,,3.224,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-04T1456-timeline-33122c0bb0,2026-03-04,timeline,,3.206,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-05T0949-timeline-ee2b0c95e3,2026-03-05,timeline,,9.096,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-05T1539-timeline-9efce09f26,2026-03-05,timeline,,16.511,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-06T0734-timeline-0da5118d48,2026-03-06,timeline,,1.795,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-06T0807-timeline-019d836385,2026-03-06,timeline,,7.408,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-06T1113-timeline-e6833ccc23,2026-03-06,timeline,,4.565,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-06T1655-timeline-b4a55f596d,2026-03-06,timeline,,3.988,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-07T1554-timeline-d173b7ca23,2026-03-07,timeline,,8.475,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-07T1956-timeline-822bdaec22,2026-03-07,timeline,,6.841,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-09T1542-timeline-c2617e28b3,2026-03-09,timeline,,13.892,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-09T1717-timeline-a89e9409c7,2026-03-09,timeline,,3.168,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-10T0729-timeline-3e9772bf05,2026-03-10,timeline,,22.099,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-10T1410-timeline-f16685e425,2026-03-10,timeline,,32.675,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-11T0732-timeline-df0fb731d1,2026-03-11,timeline,,17.354,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-11T1419-timeline-02beedbd78,2026-03-11,timeline,,2.793,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-11T1627-timeline-f0a110bc4c,2026-03-11,timeline,,1.395,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-12T1534-timeline-f165a3d1ef,2026-03-12,timeline,,4.48,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-12T1656-timeline-ea57962b79,2026-03-12,timeline,,4.547,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-13T0729-timeline-2e0c938d9e,2026-03-13,timeline,,16.108,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-13T1445-timeline-0af37576ed,2026-03-13,timeline,,9.424,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-13T1553-timeline-bb4d252b4d,2026-03-13,timeline,,3.227,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-14T0856-timeline-f7cb574cf5,2026-03-14,timeline,,4.038,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-14T1104-timeline-80eaddcd1e,2026-03-14,timeline,,3.942,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-14T1214-timeline-7cfde93d34,2026-03-14,timeline,,4.605,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-14T1428-timeline-f149bc471c,2026-03-14,timeline,,12.88,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-14T1753-timeline-c3e7b4575a,2026-03-14,timeline,,11.586,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-15T1422-timeline-0b29d6da2d,2026-03-15,timeline,,7.777,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-16T0039-timeline-fbee538f8c,2026-03-16,timeline,,4.255,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-16T1802-timeline-b0cd80dd3a,2026-03-16,timeline,,4.472,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-16T1948-timeline-ddd3f620ec,2026-03-16,timeline,,4.15,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-17T0728-timeline-a28d3727b6,2026-03-17,timeline,,20.846,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-17T1327-timeline-0217eb6c80,2026-03-17,timeline,,22.04,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-17T2106-timeline-bc230d12ec,2026-03-17,timeline,,4.204,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-18T0926-timeline-0b49ff82d0,2026-03-18,timeline,,8.843,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-18T1128-timeline-2ebe8c15fe,2026-03-18,timeline,,7.075,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-18T1532-timeline-9d08a37696,2026-03-18,timeline,,14.958,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-19T1153-timeline-56514f3a03,2026-03-19,timeline,,3.542,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-19T1303-timeline-9ac2d2f844,2026-03-19,timeline,,2.532,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-20T0820-timeline-604b27d2b4,2026-03-20,timeline,,2.893,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-20T1312-timeline-20a094f088,2026-03-20,timeline,,2.872,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-21T0947-timeline-f36d32a8c4,2026-03-21,timeline,,16.467,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-22T1058-timeline-1fe94a51aa,2026-03-22,timeline,,18.651,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-22T1629-timeline-1cc6f39cce,2026-03-22,timeline,,3.88,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-22T2344-timeline-ea00bb9c55,2026-03-22,timeline,,4.068,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-23T1008-timeline-ed45e39527,2026-03-23,timeline,,15.925,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-23T1526-timeline-9c52278562,2026-03-23,timeline,,15.181,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-23T1802-timeline-5cb5467cf1,2026-03-23,timeline,,3.734,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-24T1642-timeline-91f1d81d8d,2026-03-24,timeline,,4.456,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-25T0846-timeline-7f3f186127,2026-03-25,timeline,,3.329,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-25T1405-timeline-dde4fac917,2026-03-25,timeline,,16.374,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-26T0739-timeline-2bf1fb4c36,2026-03-26,timeline,,14.902,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-26T1421-timeline-0aa9e2ad0f,2026-03-26,timeline,,9.181,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-26T1619-timeline-c0d30fe4bd,2026-03-26,timeline,,4.771,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-27T0729-timeline-11c1045220,2026-03-27,timeline,,17.73,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-27T1149-timeline-e34214a0fb,2026-03-27,timeline,,5.088,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-30T0957-timeline-ddd5df7ec0,2026-03-30,timeline,,2.869,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-31T1230-timeline-5ef64c98e7,2026-03-31,timeline,,3.3,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-03-31T1817-timeline-acddbfaa0c,2026-03-31,timeline,,6.678,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-01T0849-timeline-acdf416bfc,2026-04-01,timeline,,3.303,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-01T1433-timeline-afc8552465,2026-04-01,timeline,,5.316,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-02T1035-timeline-7b810da133,2026-04-02,timeline,,14.509,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-02T1648-timeline-792f6fc745,2026-04-02,timeline,,14.621,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-03T1442-timeline-21eb5e985f,2026-04-03,timeline,,9.008,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-03T1710-timeline-b9527aff5d,2026-04-03,timeline,,1.585,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-03T2015-timeline-5e7a26320b,2026-04-03,timeline,,1.447,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-05T1323-timeline-5507f6968d,2026-04-05,timeline,,4.509,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-05T1521-timeline-8f691c5b75,2026-04-05,timeline,,2.174,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-05T1944-timeline-0b6093c22f,2026-04-05,timeline,,11.381,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-06T1756-timeline-b1d5ed05ac,2026-04-06,timeline,,21.024,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-08T0906-timeline-6fae066578,2026-04-08,timeline,,3.051,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-08T1345-timeline-228b165751,2026-04-08,timeline,,3.399,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-08T1603-timeline-8b23dce4f2,2026-04-08,timeline,,2.294,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-08T1709-timeline-86917bbb3d,2026-04-08,timeline,,2.177,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-08T1809-timeline-aba375ec97,2026-04-08,timeline,,1.564,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-09T0931-timeline-2c78efb541,2026-04-09,timeline,,2.704,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-09T1428-timeline-a13d81ac72,2026-04-09,timeline,,1.822,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-09T1819-timeline-670445e3bc,2026-04-09,timeline,,4.976,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-10T1032-timeline-1b64c823d7,2026-04-10,timeline,,2.903,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-10T1515-timeline-0e24cb3d24,2026-04-10,timeline,,2.896,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-11T1409-timeline-4d86178078,2026-04-11,timeline,,7.276,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-11T2044-timeline-95bcea8f96,2026-04-11,timeline,,5.423,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-12T1046-timeline-1a2f06986c,2026-04-12,timeline,,16.077,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-12T1319-timeline-6e52c69935,2026-04-12,timeline,,4.123,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-12T1600-timeline-831b9d9b26,2026-04-12,timeline,,0.081,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-12T1627-timeline-19e00978ad,2026-04-12,timeline,,3.614,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-13T1655-timeline-34d825cd82,2026-04-13,timeline,,6.826,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-14T1450-timeline-43886348a9,2026-04-14,timeline,,7.403,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-14T1552-timeline-1ca640e453,2026-04-14,timeline,,0.756,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-14T1718-timeline-c1fbc140d7,2026-04-14,timeline,,4.685,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-15T0733-timeline-59657de1d7,2026-04-15,timeline,,14.073,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-15T1526-timeline-16203461c2,2026-04-15,timeline,,17.395,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-15T1723-timeline-a6864b9a87,2026-04-15,timeline,,0.816,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-16T0724-timeline-73abf8f595,2026-04-16,timeline,,1.74,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-16T0759-timeline-d15cf30d26,2026-04-16,timeline,,17.803,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-16T1454-timeline-b4c8fc9957,2026-04-16,timeline,,10.424,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-16T1657-timeline-b0bfde913e,2026-04-16,timeline,,6.523,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-18T1300-timeline-f240612a36,2026-04-18,timeline,,13.533,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-18T1844-timeline-6e8047ddd3,2026-04-18,timeline,,25.038,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-19T1637-timeline-0ef3d302b1,2026-04-19,timeline,,3.788,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-19T2210-timeline-fa5dad455c,2026-04-19,timeline,,4.048,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-20T1649-timeline-af08ad44d3,2026-04-20,timeline,,3.446,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-20T1737-timeline-b5051330d9,2026-04-20,timeline,,2.336,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-21T0731-timeline-8bfce37e2e,2026-04-21,timeline,,22.649,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-21T1400-timeline-3600c582da,2026-04-21,timeline,,18.217,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-21T1539-timeline-4e32b37749,2026-04-21,timeline,,5.339,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-22T1049-timeline-2e1008502b,2026-04-22,timeline,,2.868,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-22T1434-timeline-201473a851,2026-04-22,timeline,,6.815,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-22T1643-timeline-8c84f95308,2026-04-22,timeline,,11.708,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-23T0736-timeline-095d1fa8b7,2026-04-23,timeline,,23.978,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-23T1443-timeline-84277f6d45,2026-04-23,timeline,,27.745,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-23T1626-timeline-9b76579295,2026-04-23,timeline,,1.833,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-24T0904-timeline-4c39666b7e,2026-04-24,timeline,,3.094,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-24T1104-timeline-861c9be2fb,2026-04-24,timeline,,2.818,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-24T1619-timeline-9ba380563f,2026-04-24,timeline,,36.469,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-25T0937-timeline-89a62ea177,2026-04-25,timeline,,42.209,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-26T1344-timeline-d5a90dbf2e,2026-04-26,timeline,,19.489,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-26T1551-timeline-bbb049b0cf,2026-04-26,timeline,,14.123,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-27T1259-timeline-3cc5dc0fc5,2026-04-27,timeline,,4.767,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-27T1435-timeline-4ff4eb8234,2026-04-27,timeline,,5.447,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-28T1712-timeline-9aa288bc0e,2026-04-28,timeline,,32.477,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-28T2018-timeline-7c86cb0068,2026-04-28,timeline,,8.913,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-29T0933-timeline-48fc86d40e,2026-04-29,timeline,,2.772,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-29T1518-timeline-80ae767f0c,2026-04-29,timeline,,5.019,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-30T0911-timeline-760efb8473,2026-04-30,timeline,,12.313,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-04-30T1436-timeline-78088f23e8,2026-04-30,timeline,,13.427,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-03T1341-timeline-2c05888792,2026-05-03,timeline,,5.058,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-03T1715-timeline-021982188a,2026-05-03,timeline,,4.187,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-04T0720-timeline-7e514d9833,2026-05-04,timeline,,17.569,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-04T1456-timeline-eedb89cf89,2026-05-04,timeline,,4.206,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-04T1605-timeline-bba52ccb50,2026-05-04,timeline,,7.106,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-05T0738-timeline-18fb6d03ef,2026-05-05,timeline,,9.506,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-05T1344-timeline-325f032c8a,2026-05-05,timeline,,3.461,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-05T1646-timeline-d4d4df012e,2026-05-05,timeline,,7.697,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-06T0731-timeline-6814161a26,2026-05-06,timeline,,1.587,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-06T0804-timeline-9b875646c3,2026-05-06,timeline,,9.456,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-06T1348-timeline-591ce40005,2026-05-06,timeline,,5.515,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-06T1509-timeline-4770f8140e,2026-05-06,timeline,,5.862,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-07T0713-timeline-7387b040fc,2026-05-07,timeline,,5.739,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-07T0738-timeline-2288a1f94d,2026-05-07,timeline,,5.324,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-07T1528-timeline-b9ac69c8ce,2026-05-07,timeline,,4.037,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-07T1620-timeline-93672f9c05,2026-05-07,timeline,,1.726,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-07T1940-timeline-17abd5eb32,2026-05-07,timeline,,9.237,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-08T0709-timeline-a2cc22eb50,2026-05-08,timeline,,18.02,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-08T1452-timeline-f9a5c05f3a,2026-05-08,timeline,,4.843,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-08T1545-timeline-95d7afa604,2026-05-08,timeline,,2.869,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-08T1655-timeline-bb89ca08f2,2026-05-08,timeline,,2.645,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-08T1717-timeline-23c5102073,2026-05-08,timeline,,2.695,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-09T1018-timeline-83d12cbefe,2026-05-09,timeline,,4.453,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-09T1305-timeline-88355ddb81,2026-05-09,timeline,,10.692,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-09T1843-timeline-3293d3ec37,2026-05-09,timeline,,6.197,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-11T0721-timeline-de9a2afc76,2026-05-11,timeline,,43.532,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-11T1651-timeline-827487f2e5,2026-05-11,timeline,,3.48,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-12T0721-timeline-b0da6f16d9,2026-05-12,timeline,,1.644,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-12T0805-timeline-f78611ed75,2026-05-12,timeline,,11.664,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-12T1450-timeline-9d50dfd68b,2026-05-12,timeline,,20.277,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-13T0934-timeline-f376994886,2026-05-13,timeline,,3.291,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-18T1015-timeline-6e52276404,2026-05-18,timeline,,12.789,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-18T1607-timeline-2879b794cf,2026-05-18,timeline,,16.231,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-18T1846-timeline-dc8cc00728,2026-05-18,timeline,,2.591,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-19T0848-timeline-5bfce50623,2026-05-19,timeline,,13.413,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-19T1609-timeline-1840548429,2026-05-19,timeline,,15.446,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-19T1720-timeline-445d05e186,2026-05-19,timeline,,2.183,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-20T0733-timeline-11b76ec75b,2026-05-20,timeline,,13.538,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-20T1504-timeline-22d22e5c96,2026-05-20,timeline,,16.692,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-21T0938-timeline-646ed750b2,2026-05-21,timeline,,14.281,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-21T1522-timeline-934a1ce513,2026-05-21,timeline,,16.964,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-21T1644-timeline-d8d58d4c73,2026-05-21,timeline,,1.706,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-22T0822-timeline-26a1a7ca5d,2026-05-22,timeline,,16.84,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-22T1447-timeline-6cc0893b0f,2026-05-22,timeline,,16.587,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-22T1603-timeline-3d486b4f22,2026-05-22,timeline,,2.439,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-23T1156-timeline-fdaef64fe8,2026-05-23,timeline,,16.423,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-23T2116-timeline-46bad7e8ef,2026-05-23,timeline,,9.217,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-25T1507-timeline-b9f4a86d33,2026-05-25,timeline,,16.323,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-26T1640-timeline-7be79fa2f3,2026-05-26,timeline,,6.306,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-27T0856-timeline-168f3378b9,2026-05-27,timeline,,2.773,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-27T1329-timeline-a218f3b075,2026-05-27,timeline,,0.736,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-27T1429-timeline-eb5b7b441a,2026-05-27,timeline,,13.448,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-27T1856-timeline-c34f1be198,2026-05-27,timeline,,15.824,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-28T1747-timeline-b4b21c1677,2026-05-28,timeline,,3.336,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-29T0809-timeline-3f9961cea6,2026-05-29,timeline,,15.914,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-29T1604-timeline-8657a4683a,2026-05-29,timeline,,17.227,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-30T1800-timeline-af120c77c4,2026-05-30,timeline,,16.06,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-30T2034-timeline-01373c63bc,2026-05-30,timeline,,17.117,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-31T1121-timeline-598f540c08,2026-05-31,timeline,,3.495,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-05-31T1528-timeline-c50e845640,2026-05-31,timeline,,4.284,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-01T0838-timeline-a29832c4fa,2026-06-01,timeline,,15.0,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-01T1521-timeline-451da12ec8,2026-06-01,timeline,,13.424,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-01T1717-timeline-8c86c4ac48,2026-06-01,timeline,,3.933,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-02T0732-timeline-b40b6cd0bf,2026-06-02,timeline,,16.508,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-02T1659-timeline-950fa9a45d,2026-06-02,timeline,,12.755,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-02T1849-timeline-0d65d11724,2026-06-02,timeline,,4.115,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-03T0732-timeline-1e9b18c081,2026-06-03,timeline,,12.939,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-03T1712-timeline-20579d8add,2026-06-03,timeline,,2.488,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-03T1810-timeline-85e427a9fe,2026-06-03,timeline,,2.923,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-03T1853-timeline-451201eeea,2026-06-03,timeline,,2.164,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-04T0904-timeline-dba9dc5d80,2026-06-04,timeline,,12.167,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-04T1804-timeline-e0e0102f59,2026-06-04,timeline,,12.053,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-05T0738-timeline-ddbd47247c,2026-06-05,timeline,,16.531,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-05T1316-timeline-3913b932d5,2026-06-05,timeline,,13.866,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-06T0830-timeline-c4a55a5a97,2026-06-06,timeline,,11.618,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-06T1144-timeline-f37d47e600,2026-06-06,timeline,,0.8,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-06T1443-timeline-245db8b3c2,2026-06-06,timeline,,2.407,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-06T1636-timeline-17312dd086,2026-06-06,timeline,,3.572,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-07T1112-timeline-1f84ed5875,2026-06-07,timeline,,11.428,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-07T1615-timeline-830a6aaebe,2026-06-07,timeline,,11.594,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-08T0807-timeline-3110438d96,2026-06-08,timeline,,3.682,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-08T0843-timeline-e426aeb453,2026-06-08,timeline,,11.948,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-08T1620-timeline-215682a397,2026-06-08,timeline,,17.944,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-08T1818-timeline-af16ec13e2,2026-06-08,timeline,,2.02,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-09T0728-timeline-0702adf524,2026-06-09,timeline,,16.538,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-09T1448-timeline-3033c9c909,2026-06-09,timeline,,14.33,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-09T1558-timeline-93bfc3a368,2026-06-09,timeline,,4.292,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-10T0656-timeline-a7ed04a3c2,2026-06-10,timeline,,1.72,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-10T0740-timeline-177726a18b,2026-06-10,timeline,,8.512,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-10T1331-timeline-ffb2dd7f60,2026-06-10,timeline,,17.447,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-10T1538-timeline-4c34723bc6,2026-06-10,timeline,,4.222,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-10T1836-timeline-e95e2d10a4,2026-06-10,timeline,,2.828,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-11T0718-timeline-3459319fb2,2026-06-11,timeline,,18.385,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-11T1615-timeline-6a2e8a735a,2026-06-11,timeline,,3.765,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-11T1653-timeline-af93ef9898,2026-06-11,timeline,,17.359,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-12T0900-timeline-778009a9f2,2026-06-12,timeline,,13.141,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-12T1526-timeline-44f543ac0b,2026-06-12,timeline,,18.286,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-12T1908-timeline-a4aba09a86,2026-06-12,timeline,,10.382,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-14T1343-timeline-3b06297607,2026-06-14,timeline,,4.462,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-14T1537-timeline-9ac539bd3a,2026-06-14,timeline,,1.151,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-14T1722-timeline-08753917ad,2026-06-14,timeline,,7.26,rabeneick,rule:before-rose-rabeneick,availability,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-15T1006-timeline-1cf608d90e,2026-06-15,timeline,,15.534,unknown,unknown,model,0.508639,0.491361,0.491361,0.0,unknown
+2026-06-15T1505-timeline-7e9c78f9b7,2026-06-15,timeline,,26.687,unknown,unknown,model,0.67543,0.32457,0.32457,0.0,unknown
+2026-06-15T1759-timeline-5536725071,2026-06-15,timeline,,2.198,unknown,unknown,model,0.095632,0.904368,0.904368,0.0,very_sure_city
+2026-06-16T0722-timeline-dface3f6b1,2026-06-16,timeline,,22.78,unknown,unknown,model,0.628184,0.371816,0.371816,0.0,unknown
+2026-06-16T1357-timeline-7ad86e156e,2026-06-16,timeline,,12.819,unknown,unknown,model,0.458255,0.541745,0.541745,0.0,unknown
+2026-06-16T1645-timeline-c2adcd0821,2026-06-16,timeline,,8.568,unknown,unknown,model,0.438633,0.561367,0.561367,0.0,unknown
+2026-06-17T0721-timeline-8a0c127a35,2026-06-17,timeline,,14.535,unknown,unknown,model,0.60588,0.39412,0.39412,0.0,unknown
+2026-06-17T1353-timeline-4d82ee5679,2026-06-17,timeline,,8.97,unknown,unknown,model,0.382,0.618,0.618,0.0,unknown
+2026-06-17T1447-timeline-f3f3b39fbd,2026-06-17,timeline,,10.567,unknown,unknown,model,0.429038,0.570962,0.570962,0.0,unknown
+2026-06-17T1756-timeline-17e42be052,2026-06-17,timeline,,5.991,unknown,unknown,model,0.243067,0.756933,0.756933,0.0,unknown
+2026-06-17T1948-timeline-9bedd79002,2026-06-17,timeline,,7.851,unknown,unknown,model,0.314167,0.685833,0.685833,0.0,unknown
+2026-06-18T0824-timeline-28adc772df,2026-06-18,timeline,,13.528,unknown,unknown,model,0.455436,0.544564,0.544564,0.0,unknown
+2026-06-18T1524-timeline-0320015226,2026-06-18,timeline,,10.972,unknown,unknown,model,0.396315,0.603685,0.603685,0.0,unknown
+2026-06-18T1632-timeline-40c4986f57,2026-06-18,timeline,,1.657,unknown,unknown,model,0.067496,0.932504,0.932504,0.0,very_sure_city
+2026-06-19T0726-timeline-f1abd8800c,2026-06-19,timeline,,2.16,unknown,unknown,model,0.093075,0.906925,0.906925,0.0,very_sure_city
+2026-06-19T0746-timeline-9375427ad1,2026-06-19,timeline,,12.018,unknown,unknown,model,0.414641,0.585359,0.585359,0.0,unknown
+2026-06-19T1502-timeline-ce04bfa9a3,2026-06-19,timeline,,14.476,unknown,unknown,model,0.482778,0.517222,0.517222,0.0,unknown
+2026-06-19T1755-timeline-a02141b29b,2026-06-19,timeline,,10.965,unknown,unknown,model,0.392903,0.607097,0.607097,0.0,unknown
+2026-06-19T2137-timeline-ecb39f7618,2026-06-19,timeline,,10.414,unknown,unknown,model,0.380417,0.619583,0.619583,0.0,unknown
+2026-06-20T1233-timeline-f916cf5d7d,2026-06-20,timeline,,6.955,unknown,unknown,model,0.274329,0.725671,0.725671,0.0,unknown
+2026-06-20T1338-timeline-e8edecb5b6,2026-06-20,timeline,,7.438,unknown,unknown,model,0.289312,0.710688,0.710688,0.0,unknown
+2026-06-21T1817-timeline-a87efb16da,2026-06-21,timeline,,17.479,unknown,unknown,model,0.592658,0.407342,0.407342,0.0,unknown
+2026-06-22T0841-timeline-b09b0e3546,2026-06-22,timeline,,12.694,unknown,unknown,model,0.464573,0.535427,0.535427,0.0,unknown
+2026-06-22T1639-timeline-890380b559,2026-06-22,timeline,,16.739,unknown,unknown,model,0.520796,0.479204,0.479204,0.0,unknown
+2026-06-22T1931-timeline-167fb5b751,2026-06-22,timeline,,3.613,unknown,unknown,model,0.152634,0.847366,0.847366,0.0,unknown
+2026-06-23T1201-timeline-4a0fa235fb,2026-06-23,timeline,,12.449,unknown,unknown,model,0.426319,0.573681,0.573681,0.0,unknown
+2026-06-23T1453-timeline-f5518047cc,2026-06-23,timeline,,11.255,unknown,unknown,model,0.415053,0.584947,0.584947,0.0,unknown
+2026-06-23T1736-timeline-ab647fab88,2026-06-23,timeline,,4.979,unknown,unknown,model,0.205363,0.794637,0.794637,0.0,unknown
+2026-06-24T0721-timeline-0c3bc85b89,2026-06-24,timeline,,17.06,unknown,unknown,model,0.646278,0.353722,0.353722,0.0,unknown
+2026-06-24T1225-timeline-219a763b1b,2026-06-24,timeline,,2.972,unknown,unknown,model,0.123575,0.876425,0.876425,0.0,unknown
+2026-06-24T1514-timeline-d7097ed1d8,2026-06-24,timeline,,0.379,unknown,unknown,model,0.013013,0.986987,0.986987,0.0,very_sure_city
+2026-06-24T1615-timeline-5ea64a2436,2026-06-24,timeline,,3.748,unknown,unknown,model,0.158588,0.841412,0.841412,0.0,unknown
+2026-06-25T0723-timeline-e490ae3428,2026-06-25,timeline,,20.798,unknown,unknown,model,0.597931,0.402069,0.402069,0.0,unknown
+2026-06-25T1254-timeline-9bec9bd8df,2026-06-25,timeline,,15.632,unknown,unknown,model,0.505885,0.494115,0.494115,0.0,unknown
+2026-06-25T1423-timeline-320be1f3db,2026-06-25,timeline,,6.341,unknown,unknown,model,0.275747,0.724253,0.724253,0.0,unknown
+2026-06-25T1856-timeline-90cda46620,2026-06-25,timeline,,8.264,unknown,unknown,model,0.428496,0.571504,0.571504,0.0,unknown
+2026-06-26T0724-timeline-1e97cd214b,2026-06-26,timeline,,15.03,unknown,unknown,model,0.630087,0.369913,0.369913,0.0,unknown
+2026-06-26T1124-timeline-1abc9dc2aa,2026-06-26,timeline,,6.091,unknown,unknown,model,0.365079,0.634921,0.634921,0.0,unknown
+2026-06-26T1657-timeline-cf452db32b,2026-06-26,timeline,,3.663,unknown,unknown,model,0.181001,0.818999,0.818999,0.0,unknown
+2026-06-27T1037-strava-19086480336,2026-06-27,strava,Garten zuhause,26.5,unknown,unknown,model,0.66252,0.33748,0.33748,0.0,unknown
+2026-06-28T0914-strava-19094391606,2026-06-28,strava,Zuhause Garten Rose grüne Welle,12.01,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-06-28T0958-strava-19095184589,2026-06-28,strava,Garten cossi zuhause rose,16.62,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-06-29T0758-strava-19106606357,2026-06-29,strava,Schule Garten abeneick,10.83,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-06-29T1537-strava-19113791911,2026-06-29,strava,Garten zuhause,13.8,unknown,unknown,model,0.4583,0.5417,0.5417,0.0,unknown
+2026-06-30T0836-strava-19120197257,2026-06-30,strava,Zuhause Cossi Garten,21.6,unknown,unknown,model,0.632957,0.367043,0.367043,0.0,unknown
+2026-06-30T1443-strava-19123840863,2026-06-30,strava,Garten schule s Bahn,11.81,unknown,unknown,model,0.437843,0.562157,0.562157,0.0,unknown
+2026-06-30T1557-timeline-673f5b665d,2026-06-30,timeline,,2.048,unknown,unknown,model,0.12437,0.87563,0.87563,0.0,unknown
+2026-07-01T1039-timeline-35f89589a5,2026-07-01,timeline,,4.045,unknown,unknown,model,0.175017,0.824983,0.824983,0.0,unknown
+2026-07-01T1755-timeline-532e0b043f,2026-07-01,timeline,,2.848,unknown,unknown,model,0.118141,0.881859,0.881859,0.0,unknown
+2026-07-02T1033-timeline-90e1085373,2026-07-02,timeline,,8.685,unknown,unknown,model,0.347749,0.652251,0.652251,0.0,unknown
+2026-07-02T1223-timeline-3a0549376f,2026-07-02,timeline,,2.523,unknown,unknown,model,0.108482,0.891518,0.891518,0.0,unknown
+2026-07-02T1534-timeline-2d530de296,2026-07-02,timeline,,17.187,unknown,unknown,model,0.6833,0.3167,0.3167,0.0,unknown
+2026-07-02T1658-timeline-0ca43eb61b,2026-07-02,timeline,,5.436,unknown,unknown,model,0.226913,0.773087,0.773087,0.0,unknown
+2026-07-02T1946-timeline-5c8687a6a8,2026-07-02,timeline,,4.122,unknown,unknown,model,0.172422,0.827578,0.827578,0.0,unknown
+2026-07-02T2206-timeline-e39e6d25a0,2026-07-02,timeline,,6.154,unknown,unknown,model,0.261531,0.738469,0.738469,0.0,unknown
+2026-07-03T0809-strava-19163156120,2026-07-03,strava,Schule Garten abeneick,16.311,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-07-03T1827-strava-19179688982,2026-07-03,strava,Evening Ride,14.15,unknown,unknown,model,0.460761,0.539239,0.539239,0.0,unknown
+2026-07-04T1209-timeline-39951c4f42,2026-07-04,timeline,,1.688,unknown,unknown,model,0.070441,0.929559,0.929559,0.0,very_sure_city
+2026-07-04T1334-timeline-c483276876,2026-07-04,timeline,,1.399,unknown,unknown,model,0.056202,0.943798,0.943798,0.0,very_sure_city
+2026-07-04T1934-strava-19180036959,2026-07-04,strava,Zuhause Garten abeneick,12.06,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-07-04T2022-strava-19181226954,2026-07-04,strava,Garten zuhause abeneick,13.2,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-07-11T1434-strava-19443093502,2026-07-11,strava,Afternoon Ride,6.76,unknown,unknown,model,0.286786,0.713214,0.713214,0.0,unknown
+2026-07-24T1240-timeline-384135dbd7,2026-07-24,timeline,,3.486,unknown,unknown,model,0.22444,0.77556,0.77556,0.0,unknown
+2026-07-24T1634-strava-19447709016,2026-07-24,strava,Imise Cossi zuhause rose,29.42,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-07-25T0945-strava-19457547511,2026-07-25,strava,Leipzig Wurzen und zurück,62.4,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-07-26T1012-strava-19470761011,2026-07-26,strava,Ruhige Runde,16.99,unknown,unknown,model,0.628704,0.371296,0.371296,0.0,unknown
+2026-07-27T1546-strava-19487441755,2026-07-27,strava,Auf Irrwegen nach Beucha und zurück,39.9,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-07-28T1003-strava-19497564239,2026-07-28,strava,"Decathlon, 1,5*Cossi,Garten",34.49,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-07-28T1706-strava-19501906078,2026-07-28,strava,Garten Zuhause Rose,12.32,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-07-29T0957-timeline-ef206d8444,2026-07-29,timeline,,2.872,unknown,unknown,model,0.126014,0.873986,0.873986,0.0,unknown
+2026-07-29T1613-timeline-22c52edfa9,2026-07-29,timeline,,8.106,unknown,unknown,model,0.354936,0.645064,0.645064,0.0,unknown
+2026-07-29T2314-strava-19520865510,2026-07-29,strava,Zuhause Garten abeneick,12.05,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-07-29T2352-strava-19522958122,2026-07-29,strava,Garten zurück nach Hause,12.82,unknown,unknown,model,0.434853,0.565147,0.565147,0.0,unknown
+2026-07-30T2145-timeline-82af4054e8,2026-07-30,timeline,,4.114,unknown,unknown,model,0.16987,0.83013,0.83013,0.0,unknown
+2026-07-30T2305-timeline-339e8ecda9,2026-07-30,timeline,,5.246,unknown,unknown,model,0.231963,0.768037,0.768037,0.0,unknown
+2026-07-31T0832-strava-19545556880,2026-07-31,strava,Genug für heute,111.263,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-08-01T1037-strava-19554385891,2026-08-01,strava,Garten hin und zurück,25.15,unknown,unknown,model,0.730286,0.269714,0.269714,0.0,unknown
+2026-08-01T1251-timeline-5da61de746,2026-08-01,timeline,,0.44,unknown,unknown,model,0.130317,0.869683,0.869683,0.0,unknown
+2026-08-02T1236-strava-19569112542,2026-08-02,strava,Cossi mit Paul,20.49,unknown,unknown,model,0.686233,0.313767,0.313767,0.0,unknown
+2026-08-03T1338-timeline-2ad19e3b91,2026-08-03,timeline,,2.009,unknown,unknown,model,0.082681,0.917319,0.917319,0.0,very_sure_city
+2026-08-03T1442-timeline-bb8fc57e89,2026-08-03,timeline,,1.897,unknown,unknown,model,0.084651,0.915349,0.915349,0.0,very_sure_city
+2026-08-03T1615-timeline-713a8ec437,2026-08-03,timeline,,14.151,unknown,unknown,model,0.470465,0.529535,0.529535,0.0,unknown
+2026-08-03T2013-strava-19593154480,2026-08-03,strava,Garten mit Annas Fahrrad,14.17,unknown,unknown,model,0.46437,0.53563,0.53563,0.0,unknown
+2026-08-04T1315-strava-19597911613,2026-08-04,strava,Seen,42.002,unknown,unknown,model,0.797395,0.202605,0.202605,0.0,unknown
+2026-08-04T1828-timeline-04acfdec90,2026-08-04,timeline,,14.42,unknown,unknown,model,0.513575,0.486425,0.486425,0.0,unknown
+2026-08-05T1049-timeline-17cc0ec60e,2026-08-05,timeline,,2.948,unknown,unknown,model,0.143272,0.856728,0.856728,0.0,unknown
+2026-08-05T1743-timeline-152de4478c,2026-08-05,timeline,,5.33,unknown,unknown,model,0.236373,0.763627,0.763627,0.0,unknown
+2026-08-06T1647-strava-19631661764,2026-08-06,strava,Seen,45.47,unknown,unknown,model,0.844501,0.155499,0.155499,0.0,unknown
+2026-08-07T1926-strava-19679418683,2026-08-07,strava,Evening Ride,46.68,unknown,unknown,model,0.892533,0.107467,0.107467,0.0,unknown
+2026-08-10T1300-strava-19680015568,2026-08-10,strava,Adrian Oma,4.03,unknown,unknown,model,0.165403,0.834597,0.834597,0.0,unknown
+2026-08-10T1349-strava-19681323348,2026-08-10,strava,Cossi,27.36,unknown,unknown,model,0.751501,0.248499,0.248499,0.0,unknown
+2026-08-10T1812-strava-19683718944,2026-08-10,strava,Evening Ride,7.2,unknown,unknown,model,0.292101,0.707899,0.707899,0.0,unknown
+2026-08-10T1914-strava-19684624451,2026-08-10,strava,Adrian Kleiner Garten Zuhause,6.2,unknown,unknown,model,0.245853,0.754147,0.754147,0.0,unknown
+2026-08-11T1328-strava-19700304625,2026-08-11,strava,Leipzig Halle und zurück,92.97,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-08-11T2333-timeline-7cb21c3441,2026-08-11,timeline,,1.474,unknown,unknown,model,0.060467,0.939533,0.939533,0.0,very_sure_city
+2026-08-12T1021-timeline-5820386cca,2026-08-12,timeline,,3.29,unknown,unknown,model,0.137856,0.862144,0.862144,0.0,unknown
+2026-08-12T1444-timeline-90e0477d25,2026-08-12,timeline,,11.011,unknown,unknown,model,0.412084,0.587916,0.587916,0.0,unknown
+2026-08-12T1927-timeline-fc700b7527,2026-08-12,timeline,,13.323,unknown,unknown,model,0.4802,0.5198,0.5198,0.0,unknown
+2026-08-13T1235-strava-19725755630,2026-08-13,strava,Cossi mit Adrian,30.01,unknown,unknown,model,0.765044,0.234956,0.234956,0.0,unknown
+2026-08-13T2009-timeline-0a0ddfce63,2026-08-13,timeline,,2.463,unknown,unknown,model,0.157523,0.842477,0.842477,0.0,unknown
+2026-08-14T1157-timeline-32cb972637,2026-08-14,timeline,,9.005,unknown,unknown,model,0.450344,0.549656,0.549656,0.0,unknown
+2026-08-14T1717-timeline-b38eeffbc9,2026-08-14,timeline,,7.182,unknown,unknown,model,0.290967,0.709033,0.709033,0.0,unknown
+2026-08-14T1812-timeline-0f17dd6fea,2026-08-14,timeline,,12.383,unknown,unknown,model,0.442963,0.557037,0.557037,0.0,unknown
+2026-08-14T2111-strava-19743508716,2026-08-14,strava,Adrian Cossi nach Hause,11.32,unknown,unknown,model,0.397861,0.602139,0.602139,0.0,unknown
+2026-08-15T1031-strava-19753041831,2026-08-15,strava,Adrian Hitze Park,11.67,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-08-15T1807-timeline-e1652a60fa,2026-08-15,timeline,,12.052,unknown,unknown,model,0.428483,0.571517,0.571517,0.0,unknown
+2026-08-15T2000-timeline-6c7f092b2d,2026-08-15,timeline,,16.196,unknown,unknown,model,0.536891,0.463109,0.463109,0.0,unknown
+2026-08-16T1805-strava-19770248616,2026-08-16,strava,Garten hin,14.217,unknown,unknown,model,0.458541,0.541459,0.541459,0.0,unknown
+2026-08-16T2018-strava-19772062801,2026-08-16,strava,Garten zurück Teil,13.07,unknown,unknown,model,0.432935,0.567065,0.567065,0.0,unknown
+2026-08-17T0821-strava-19775745525,2026-08-17,strava,Schule und Garden office,20.721,unknown,unknown,model,0.582792,0.417208,0.417208,0.0,unknown
+2026-08-17T1739-timeline-5b4ea00b7b,2026-08-17,timeline,,13.524,unknown,unknown,model,0.47009,0.52991,0.52991,0.0,unknown
+2026-08-18T0729-strava-19788968857,2026-08-18,strava,Schule Adrian,4.74,unknown,unknown,model,0.19432,0.80568,0.80568,0.0,unknown
+2026-08-18T0802-strava-19789590213,2026-08-18,strava,Schule Garten Office,25.54,unknown,unknown,model,0.705702,0.294298,0.294298,0.0,unknown
+2026-08-18T1431-timeline-c3b21f8e8f,2026-08-18,timeline,,21.969,unknown,unknown,model,0.650639,0.349361,0.349361,0.0,unknown
+2026-08-18T1716-timeline-c65cf06607,2026-08-18,timeline,,5.65,unknown,unknown,model,0.237748,0.762252,0.762252,0.0,unknown
+2026-08-19T0744-timeline-965528c242,2026-08-19,timeline,,15.185,unknown,unknown,model,0.617846,0.382154,0.382154,0.0,unknown
+2026-08-19T1322-timeline-d11eb35bec,2026-08-19,timeline,,15.541,unknown,unknown,model,0.633722,0.366278,0.366278,0.0,unknown
+2026-08-20T0656-timeline-f29d86973b,2026-08-20,timeline,,55.981,unknown,unknown,model,0.832255,0.167745,0.167745,0.0,unknown
+2026-08-20T1942-strava-19834142146,2026-08-20,strava,Böhlen nach Hause,18.22,unknown,unknown,model,0.557074,0.442926,0.442926,0.0,unknown
+2026-08-21T0734-timeline-898ea01574,2026-08-21,timeline,,10.305,unknown,unknown,model,0.492482,0.507518,0.507518,0.0,unknown
+2026-08-21T1524-timeline-42cec3adbf,2026-08-21,timeline,,10.122,unknown,unknown,model,0.496936,0.503064,0.503064,0.0,unknown
+2026-08-21T2204-timeline-c6d7c84be0,2026-08-21,timeline,,3.638,unknown,unknown,model,0.152934,0.847066,0.847066,0.0,unknown
+2026-08-23T1445-strava-19869239132,2026-08-23,strava,Kurze Runde,13.26,unknown,unknown,model,0.509763,0.490237,0.490237,0.0,unknown
+2026-08-23T2032-strava-19870223142,2026-08-23,strava,Cossi,25.48,unknown,unknown,model,0.768519,0.231481,0.231481,0.0,unknown
+2026-08-24T0737-strava-19873704648,2026-08-24,strava,Adrian Schule hib,4.827,unknown,unknown,model,0.198385,0.801615,0.801615,0.0,unknown
+2026-08-24T0811-strava-19875705989,2026-08-24,strava,Schule Homeoffice,12.44,unknown,unknown,model,0.502181,0.497819,0.497819,0.0,unknown
+2026-08-24T1850-timeline-d1cefdc27a,2026-08-24,timeline,,7.466,unknown,unknown,model,0.415925,0.584075,0.584075,0.0,unknown
+2026-08-25T0736-strava-19888059029,2026-08-25,strava,Adrian Schule,4.29,unknown,unknown,model,0.177875,0.822125,0.822125,0.0,unknown
+2026-08-25T0802-strava-19888809061,2026-08-25,strava,Schule Cossi Garten Office,25.74,unknown,unknown,model,0.703857,0.296143,0.296143,0.0,unknown
+2026-08-25T1436-timeline-636851b2e1,2026-08-25,timeline,,13.304,unknown,unknown,model,0.471563,0.528437,0.528437,0.0,unknown
+2026-08-25T1551-timeline-9bbe91fc53,2026-08-25,timeline,,1.685,unknown,unknown,model,0.092495,0.907505,0.907505,0.0,very_sure_city
+2026-08-25T1704-timeline-9b165029e8,2026-08-25,timeline,,2.769,unknown,unknown,model,0.114322,0.885678,0.885678,0.0,unknown
+2026-08-26T0736-strava-19911914852,2026-08-26,strava,Mittwoch,44.66,unknown,unknown,model,0.838456,0.161544,0.161544,0.0,unknown
+2026-08-27T0739-strava-19918110819,2026-08-27,strava,Schule,4.36,unknown,unknown,model,0.180309,0.819691,0.819691,0.0,unknown
+2026-08-27T0810-strava-19918739038,2026-08-27,strava,Donnerstag morgen,28.06,unknown,unknown,model,0.790777,0.209223,0.209223,0.0,unknown
+2026-08-28T0742-strava-19939862422,2026-08-28,strava,Freitag mit Nachtradeln mit Adrian,33.841,unknown,unknown,model,0.84659,0.15341,0.15341,0.0,unknown
+2026-08-28T1214-timeline-4c4e3bd6d8,2026-08-28,timeline,,2.988,unknown,unknown,model,0.124019,0.875981,0.875981,0.0,unknown
+2026-08-29T1010-strava-19949749661,2026-08-29,strava,Samstag 1,25.76,unknown,unknown,model,0.729991,0.270009,0.270009,0.0,unknown
+2026-08-29T2054-strava-19953849104,2026-08-29,strava,Samstag 2,4.65,unknown,unknown,model,0.196344,0.803656,0.803656,0.0,unknown
+2026-08-30T1057-strava-19961050450,2026-08-30,strava,Leipzig Machern Adrian,23.2,unknown,unknown,model,0.605382,0.394618,0.394618,0.0,unknown
+2026-08-30T1300-strava-19967766008,2026-08-30,strava,Adrian's längste Tour Teil 2,56.82,unknown,unknown,model,0.83945,0.16055,0.16055,0.0,unknown
+2026-08-31T0735-strava-19980302561,2026-08-31,strava,Montag,35.22,unknown,unknown,model,0.799077,0.200923,0.200923,0.0,unknown
+2026-09-01T0738-strava-19990233838,2026-09-01,strava,Morning Ride,36.34,unknown,unknown,model,0.810803,0.189197,0.189197,0.0,unknown
+2026-09-01T1526-strava-19990754926,2026-09-01,strava,Afternoon Ride,8.73,unknown,unknown,model,0.341155,0.658845,0.658845,0.0,unknown
+2026-09-01T1608-strava-19991572563,2026-09-01,strava,Afternoon Ride,5.47,unknown,unknown,model,0.233709,0.766291,0.766291,0.0,unknown
+2026-09-01T1843-strava-19994930367,2026-09-01,strava,Evening Ride,5.371,unknown,unknown,model,0.353284,0.646716,0.646716,0.0,unknown
+2026-09-02T0742-strava-20002990674,2026-09-02,strava,Schule und Cossi max Herzfrequenz Messung,26.98,unknown,unknown,model,0.749237,0.250763,0.250763,0.0,unknown
+2026-09-02T1339-strava-20004256426,2026-09-02,strava,Afternoon Ride,2.82,unknown,unknown,model,0.117433,0.882567,0.882567,0.0,unknown
+2026-09-02T1607-strava-20006213947,2026-09-02,strava,Afternoon Ride,4.56,unknown,unknown,model,0.191639,0.808361,0.808361,0.0,unknown
+2026-09-02T1632-strava-20006316274,2026-09-02,strava,Adrian will Bahn fahren,0.94,unknown,unknown,model,0.036762,0.963238,0.963238,0.0,very_sure_city
+2026-09-02T1650-strava-20006588468,2026-09-02,strava,Afternoon Ride,2.559,unknown,unknown,model,0.11598,0.88402,0.88402,0.0,unknown
+2026-09-02T1810-timeline-b8714aee5c,2026-09-02,timeline,,4.753,unknown,unknown,model,0.206763,0.793237,0.793237,0.0,unknown
+2026-09-02T2031-timeline-f55fb3cb82,2026-09-02,timeline,,4.521,unknown,unknown,model,0.191285,0.808715,0.808715,0.0,unknown
+2026-09-03T0738-strava-20015374444,2026-09-03,strava,Morning Ride,4.25,unknown,unknown,model,0.175047,0.824953,0.824953,0.0,unknown
+2026-09-03T0801-strava-20015548999,2026-09-03,strava,Morning Ride,6.93,unknown,unknown,model,0.307062,0.692938,0.692938,0.0,unknown
+2026-09-03T0823-strava-20015821142,2026-09-03,strava,Morning Ride,16.41,unknown,unknown,model,0.708902,0.291098,0.291098,0.0,unknown
+2026-09-03T0859-strava-20015920766,2026-09-03,strava,Morning Ride,3.3,unknown,unknown,model,0.148241,0.851759,0.851759,0.0,unknown
+2026-09-03T1627-strava-20021222196,2026-09-03,strava,Afternoon Ride,13.94,unknown,unknown,model,0.483601,0.516399,0.516399,0.0,unknown
+2026-09-04T0736-strava-20029253906,2026-09-04,strava,Schule mit Adrian,4.33,unknown,unknown,model,0.1784,0.8216,0.8216,0.0,unknown
+2026-09-04T0800-strava-20029395330,2026-09-04,strava,Schule -> Arzt,4.44,unknown,unknown,model,0.195028,0.804972,0.804972,0.0,unknown
+2026-09-04T0832-strava-20050983203,2026-09-04,strava,Arzt Decathlon und so,16.05,unknown,unknown,model,0.624185,0.375815,0.375815,0.0,unknown
+2026-09-04T2215-strava-20072505323,2026-09-04,strava,"Cossi, Fahrrad Stadler und Verkehrsspielplatz",46.44,unknown,unknown,model,0.840876,0.159124,0.159124,0.0,unknown
+2026-09-06T1153-strava-20061325788,2026-09-06,strava,Cossi Paul Adrian,25.97,unknown,unknown,model,0.732248,0.267752,0.267752,0.0,unknown
+2026-09-06T1726-timeline-8300922c30,2026-09-06,timeline,,4.539,unknown,unknown,model,0.187746,0.812254,0.812254,0.0,unknown
+2026-09-07T0732-strava-20069477522,2026-09-07,strava,Adrian Schule,4.35,unknown,unknown,model,0.178392,0.821608,0.821608,0.0,unknown
+2026-09-07T0756-strava-20070048758,2026-09-07,strava,Cossi schnell,30.057,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-09-07T1055-timeline-7cfd825c73,2026-09-07,timeline,,1.467,unknown,unknown,model,0.063394,0.936606,0.936606,0.0,very_sure_city
+2026-09-07T1556-strava-20074152368,2026-09-07,strava,Afternoon Ride,4.04,unknown,unknown,model,0.170352,0.829648,0.829648,0.0,unknown
+2026-09-07T1615-strava-20077459047,2026-09-07,strava,Montag abend mit Adrian,11.53,unknown,unknown,model,0.451965,0.548035,0.548035,0.0,unknown
+2026-09-08T0924-strava-20084320052,2026-09-08,strava,Morning Ride,4.16,unknown,unknown,model,0.170881,0.829119,0.829119,0.0,unknown
+2026-09-08T0948-strava-20084754689,2026-09-08,strava,Morning Ride,5.44,unknown,unknown,model,0.223855,0.776145,0.776145,0.0,unknown
+2026-09-08T1419-strava-20087535459,2026-09-08,strava,Afternoon Ride,5.076,unknown,unknown,model,0.210998,0.789002,0.789002,0.0,unknown
+2026-09-08T1440-strava-20088844620,2026-09-08,strava,Afternoon Ride,9.47,unknown,unknown,model,0.381699,0.618301,0.618301,0.0,unknown
+2026-09-09T0729-strava-20098204466,2026-09-09,strava,Morning Ride,4.48,unknown,unknown,model,0.183345,0.816655,0.816655,0.0,unknown
+2026-09-09T0759-strava-20098501816,2026-09-09,strava,Morning Ride,9.47,unknown,unknown,model,0.388259,0.611741,0.611741,0.0,unknown
+2026-09-09T2019-strava-20106985886,2026-09-09,strava,Evening Ride,2.71,unknown,unknown,model,0.111895,0.888105,0.888105,0.0,unknown
+2026-09-10T0737-strava-20112609433,2026-09-10,strava,Morning Ride,15.38,unknown,unknown,model,0.49855,0.50145,0.50145,0.0,unknown
+2026-09-10T1920-strava-20120119619,2026-09-10,strava,Evening Ride,9.17,unknown,unknown,model,0.373361,0.626639,0.626639,0.0,unknown
+2026-09-11T0743-strava-20125973005,2026-09-11,strava,Adrian Schule,4.26,unknown,unknown,model,0.181019,0.818981,0.818981,0.0,unknown
+2026-09-11T0803-strava-20126233047,2026-09-11,strava,Morning Ride,9.11,unknown,unknown,model,0.38047,0.61953,0.61953,0.0,unknown
+2026-09-11T1456-strava-20130948815,2026-09-11,strava,Afternoon Ride,6.46,unknown,unknown,model,0.288529,0.711471,0.711471,0.0,unknown
+2026-09-12T2125-strava-20148785086,2026-09-12,strava,Night Ride,1.77,unknown,unknown,model,0.118474,0.881526,0.881526,0.0,unknown
+2026-09-13T1402-strava-20157456793,2026-09-13,strava,Afternoon Ride,3.54,unknown,unknown,model,0.156716,0.843284,0.843284,0.0,unknown
+2026-09-13T1448-strava-20158094774,2026-09-13,strava,Afternoon Ride,3.32,unknown,unknown,model,0.14642,0.85358,0.85358,0.0,unknown
+2026-09-13T1711-strava-20160261988,2026-09-13,strava,Afternoon Ride,4.06,unknown,unknown,model,0.173873,0.826127,0.826127,0.0,unknown
+2026-09-13T2341-strava-20164095196,2026-09-13,strava,Night Ride,3.92,unknown,unknown,model,0.167477,0.832523,0.832523,0.0,unknown
+2026-09-14T0729-strava-20166554577,2026-09-14,strava,Morning Ride,9.14,unknown,unknown,model,0.462256,0.537744,0.537744,0.0,unknown
+2026-09-14T1546-strava-20174916695,2026-09-14,strava,Afternoon Ride,18.026,unknown,unknown,model,0.646555,0.353445,0.353445,0.0,unknown
+2026-09-15T0730-strava-20181056526,2026-09-15,strava,Morning Ride,30.37,unknown,unknown,model,0.721051,0.278949,0.278949,0.0,unknown
+2026-09-15T1830-strava-20187937325,2026-09-15,strava,Polar kaputt,2.03,unknown,unknown,model,0.099939,0.900061,0.900061,0.0,very_sure_city
+2026-09-16T0740-strava-20195562244,2026-09-16,strava,Morning Ride,12.28,unknown,unknown,model,0.531004,0.468996,0.468996,0.0,unknown
+2026-09-16T1414-strava-20209370749,2026-09-16,strava,Afternoon Ride,19.28,unknown,unknown,model,0.801835,0.198165,0.198165,0.0,unknown
+2026-09-17T0738-strava-20210215121,2026-09-17,strava,Morning Ride,20.92,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-09-17T1550-strava-20215359694,2026-09-17,strava,Garten Schule Zuhause,15.66,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-09-18T0717-strava-20235511479,2026-09-18,strava,Morning Ride,18.616,unknown,unknown,model,0.761705,0.238295,0.238295,0.0,unknown
+2026-09-19T1312-strava-20252770593,2026-09-19,strava,Samstag und Sonntag vormittag,50.24,unknown,unknown,model,0.857636,0.142364,0.142364,0.0,unknown
+2026-09-20T2127-strava-20260010642,2026-09-20,strava,Night Ride,3.73,unknown,unknown,model,0.160216,0.839784,0.839784,0.0,unknown
+2026-09-21T0729-strava-20277666249,2026-09-21,strava,Morning Ride,75.774,unknown,unknown,model,0.906459,0.093541,0.093541,0.0,very_sure_rose
+2026-09-22T1415-strava-20283484243,2026-09-22,strava,Afternoon Ride,9.25,unknown,unknown,model,0.457272,0.542728,0.542728,0.0,unknown
+2026-09-23T0737-strava-20319623526,2026-09-23,strava,Morning Ride,13.12,unknown,unknown,model,0.548603,0.451397,0.451397,0.0,unknown
+2026-09-23T1311-timeline-90a0ab515b,2026-09-23,timeline,,4.702,unknown,unknown,model,0.208187,0.791813,0.791813,0.0,unknown
+2026-09-23T1559-timeline-e273836eab,2026-09-23,timeline,,25.769,unknown,unknown,model,0.73147,0.26853,0.26853,0.0,unknown
+2026-09-24T0736-strava-20335933634,2026-09-24,strava,Morning Ride,42.3,unknown,unknown,model,0.864068,0.135932,0.135932,0.0,unknown
+2026-09-26T1327-timeline-46c1636c8f,2026-09-26,timeline,,0.037,unknown,unknown,model,0.003479,0.996521,0.996521,0.0,very_sure_city
+2026-09-27T0802-strava-20346304086,2026-09-27,strava,Wachs Testen,29.38,unknown,unknown,model,0.785966,0.214034,0.214034,0.0,unknown
+2026-09-27T1614-timeline-a845126256,2026-09-27,timeline,,0.09,unknown,unknown,model,0.004289,0.995711,0.995711,0.0,very_sure_city
+2026-09-27T1650-timeline-dc0feb95b3,2026-09-27,timeline,,4.905,unknown,unknown,model,0.206495,0.793505,0.793505,0.0,unknown
+2026-09-27T1906-strava-20425012064,2026-09-27,strava,Evening Ride,60.54,unknown,unknown,model,0.888107,0.111893,0.111893,0.0,unknown
+2026-09-29T0718-strava-20373981017,2026-09-29,strava,"Erstes mal Cossi mit Wachs statt Öl, ist es schneller?",31.696,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-09-29T1401-strava-20379106332,2026-09-29,strava,Afternoon Ride,17.64,unknown,unknown,model,0.637432,0.362568,0.362568,0.0,unknown
+2026-09-29T1600-timeline-343a102d42,2026-09-29,timeline,,0.581,unknown,unknown,model,0.023755,0.976245,0.976245,0.0,very_sure_city
+2026-09-30T0713-strava-20388431323,2026-09-30,strava,Morning Ride,10.03,unknown,unknown,model,0.482239,0.517761,0.517761,0.0,unknown
+2026-09-30T1512-timeline-b0fbfc846b,2026-09-30,timeline,,6.648,unknown,unknown,model,0.29181,0.70819,0.70819,0.0,unknown
+2026-10-01T0713-strava-20402846569,2026-10-01,strava,Schule Cossi zuhause,31.91,unknown,unknown,model,0.80329,0.19671,0.19671,0.0,unknown
+2026-10-01T1533-timeline-d0a8b35aff,2026-10-01,timeline,,7.343,unknown,unknown,model,0.319856,0.680144,0.680144,0.0,unknown
+2026-10-01T1826-timeline-273d3aaedd,2026-10-01,timeline,,3.558,unknown,unknown,model,0.150985,0.849015,0.849015,0.0,unknown
+2026-10-03T0842-strava-20429324868,2026-10-03,strava,Cossi*2 mit Gummibärchen,41.58,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-10-03T1551-timeline-1ae71d89eb,2026-10-03,timeline,,4.061,unknown,unknown,model,0.166857,0.833143,0.833143,0.0,unknown
+2026-10-03T2046-timeline-e200853cf4,2026-10-03,timeline,,4.1,unknown,unknown,model,0.16953,0.83047,0.83047,0.0,unknown
+2026-10-04T1102-timeline-d2f64e75f3,2026-10-04,timeline,,3.046,unknown,unknown,model,0.19289,0.80711,0.80711,0.0,unknown
+2026-10-04T1326-timeline-f66354ce23,2026-10-04,timeline,,2.111,unknown,unknown,model,0.097511,0.902489,0.902489,0.0,very_sure_city
+2026-10-04T1651-timeline-3779582c4d,2026-10-04,timeline,,3.576,unknown,unknown,model,0.230952,0.769048,0.769048,0.0,unknown
+2026-10-04T2107-timeline-7c63793f5a,2026-10-04,timeline,,2.417,unknown,unknown,model,0.114404,0.885596,0.885596,0.0,unknown
+2026-10-05T0723-strava-20456314461,2026-10-05,strava,Morning Ride,14.193,unknown,unknown,model,0.574341,0.425659,0.425659,0.0,unknown
+2026-10-05T1131-timeline-c65147b68b,2026-10-05,timeline,,2.973,unknown,unknown,model,0.128626,0.871374,0.871374,0.0,unknown
+2026-10-06T2041-strava-20479989964,2026-10-06,strava,Evening Ride,30.115,unknown,unknown,model,0.781394,0.218606,0.218606,0.0,unknown
+2026-10-07T0729-strava-20484601360,2026-10-07,strava,Morning Ride,12.82,unknown,unknown,model,0.541984,0.458016,0.458016,0.0,unknown
+2026-10-07T1346-timeline-4f8fdadbd7,2026-10-07,timeline,,3.593,unknown,unknown,model,0.155283,0.844717,0.844717,0.0,unknown
+2026-10-08T0722-strava-20498379490,2026-10-08,strava,Morning Ride,8.76,unknown,unknown,model,0.338491,0.661509,0.661509,0.0,unknown
+2026-10-08T0832-strava-20499015475,2026-10-08,strava,Morning Ride,19.38,unknown,unknown,model,0.653521,0.346479,0.346479,0.0,unknown
+2026-10-08T1507-strava-20503094062,2026-10-08,strava,Afternoon Ride,11.45,unknown,unknown,model,0.409216,0.590784,0.590784,0.0,unknown
+2026-10-09T1051-timeline-a84362768a,2026-10-09,timeline,,3.221,unknown,unknown,model,0.148691,0.851309,0.851309,0.0,unknown
+2026-10-09T1238-timeline-45cda23233,2026-10-09,timeline,,3.607,unknown,unknown,model,0.155195,0.844805,0.844805,0.0,unknown
+2026-10-09T1825-timeline-4a81c84ff2,2026-10-09,timeline,,0.251,unknown,unknown,model,0.009457,0.990543,0.990543,0.0,very_sure_city
+2026-10-09T2307-timeline-22c5d18cad,2026-10-09,timeline,,1.428,unknown,unknown,model,0.09287,0.90713,0.90713,0.0,very_sure_city
+2026-10-10T1229-timeline-9630e16872,2026-10-10,timeline,,4.096,unknown,unknown,model,0.169567,0.830433,0.830433,0.0,unknown
+2026-10-10T1537-timeline-7471f47e4e,2026-10-10,timeline,,7.159,unknown,unknown,model,0.313726,0.686274,0.686274,0.0,unknown
+2026-10-10T1725-timeline-10da069a23,2026-10-10,timeline,,10.262,unknown,unknown,model,0.491514,0.508486,0.508486,0.0,unknown
+2026-10-11T1348-strava-20543248025,2026-10-11,strava,Adrian Markkleeberger See,16.58,unknown,unknown,model,0.520777,0.479223,0.479223,0.0,unknown
+2026-10-11T1614-timeline-0ce57f1f97,2026-10-11,timeline,,10.379,unknown,unknown,model,0.414028,0.585972,0.585972,0.0,unknown
+2026-10-13T1135-strava-20566465742,2026-10-13,strava,Lunch Ride,41.762,unknown,unknown,model,0.853793,0.146207,0.146207,0.0,unknown
+2026-10-13T1712-timeline-aecf75f2ca,2026-10-13,timeline,,5.526,unknown,unknown,model,0.268169,0.731831,0.731831,0.0,unknown
+2026-10-14T1009-timeline-8261ff473b,2026-10-14,timeline,,6.388,unknown,unknown,model,0.359988,0.640012,0.640012,0.0,unknown
+2026-10-17T1038-strava-20619388937,2026-10-17,strava,Abeneick Rucksack Paraffin Haribo 2.,37.46,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-10-17T1335-timeline-fa10978381,2026-10-17,timeline,,4.984,unknown,unknown,model,0.215691,0.784309,0.784309,0.0,unknown
+2026-10-18T0848-strava-20630883505,2026-10-18,strava,Morning Ride,24.46,unknown,unknown,model,0.727385,0.272615,0.272615,0.0,unknown
+2026-10-19T0903-timeline-d398bf5384,2026-10-19,timeline,,2.319,unknown,unknown,model,0.110612,0.889388,0.889388,0.0,unknown
+2026-10-20T1337-strava-20661083260,2026-10-20,strava,Cossi*2 Rose,41.82,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-10-21T1044-timeline-ee4feb92c3,2026-10-21,timeline,,2.889,bbf,rule:rabeneick-outage-short-bbf,model,0.120045,0.879955,0.0,0.879955,unknown
+2026-10-21T1604-timeline-cb02ba0245,2026-10-21,timeline,,3.952,bbf,rule:rabeneick-outage-short-bbf,model,0.168993,0.831007,0.0,0.831007,unknown
+2026-10-22T1128-strava-20686399673,2026-10-22,strava,Lunch Ride,26.82,unknown,unknown,model,0.754776,0.245224,0.0,0.245224,unknown
+2026-10-23T1843-timeline-b81ffa85c0,2026-10-23,timeline,,28.034,unknown,unknown,model,0.766126,0.233874,0.0,0.233874,unknown
+2026-10-24T1511-timeline-cdbff22148,2026-10-24,timeline,,6.846,unknown,unknown,model,0.270084,0.729916,0.0,0.729916,unknown
+2026-10-26T0804-strava-20734567958,2026-10-26,strava,Morning Ride,44.646,unknown,unknown,model,0.851971,0.148029,0.0,0.148029,unknown
+2026-10-26T1540-strava-20740127318,2026-10-26,strava,Afternoon Ride,30.7,unknown,unknown,model,0.772286,0.227714,0.0,0.227714,unknown
+2026-10-28T0803-strava-20774126688,2026-10-28,strava,Morning Ride,33.409,unknown,unknown,model,0.814693,0.185307,0.0,0.185307,unknown
+2026-10-29T0756-strava-20775307141,2026-10-29,strava,Morning Ride,41.42,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-10-29T1507-timeline-76da45d28d,2026-10-29,timeline,,10.484,unknown,unknown,model,0.403282,0.596718,0.0,0.596718,unknown
+2026-10-29T1620-timeline-4a356499f3,2026-10-29,timeline,,1.354,bbf,rule:rabeneick-outage-short-bbf,model,0.054291,0.945709,0.0,0.945709,very_sure_city
+2026-10-30T0724-strava-20792203335,2026-10-30,strava,Morning Ride,21.32,unknown,unknown,model,0.699072,0.300928,0.0,0.300928,unknown
+2026-10-31T0709-timeline-7ce2341587,2026-10-31,timeline,,11.775,unknown,unknown,model,0.439539,0.560461,0.0,0.560461,unknown
+2026-10-31T1915-timeline-cd5d5fd0d7,2026-10-31,timeline,,9.378,unknown,unknown,model,0.351037,0.648963,0.0,0.648963,unknown
+2026-10-31T1952-timeline-84d0fab005,2026-10-31,timeline,,0.658,bbf,rule:rabeneick-outage-short-bbf,model,0.048413,0.951587,0.0,0.951587,very_sure_city
+2026-11-01T1316-timeline-17814f6989,2026-11-01,timeline,,5.089,bbf,rule:rabeneick-outage-short-bbf,model,0.211617,0.788383,0.0,0.788383,unknown
+2026-11-01T1713-timeline-ec23998245,2026-11-01,timeline,,4.851,bbf,rule:rabeneick-outage-short-bbf,model,0.201187,0.798813,0.0,0.798813,unknown
+2026-11-02T0725-strava-20826311632,2026-11-02,strava,Morning Ride,43.592,unknown,unknown,model,0.840977,0.159023,0.0,0.159023,unknown
+2026-11-02T1601-strava-20831966180,2026-11-02,strava,Afternoon Ride,7.13,unknown,unknown,model,0.359855,0.640145,0.0,0.640145,unknown
+2026-11-02T1815-timeline-85680cd91c,2026-11-02,timeline,,8.808,unknown,unknown,model,0.355703,0.644297,0.0,0.644297,unknown
+2026-11-03T0725-strava-20838938477,2026-11-03,strava,Morning Ride,13.8,unknown,unknown,model,0.575629,0.424371,0.0,0.424371,unknown
+2026-11-03T1403-strava-20843920244,2026-11-03,strava,Afternoon Ride,14.351,unknown,unknown,model,0.581493,0.418507,0.0,0.418507,unknown
+2026-11-04T0733-timeline-811a186660,2026-11-04,timeline,,17.827,unknown,unknown,model,0.651159,0.348841,0.0,0.348841,unknown
+2026-11-04T1238-timeline-0bd245e43d,2026-11-04,timeline,,8.744,unknown,unknown,model,0.427563,0.572437,0.0,0.572437,unknown
+2026-11-04T1639-timeline-5f79a2d334,2026-11-04,timeline,,2.121,bbf,rule:rabeneick-outage-short-bbf,model,0.092122,0.907878,0.0,0.907878,very_sure_city
+2026-11-05T0739-strava-20866730103,2026-11-05,strava,Morning Ride,32.54,unknown,unknown,model,0.796969,0.203031,0.0,0.203031,unknown
+2026-11-05T1607-timeline-6b3bdbc3d8,2026-11-05,timeline,,10.924,unknown,unknown,model,0.514985,0.485015,0.0,0.485015,unknown
+2026-11-06T0742-strava-20879325330,2026-11-06,strava,Morning Ride,21.741,unknown,unknown,model,0.701601,0.298399,0.0,0.298399,unknown
+2026-11-06T1539-strava-20916278503,2026-11-06,strava,Afternoon Ride,3.25,bbf,rule:rabeneick-outage-short-bbf,model,0.138825,0.861175,0.0,0.861175,unknown
+2026-11-07T1739-timeline-edc9f861a2,2026-11-07,timeline,,7.397,unknown,unknown,model,0.396807,0.603193,0.0,0.603193,unknown
+2026-11-08T1331-timeline-98de46c478,2026-11-08,timeline,,12.249,unknown,unknown,model,0.490898,0.509102,0.0,0.509102,unknown
+2026-11-08T2355-timeline-22f3466316,2026-11-08,timeline,,4.653,bbf,rule:rabeneick-outage-short-bbf,model,0.192968,0.807032,0.0,0.807032,unknown
+2026-11-09T0719-strava-20917148143,2026-11-09,strava,Morning Ride,32.14,unknown,unknown,model,0.796522,0.203478,0.0,0.203478,unknown
+2026-11-09T1541-timeline-274b9fd312,2026-11-09,timeline,,9.913,unknown,unknown,model,0.479508,0.520492,0.0,0.520492,unknown
+2026-11-10T0735-strava-20929860710,2026-11-10,strava,Morning Ride,30.79,unknown,unknown,model,0.792571,0.207429,0.0,0.207429,unknown
+2026-11-10T1410-strava-20933356450,2026-11-10,strava,Afternoon Ride,5.76,bbf,rule:rabeneick-outage-short-bbf,model,0.238438,0.761562,0.0,0.761562,unknown
+2026-11-10T1554-timeline-600b18c9e5,2026-11-10,timeline,,4.65,bbf,rule:rabeneick-outage-short-bbf,model,0.203064,0.796936,0.0,0.796936,unknown
+2026-11-11T0736-timeline-a2aecf4eee,2026-11-11,timeline,,10.666,unknown,unknown,model,0.464755,0.535245,0.0,0.535245,unknown
+2026-11-11T1559-timeline-c9da018e82,2026-11-11,timeline,,5.504,bbf,rule:rabeneick-outage-short-bbf,model,0.222566,0.777434,0.0,0.777434,unknown
+2026-11-11T1726-timeline-ff93d14e4d,2026-11-11,timeline,,2.841,bbf,rule:rabeneick-outage-short-bbf,model,0.119575,0.880425,0.0,0.880425,unknown
+2026-11-12T0756-strava-20956843669,2026-11-12,strava,Morning Ride,31.602,unknown,unknown,model,0.780358,0.219642,0.0,0.219642,unknown
+2026-11-12T1345-timeline-a0482d3500,2026-11-12,timeline,,2.588,bbf,rule:rabeneick-outage-short-bbf,model,0.109778,0.890222,0.0,0.890222,unknown
+2026-11-13T0714-strava-20968490390,2026-11-13,strava,"Achtung Eis, kein gutes Fahrradwetter",8.47,unknown,unknown,model,0.436073,0.563927,0.0,0.563927,unknown
+2026-11-13T1545-timeline-8f65f49c7d,2026-11-13,timeline,,3.852,bbf,rule:rabeneick-outage-short-bbf,model,0.198266,0.801734,0.0,0.801734,unknown
+2026-11-13T1650-timeline-e88b9c6127,2026-11-13,timeline,,1.215,bbf,rule:rabeneick-outage-short-bbf,model,0.05016,0.94984,0.0,0.94984,very_sure_city
+2026-11-14T1603-timeline-f24462053c,2026-11-14,timeline,,2.291,bbf,rule:rabeneick-outage-short-bbf,model,0.103254,0.896746,0.0,0.896746,unknown
+2026-11-14T1822-timeline-0bf8dbeae1,2026-11-14,timeline,,24.669,unknown,unknown,model,0.720235,0.279765,0.0,0.279765,unknown
+2026-11-15T1328-strava-20998217765,2026-11-15,strava,Auf Irrwegen mit Google Maps,28.45,unknown,unknown,model,0.764927,0.235073,0.0,0.235073,unknown
+2026-11-16T0727-strava-21005424747,2026-11-16,strava,Morning Ride,11.98,unknown,unknown,model,0.44465,0.55535,0.0,0.55535,unknown
+2026-11-16T0832-strava-21005824705,2026-11-16,strava,Morning Ride,20.62,unknown,unknown,model,0.71824,0.28176,0.0,0.28176,unknown
+2026-11-16T1552-timeline-a0b96d97f8,2026-11-16,timeline,,9.381,unknown,unknown,model,0.387649,0.612351,0.0,0.612351,unknown
+2026-11-16T1800-timeline-1c674e1fa7,2026-11-16,timeline,,2.606,bbf,rule:rabeneick-outage-short-bbf,model,0.112632,0.887368,0.0,0.887368,unknown
+2026-11-17T0756-strava-21017885950,2026-11-17,strava,Morning Ride,9.326,bbf,rule:rabeneick-outage-short-bbf,model,0.464299,0.535701,0.0,0.535701,unknown
+2026-11-17T1126-strava-21019574106,2026-11-17,strava,Lunch Ride,3.1,bbf,rule:rabeneick-outage-short-bbf,model,0.129995,0.870005,0.0,0.870005,unknown
+2026-11-17T1400-timeline-9b21f0a138,2026-11-17,timeline,,5.709,bbf,rule:rabeneick-outage-short-bbf,model,0.237756,0.762244,0.0,0.762244,unknown
+2026-11-17T1558-timeline-06f370c7d8,2026-11-17,timeline,,6.745,unknown,unknown,model,0.342961,0.657039,0.0,0.657039,unknown
+2026-11-17T1739-timeline-93da0ca124,2026-11-17,timeline,,0.733,bbf,rule:rabeneick-outage-short-bbf,model,0.029447,0.970553,0.0,0.970553,very_sure_city
+2026-11-18T1200-timeline-b98f4eafb9,2026-11-18,timeline,,1.915,bbf,rule:rabeneick-outage-short-bbf,model,0.130227,0.869773,0.0,0.869773,unknown
+2026-11-18T1643-timeline-5a985f2800,2026-11-18,timeline,,2.17,bbf,rule:rabeneick-outage-short-bbf,model,0.144032,0.855968,0.0,0.855968,unknown
+2026-11-19T0730-strava-21043999184,2026-11-19,strava,Morning Ride,42.97,unknown,unknown,model,0.853633,0.146367,0.0,0.146367,unknown
+2026-11-20T0705-timeline-fe0dd2d2a6,2026-11-20,timeline,,2.188,bbf,rule:rabeneick-outage-short-bbf,model,0.094679,0.905321,0.0,0.905321,very_sure_city
+2026-11-20T0751-timeline-cfdd9652f7,2026-11-20,timeline,,4.716,bbf,rule:rabeneick-outage-short-bbf,model,0.19321,0.80679,0.0,0.80679,unknown
+2026-11-20T1512-timeline-59666513f1,2026-11-20,timeline,,4.529,bbf,rule:rabeneick-outage-short-bbf,model,0.187443,0.812557,0.0,0.812557,unknown
+2026-11-20T1601-timeline-69e9868569,2026-11-20,timeline,,6.168,unknown,unknown,model,0.270181,0.729819,0.0,0.729819,unknown
+2026-11-21T1510-timeline-322916c9c3,2026-11-21,timeline,,3.832,bbf,rule:rabeneick-outage-short-bbf,model,0.163486,0.836514,0.0,0.836514,unknown
+2026-11-21T1718-timeline-c5d6ebcbdc,2026-11-21,timeline,,3.11,bbf,rule:rabeneick-outage-short-bbf,model,0.133691,0.866309,0.0,0.866309,unknown
+2026-11-21T1847-timeline-6a39031ffd,2026-11-21,timeline,,0.257,bbf,rule:rabeneick-outage-short-bbf,model,0.011003,0.988997,0.0,0.988997,very_sure_city
+2026-11-22T0854-strava-21080570044,2026-11-22,strava,Morning Ride,41.65,unknown,unknown,model,0.852017,0.147983,0.0,0.147983,unknown
+2026-11-23T0739-strava-21091553873,2026-11-23,strava,Morning Ride,12.17,unknown,unknown,model,0.525718,0.474282,0.0,0.474282,unknown
+2026-11-23T1536-timeline-b1462fa1ef,2026-11-23,timeline,,3.424,bbf,rule:rabeneick-outage-short-bbf,model,0.147544,0.852456,0.0,0.852456,unknown
+2026-11-24T0742-strava-21104196002,2026-11-24,strava,Morning Ride,13.79,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-11-24T1403-timeline-8ae36197b9,2026-11-24,timeline,,9.839,unknown,unknown,model,0.432552,0.567448,0.0,0.567448,unknown
+2026-11-24T1556-timeline-45e1317780,2026-11-24,timeline,,5.167,bbf,rule:rabeneick-outage-short-bbf,model,0.220613,0.779387,0.0,0.779387,unknown
+2026-11-25T0721-strava-21116514973,2026-11-25,strava,Morning Ride,15.17,rose,manual,manual,1.0,0.0,0.0,0.0,very_sure_rose
+2026-11-25T1246-timeline-189856b21f,2026-11-25,timeline,,3.413,bbf,rule:rabeneick-outage-short-bbf,model,0.148869,0.851131,0.0,0.851131,unknown
+2026-11-25T1601-timeline-1c56b9072c,2026-11-25,timeline,,5.726,bbf,rule:rabeneick-outage-short-bbf,model,0.243167,0.756833,0.0,0.756833,unknown
+2026-11-25T1651-timeline-3e7e84c727,2026-11-25,timeline,,3.672,bbf,rule:rabeneick-outage-short-bbf,model,0.157381,0.842619,0.0,0.842619,unknown
+2026-11-26T0731-strava-21128596292,2026-11-26,strava,Morning Ride,28.79,unknown,unknown,model,0.764865,0.235135,0.0,0.235135,unknown
+2026-11-26T1322-strava-21130944079,2026-11-26,strava,Afternoon Ride,6.47,unknown,unknown,model,0.281038,0.718962,0.0,0.718962,unknown
+2026-11-27T1709-timeline-59922503ce,2026-11-27,timeline,,6.03,unknown,unknown,model,0.267588,0.732412,0.0,0.732412,unknown
+2026-11-27T2006-timeline-dae29ebfaa,2026-11-27,timeline,,4.424,bbf,rule:rabeneick-outage-short-bbf,model,0.193932,0.806068,0.0,0.806068,unknown
+2026-11-28T1147-strava-21152547181,2026-11-28,strava,Lunch Ride,7.27,unknown,unknown,model,0.312341,0.687659,0.0,0.687659,unknown
+2026-11-28T1816-timeline-41f4d3f750,2026-11-28,timeline,,8.778,unknown,unknown,model,0.372569,0.627431,0.0,0.627431,unknown
+2026-11-30T0731-timeline-5b67ae23ff,2026-11-30,timeline,,15.936,unknown,unknown,model,0.633014,0.366986,0.0,0.366986,unknown
+2026-11-30T1534-timeline-594ae28389,2026-11-30,timeline,,5.484,bbf,rule:rabeneick-outage-short-bbf,model,0.238548,0.761452,0.0,0.761452,unknown
+2026-12-01T0722-timeline-d26cb4fd35,2026-12-01,timeline,,14.777,unknown,unknown,model,0.598473,0.401527,0.0,0.401527,unknown
+2026-12-01T1412-timeline-d229f50b7e,2026-12-01,timeline,,7.254,unknown,unknown,model,0.323313,0.676687,0.0,0.676687,unknown
+2026-12-01T1559-timeline-f63e69dce5,2026-12-01,timeline,,5.879,bbf,rule:rabeneick-outage-short-bbf,model,0.266952,0.733048,0.0,0.733048,unknown
+2026-12-02T0714-timeline-f5b58b24ed,2026-12-02,timeline,,12.082,unknown,unknown,model,0.520984,0.479016,0.0,0.479016,unknown
+2026-12-02T1039-timeline-77b41fedbb,2026-12-02,timeline,,6.021,unknown,unknown,model,0.264678,0.735322,0.0,0.735322,unknown
+2026-12-02T1244-timeline-8d0b201c0a,2026-12-02,timeline,,8.91,unknown,unknown,model,0.349683,0.650317,0.0,0.650317,unknown
+2026-12-02T1545-timeline-ebf7262ec5,2026-12-02,timeline,,12.902,unknown,unknown,model,0.567021,0.432979,0.0,0.432979,unknown
+2026-12-03T0712-strava-21211561614,2026-12-03,strava,Morning Ride,45.38,unknown,unknown,model,0.855095,0.144905,0.0,0.144905,unknown
+2026-12-04T0703-timeline-2dfd3fe40a,2026-12-04,timeline,,13.455,unknown,unknown,model,0.579787,0.420213,0.0,0.420213,unknown
+2026-12-04T1012-timeline-1d6d9a0eb8,2026-12-04,timeline,,1.64,bbf,rule:rabeneick-outage-short-bbf,model,0.069917,0.930083,0.0,0.930083,very_sure_city
+2026-12-07T0732-strava-21258468630,2026-12-07,strava,Wahoo Test,23.27,unknown,unknown,model,0.723429,0.276571,0.0,0.276571,unknown
+2026-12-07T1726-timeline-5825214999,2026-12-07,timeline,,7.238,unknown,unknown,model,0.288837,0.711163,0.0,0.711163,unknown
+2026-12-08T0719-timeline-b15ab52db4,2026-12-08,timeline,,11.055,unknown,unknown,model,0.479058,0.520942,0.0,0.520942,unknown
+2026-12-08T1402-timeline-1c313b818e,2026-12-08,timeline,,6.013,unknown,unknown,model,0.245011,0.754989,0.0,0.754989,unknown
+2026-12-08T1546-timeline-3a67aeaa1e,2026-12-08,timeline,,6.339,unknown,unknown,model,0.280311,0.719689,0.0,0.719689,unknown
+2026-12-09T0702-timeline-a6d555afd4,2026-12-09,timeline,,9.683,unknown,unknown,model,0.426166,0.573834,0.0,0.573834,unknown
+2026-12-09T1457-timeline-74c35f36f1,2026-12-09,timeline,,8.07,unknown,unknown,model,0.32038,0.67962,0.0,0.67962,unknown
+2026-12-09T1630-timeline-0c44da6f14,2026-12-09,timeline,,2.135,bbf,rule:rabeneick-outage-short-bbf,model,0.092338,0.907662,0.0,0.907662,very_sure_city
+2026-12-09T2211-strava-21290669974,2026-12-09,strava,Cycling,2.72,bbf,rule:rabeneick-outage-short-bbf,model,0.175875,0.824125,0.0,0.824125,unknown
+2026-12-10T0722-strava-21296198363,2026-12-10,strava,Cycling,16.46,unknown,unknown,model,0.627843,0.372157,0.372157,0.0,unknown
+2026-12-10T1250-strava-21304864808,2026-12-10,strava,Cycling,10.4,unknown,unknown,model,0.512613,0.487387,0.487387,0.0,unknown
+2026-12-11T0714-strava-21343654631,2026-12-11,strava,Cycling,15.9,unknown,unknown,model,0.624832,0.375168,0.375168,0.0,unknown
+2026-12-12T1519-strava-21343664478,2026-12-12,strava,Cycling,4.244,unknown,unknown,model,0.17837,0.82163,0.82163,0.0,unknown
+2026-12-12T2235-strava-21343654845,2026-12-12,strava,Cycling,3.86,unknown,unknown,model,0.165166,0.834834,0.834834,0.0,unknown
+2026-12-14T0721-strava-21343663562,2026-12-14,strava,Cycling,6.849,unknown,unknown,model,0.381008,0.618992,0.618992,0.0,unknown
+2026-12-14T1552-strava-21343650879,2026-12-14,strava,Cycling,4.27,unknown,unknown,model,0.180461,0.819539,0.819539,0.0,unknown
+2026-12-14T1651-timeline-1b0e37088e,2026-12-14,timeline,,1.761,unknown,unknown,model,0.072451,0.927549,0.927549,0.0,very_sure_city
+2026-12-15T1637-strava-21362407126,2026-12-15,strava,Cycling,4.419,unknown,unknown,model,0.182825,0.817175,0.817175,0.0,unknown
+2026-12-16T0731-strava-21363312968,2026-12-16,strava,Cycling,31.89,unknown,unknown,model,0.794617,0.205383,0.205383,0.0,unknown
+2026-12-16T1045-strava-21363899639,2026-12-16,strava,Cycling,2.85,unknown,unknown,model,0.127834,0.872166,0.872166,0.0,unknown
+2026-12-16T1218-strava-21367688586,2026-12-16,strava,Cycling,8.65,unknown,unknown,model,0.381865,0.618135,0.618135,0.0,unknown
+2026-12-16T1702-timeline-8cebe61669,2026-12-16,timeline,,1.571,unknown,unknown,model,0.063931,0.936069,0.936069,0.0,very_sure_city
+2026-12-17T0722-strava-21374534951,2026-12-17,strava,Cycling,23.27,unknown,unknown,model,0.721555,0.278445,0.278445,0.0,unknown
+2026-12-17T1518-strava-21406076953,2026-12-17,strava,Cycling,3.18,unknown,unknown,model,0.207374,0.792626,0.792626,0.0,unknown
+2026-12-19T1014-timeline-dd5342beac,2026-12-19,timeline,,2.075,unknown,unknown,model,0.093788,0.906212,0.906212,0.0,very_sure_city
+2026-12-19T1511-timeline-b527486870,2026-12-19,timeline,,1.595,unknown,unknown,model,0.067262,0.932738,0.932738,0.0,very_sure_city
+2026-12-20T0905-strava-21412554016,2026-12-20,strava,Cycling,10.53,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-12-20T1500-strava-21412559795,2026-12-20,strava,Cycling,4.03,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-12-20T1630-strava-21412531259,2026-12-20,strava,Cycling,26.31,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-12-21T1116-timeline-d3ffd44ddb,2026-12-21,timeline,,1.664,unknown,unknown,model,0.106858,0.893142,0.893142,0.0,unknown
+2026-12-21T1336-strava-21429092521,2026-12-21,strava,Cycling,0.89,unknown,unknown,model,0.053147,0.946853,0.946853,0.0,very_sure_city
+2026-12-21T1556-strava-21429096329,2026-12-21,strava,Cycling,8.43,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-12-22T1049-strava-21429657443,2026-12-22,strava,Cycling,3.767,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-12-22T1643-timeline-d29e249a3a,2026-12-22,timeline,,3.769,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city
+2026-12-22T1911-timeline-bada5a8549,2026-12-22,timeline,,3.774,rabeneick,manual,manual,0.0,1.0,1.0,0.0,very_sure_city

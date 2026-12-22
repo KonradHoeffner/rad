@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from .geo import haversine_m, read_gpx
+from .geo import haversine_m, read_gpx, split_track_segments
 from .model import load_activity, local_end, local_start
 from .util import LOCAL_TZ, parse_date
 
@@ -34,16 +34,8 @@ DEFAULT_WIDTH = 3840
 DEFAULT_HEIGHT = 2160
 DEFAULT_POSTER_LONG_EDGE = 15360  # 16K UHD long edge for zoomable posters
 MAX_POSTER_TILE_ZOOM = 16  # z16 already covers 16K width at the default viewport
-# German DIN A paper sizes, landscape orientation: width x height in millimetres.
-DIN_A_LANDSCAPE_MM = {
-    "A0": (1189, 841),
-    "A1": (841, 594),
-    "A2": (594, 420),
-    "A3": (420, 297),
-    "A4": (297, 210),
-}
-DIN_A_SIZES = tuple(DIN_A_LANDSCAPE_MM)
-DIN_A_POSTER_DPI = 300
+POSTER_ASPECT_RATIO = math.sqrt(2.0)  # DIN A / ISO paper aspect, any print size
+POSTER_ORIENTATIONS = ("landscape", "portrait", "both")
 DEFAULT_FPS = 30
 DEFAULT_DURATION_S = 60.0
 DEFAULT_HALF_LIFE_DAYS = 45.0
@@ -82,36 +74,35 @@ def default_video_path(
 
 
 def default_poster_path(
-    out_path: str | Path, year_label: str, poster_size: str | None = None
+    out_path: str | Path, year_label: str, orientation: str = "landscape"
 ) -> Path:
     """Poster path independent of the video resolution in ``out_path``."""
+    key = str(orientation).strip().lower()
+    if key not in ("landscape", "portrait"):
+        raise ValueError(
+            f"unsupported poster orientation {orientation!r}; choose landscape or portrait"
+        )
     path = Path(out_path)
     slug = year_label.replace("–", "-")
-    suffix = f"-{poster_size.upper()}" if poster_size else ""
+    suffix = "-portrait" if key == "portrait" else ""
     return path.with_name(f"{slug}-leipzig-heatmap-poster{suffix}.jpg")
 
 
-def din_a_poster_dimensions(size: str, dpi: int = DIN_A_POSTER_DPI) -> tuple[int, int]:
-    """Landscape DIN A poster dimensions at print resolution (A0/A1/A2...)."""
-    key = str(size).strip().upper()
-    if key not in DIN_A_LANDSCAPE_MM:
-        raise ValueError(
-            f"unsupported DIN A size {size!r}; choose from {', '.join(DIN_A_SIZES)}"
-        )
-    if dpi <= 0:
-        raise ValueError("poster DPI must be positive")
-    width_mm, height_mm = DIN_A_LANDSCAPE_MM[key]
-    return round(width_mm / 25.4 * dpi), round(height_mm / 25.4 * dpi)
-
-
 def default_poster_dimensions(
-    width: int, height: int, long_edge: int = DEFAULT_POSTER_LONG_EDGE
+    orientation: str = "landscape", long_edge: int = DEFAULT_POSTER_LONG_EDGE
 ) -> tuple[int, int]:
-    """Poster size: the video aspect ratio scaled to at least 16K (15360 px)."""
-    if width <= 0 or height <= 0 or long_edge <= 0:
-        raise ValueError("video and poster dimensions must be positive")
-    scale = max(1.0, long_edge / max(width, height))
-    return max(1, round(width * scale)), max(1, round(height * scale))
+    """Poster size at DIN/ISO A aspect ratio, scaled to a 16K long edge."""
+    if long_edge <= 0:
+        raise ValueError("poster long edge must be positive")
+    key = str(orientation).strip().lower()
+    short_edge = max(1, round(long_edge / POSTER_ASPECT_RATIO))
+    if key == "landscape":
+        return long_edge, short_edge
+    if key == "portrait":
+        return short_edge, long_edge
+    raise ValueError(
+        f"unsupported poster orientation {orientation!r}; choose landscape or portrait"
+    )
 
 
 def save_poster_image(image, path: str | Path) -> None:
@@ -386,40 +377,58 @@ def sample_route(
     if len(points) < 2 or step_m <= 0:
         return []
 
-    segments: list[tuple[int, float]] = []
+    runs = [run for run in split_track_segments(points) if len(run) >= 2]
+    if not runs:
+        return []
+
     total_m = 0.0
-    for index in range(len(points) - 1):
-        a = points[index]
-        b = points[index + 1]
-        distance = haversine_m(a.lat, a.lon, b.lat, b.lon)
-        if distance > 0:
-            segments.append((index, distance))
-            total_m += distance
+    for run in runs:
+        total_m += sum(
+            haversine_m(a.lat, a.lon, b.lat, b.lon)
+            for a, b in zip(run, run[1:])
+        )
     if total_m <= 0:
         return []
 
-    result: list[tuple[float, float, float]] = []
-    first = points[0]
-    result.append((first.lat, first.lon, start_day))
+    def time_at(distance: float) -> float:
+        return start_day + duration_day * (distance / total_m)
 
+    result: list[tuple[float, float, float]] = []
     travelled = 0.0
     next_at = step_m
-    for index, distance in segments:
-        a = points[index]
-        b = points[index + 1]
-        while next_at <= travelled + distance:
-            fraction_on_segment = (next_at - travelled) / distance
-            lat = a.lat + (b.lat - a.lat) * fraction_on_segment
-            lon = a.lon + (b.lon - a.lon) * fraction_on_segment
-            when = start_day + duration_day * (next_at / total_m)
-            result.append((lat, lon, when))
-            next_at += step_m
-        travelled += distance
-
-    last = points[-1]
-    last_time = start_day + duration_day
-    if total_m - (next_at - step_m) >= step_m * 0.25:
-        result.append((last.lat, last.lon, last_time))
+    for run_index, run in enumerate(runs):
+        first = run[0]
+        if run_index == 0:
+            result.append((first.lat, first.lon, start_day))
+        else:
+            result.append((first.lat, first.lon, time_at(travelled)))
+        run_start = travelled
+        for a, b in zip(run, run[1:]):
+            distance = haversine_m(a.lat, a.lon, b.lat, b.lon)
+            if distance <= 0:
+                continue
+            while next_at <= travelled + distance:
+                fraction_on_segment = (next_at - travelled) / distance
+                lat = a.lat + (b.lat - a.lat) * fraction_on_segment
+                lon = a.lon + (b.lon - a.lon) * fraction_on_segment
+                result.append((lat, lon, time_at(next_at)))
+                next_at += step_m
+            travelled += distance
+        last = run[-1]
+        if (
+            run_index == len(runs) - 1
+            and total_m - (next_at - step_m) >= step_m * 0.25
+        ):
+            result.append((last.lat, last.lon, start_day + duration_day))
+        elif run_index < len(runs) - 1 and travelled - run_start > 0:
+            # Preserve each continuous run's endpoint without bridging to the
+            # next run across a discontinuity.
+            if not (
+                result
+                and result[-1][0] == last.lat
+                and result[-1][1] == last.lon
+            ):
+                result.append((last.lat, last.lon, time_at(travelled)))
     return result
 
 
@@ -766,27 +775,28 @@ def route_edge_anchor(
         return south <= point.lat <= north and west <= point.lon <= east
 
     crossings: list[tuple[float, float]] = []
-    for a, b in zip(points, points[1:]):
-        if inside(a) == inside(b):
-            continue
-        candidates: list[tuple[float, float]] = []
-        dlat = b.lat - a.lat
-        dlon = b.lon - a.lon
-        if abs(dlat) > 1e-12:
-            for lat_edge in (south, north):
-                t = (lat_edge - a.lat) / dlat
-                if 0.0 <= t <= 1.0:
-                    lon = a.lon + t * dlon
-                    if west - 1e-9 <= lon <= east + 1e-9:
-                        candidates.append((lat_edge, lon))
-        if abs(dlon) > 1e-12:
-            for lon_edge in (west, east):
-                t = (lon_edge - a.lon) / dlon
-                if 0.0 <= t <= 1.0:
-                    lat = a.lat + t * dlat
-                    if south - 1e-9 <= lat <= north + 1e-9:
-                        candidates.append((lat, lon_edge))
-        crossings.extend(candidates)
+    for run in split_track_segments(points):
+        for a, b in zip(run, run[1:]):
+            if inside(a) == inside(b):
+                continue
+            candidates: list[tuple[float, float]] = []
+            dlat = b.lat - a.lat
+            dlon = b.lon - a.lon
+            if abs(dlat) > 1e-12:
+                for lat_edge in (south, north):
+                    t = (lat_edge - a.lat) / dlat
+                    if 0.0 <= t <= 1.0:
+                        lon = a.lon + t * dlon
+                        if west - 1e-9 <= lon <= east + 1e-9:
+                            candidates.append((lat_edge, lon))
+            if abs(dlon) > 1e-12:
+                for lon_edge in (west, east):
+                    t = (lon_edge - a.lon) / dlon
+                    if 0.0 <= t <= 1.0:
+                        lat = a.lat + t * dlat
+                        if south - 1e-9 <= lat <= north + 1e-9:
+                            candidates.append((lat, lon_edge))
+            crossings.extend(candidates)
 
     if crossings:
         crossing = min(
@@ -838,8 +848,16 @@ def load_edge_destinations(
         points = read_gpx(gpx_path)
         if not points:
             continue
+        valid_points = [
+            point
+            for run in split_track_segments(points)
+            if len(run) >= 2
+            for point in run
+        ]
+        if not valid_points:
+            continue
         far = max(
-            points,
+            valid_points,
             key=lambda point: haversine_m(
                 viewport.center_lat, viewport.center_lon, point.lat, point.lon
             ),
@@ -1280,17 +1298,17 @@ def generate_heatmap_video(
     poster_path: str | Path | None = None,
     poster_width: int | None = None,
     poster_height: int | None = None,
-    poster_size: str | None = None,
+    poster_orientation: str = "both",
     poster_only: bool = False,
     progress_callback=None,
 ) -> dict:
     """Render an animated heatmap video of rides accumulating over time.
 
     Without ``year``/``start_year``/``end_year`` all activity years found in
-    the archive are included. The poster is rendered separately at very high
-    resolution (default 16K, 15360x8640 for 16:9 video) for zooming and scrolling.
-    With ``poster_only=True`` only the poster is rendered; no ffmpeg encoding or
-    video frames are produced.
+    the archive are included. Posters are rendered separately at very high
+    resolution (16K long edge, DIN/ISO A aspect ratio) in landscape and
+    portrait. With ``poster_only=True`` only posters are rendered; no ffmpeg
+    encoding or video frames are produced.
     """
     np, Image, ImageDraw, ImageFont = _require_video_dependencies()
     if not poster_only and shutil.which("ffmpeg") is None:
@@ -1304,22 +1322,50 @@ def generate_heatmap_video(
     if heat_scale <= 0:
         raise ValueError("heat_scale must be positive")
     resolved_preset = resolve_preset(encoder, preset)
-    resolved_poster_size: str | None = None
-    if poster_size:
-        resolved_poster_size = str(poster_size).strip().upper()
+    resolved_orientation = str(poster_orientation or "both").strip().lower()
+    if resolved_orientation not in POSTER_ORIENTATIONS:
+        raise ValueError(
+            f"unsupported poster orientation {poster_orientation!r}; "
+            f"choose from {', '.join(POSTER_ORIENTATIONS)}"
+        )
+    if (poster_width is not None or poster_height is not None) and resolved_orientation == "both":
+        raise ValueError(
+            "use --poster-orientation landscape|portrait with --poster-width/--poster-height"
+        )
+    orientations = (
+        ["landscape", "portrait"]
+        if resolved_orientation == "both"
+        else [resolved_orientation]
+    )
+    poster_specs: list[dict] = []
+    for orientation in orientations:
         if poster_width is not None or poster_height is not None:
-            raise ValueError(
-                "use --poster-size or --poster-width/--poster-height, not both"
-            )
-        poster_width, poster_height = din_a_poster_dimensions(resolved_poster_size)
-    elif poster_width is None and poster_height is None:
-        poster_width, poster_height = default_poster_dimensions(width, height)
-    elif poster_width is None:
-        poster_width = max(1, round(poster_height * width / height))
-    elif poster_height is None:
-        poster_height = max(1, round(poster_width * height / width))
-    if poster_width <= 0 or poster_height <= 0:
-        raise ValueError("poster width and height must be positive")
+            p_w, p_h = poster_width, poster_height
+            if p_w is None:
+                p_w = max(
+                    1,
+                    round(
+                        p_h / POSTER_ASPECT_RATIO
+                        if orientation == "landscape"
+                        else p_h * POSTER_ASPECT_RATIO
+                    ),
+                )
+            if p_h is None:
+                p_h = max(
+                    1,
+                    round(
+                        p_w * POSTER_ASPECT_RATIO
+                        if orientation == "landscape"
+                        else p_w / POSTER_ASPECT_RATIO
+                    ),
+                )
+        else:
+            p_w, p_h = default_poster_dimensions(orientation)
+        if p_w <= 0 or p_h <= 0:
+            raise ValueError("poster width and height must be positive")
+        poster_specs.append(
+            {"orientation": orientation, "width": p_w, "height": p_h}
+        )
 
     root = Path(root)
     years = resolve_year_selection(root, year, start_year, end_year)
@@ -1330,9 +1376,18 @@ def generate_heatmap_video(
         else default_video_path(root, year_label, width, height)
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    if poster_path is None:
-        poster_path = default_poster_path(out_path, year_label, resolved_poster_size)
-    poster_path = Path(poster_path)
+    base_poster_path = Path(poster_path) if poster_path is not None else None
+    for spec in poster_specs:
+        if base_poster_path is None:
+            spec["path"] = default_poster_path(
+                out_path, year_label, spec["orientation"]
+            )
+        elif len(poster_specs) > 1 and spec["orientation"] == "portrait":
+            spec["path"] = base_poster_path.with_name(
+                f"{base_poster_path.stem}-portrait{base_poster_path.suffix}"
+            )
+        else:
+            spec["path"] = base_poster_path
     if tile_dir is None:
         tile_dir = root / "work" / "tiles" / "esri-satellite"
 
@@ -1481,87 +1536,106 @@ def generate_heatmap_video(
         except OSError:
             pass
 
-    if progress_callback:
-        progress_callback(
-            f"Rendering high-resolution poster {poster_width}x{poster_height}…"
+    poster_stats_text = (
+        f"{format_int_de(sum(ride['distance_km'] for ride in rides))} km · "
+        f"{format_ride_count(len(rides))}"
+    )
+    poster_results: list[dict] = []
+    for spec in poster_specs:
+        orientation = spec["orientation"]
+        poster_width = spec["width"]
+        poster_height = spec["height"]
+        poster_path = spec["path"]
+        if progress_callback:
+            progress_callback(
+                f"Rendering high-resolution {orientation} poster "
+                f"{poster_width}x{poster_height}…"
+            )
+        poster_aspect = poster_width / poster_height
+        poster_base_viewport = MapViewport(
+            center_lat=center_lat,
+            center_lon=center_lon,
+            height_km=height_km,
+            aspect=poster_aspect,
+            zoom=tile_zoom,
         )
-    poster_aspect = poster_width / poster_height
-    poster_base_viewport = MapViewport(
-        center_lat=center_lat,
-        center_lon=center_lon,
-        height_km=height_km,
-        aspect=poster_aspect,
-        zoom=tile_zoom,
-    )
-    poster_zoom = max(
-        tile_zoom,
-        min(
-            MAX_POSTER_TILE_ZOOM,
-            zoom_for_dimensions(poster_base_viewport, poster_width, poster_height),
-        ),
-    )
-    poster_viewport = MapViewport(
-        center_lat=center_lat,
-        center_lon=center_lon,
-        height_km=height_km,
-        aspect=poster_aspect,
-        zoom=poster_zoom,
-    )
-    # Poster heat is rendered on a quarter-width grid and upscaled bicubically;
-    # the Gaussian brush scales with grid width so routes look identical at any
-    # output resolution without the enormous scatter cost of a full 16K grid.
-    poster_grid_width = max(1, poster_width // 4)
-    poster_grid_height = max(1, poster_height // 4)
-    poster_offsets_x, poster_offsets_y, poster_kernel = _scaled_stamp_kernel(
-        np, poster_grid_width, width_factor=POSTER_ROUTE_WIDTH_FACTOR
-    )
-    poster_heat = _final_heat_for_poster(
-        np,
-        poster_viewport,
-        samples,
-        poster_grid_width,
-        poster_grid_height,
-        poster_offsets_x,
-        poster_offsets_y,
-        poster_kernel,
-    )
-    poster_base_rgb = build_basemap(
-        poster_viewport, poster_width, poster_height, tile_dir, offline=offline
-    )
-    poster_base_image = Image.fromarray(poster_base_rgb, "RGB").convert("RGBA")
-    poster_edge_labels = load_edge_destinations(root, years, poster_viewport)
-    poster_overlay, poster_layout = _build_static_overlay(
-        Image, ImageDraw, ImageFont, poster_width, poster_height,
-        years, start_date, end_exclusive, half_life_days, lut,
-        edge_labels=poster_edge_labels,
-        include_legend=False,
-        all_time=True,
-        include_timeline=False,
-        compact_panels=True,
-    )
-    poster_frame = _render_frame(
-        np, Image, ImageDraw,
-        heat=poster_heat,
-        heat_scale=heat_scale,
-        lut=lut,
-        base_image=poster_base_image,
-        static_overlay=poster_overlay,
-        layout=poster_layout,
-        frame_width=poster_width,
-        frame_height=poster_height,
-        date_text=None,
-        stats_text=(
-            f"{format_int_de(sum(ride['distance_km'] for ride in rides))} km · "
-            f"{format_ride_count(len(rides))}"
-        ),
-        progress=1.0,
-    )
-    save_poster_image(poster_frame.convert("RGB"), poster_path)
+        poster_zoom = max(
+            tile_zoom,
+            min(
+                MAX_POSTER_TILE_ZOOM,
+                zoom_for_dimensions(poster_base_viewport, poster_width, poster_height),
+            ),
+        )
+        poster_viewport = MapViewport(
+            center_lat=center_lat,
+            center_lon=center_lon,
+            height_km=height_km,
+            aspect=poster_aspect,
+            zoom=poster_zoom,
+        )
+        # Poster heat is rendered on a quarter-width grid and upscaled bicubically;
+        # the Gaussian brush scales with grid width so routes look identical at any
+        # output resolution without the enormous scatter cost of a full 16K grid.
+        poster_grid_width = max(1, poster_width // 4)
+        poster_grid_height = max(1, poster_height // 4)
+        poster_offsets_x, poster_offsets_y, poster_kernel = _scaled_stamp_kernel(
+            np, poster_grid_width, width_factor=POSTER_ROUTE_WIDTH_FACTOR
+        )
+        poster_heat = _final_heat_for_poster(
+            np,
+            poster_viewport,
+            samples,
+            poster_grid_width,
+            poster_grid_height,
+            poster_offsets_x,
+            poster_offsets_y,
+            poster_kernel,
+        )
+        poster_base_rgb = build_basemap(
+            poster_viewport, poster_width, poster_height, tile_dir, offline=offline
+        )
+        poster_base_image = Image.fromarray(poster_base_rgb, "RGB").convert("RGBA")
+        poster_edge_labels = load_edge_destinations(root, years, poster_viewport)
+        poster_overlay, poster_layout = _build_static_overlay(
+            Image, ImageDraw, ImageFont, poster_width, poster_height,
+            years, start_date, end_exclusive, half_life_days, lut,
+            edge_labels=poster_edge_labels,
+            include_legend=False,
+            all_time=True,
+            include_timeline=False,
+            compact_panels=True,
+        )
+        poster_frame = _render_frame(
+            np, Image, ImageDraw,
+            heat=poster_heat,
+            heat_scale=heat_scale,
+            lut=lut,
+            base_image=poster_base_image,
+            static_overlay=poster_overlay,
+            layout=poster_layout,
+            frame_width=poster_width,
+            frame_height=poster_height,
+            date_text=None,
+            stats_text=poster_stats_text,
+            progress=1.0,
+        )
+        save_poster_image(poster_frame.convert("RGB"), poster_path)
+        poster_results.append(
+            {
+                "path": str(poster_path),
+                "orientation": orientation,
+                "width": poster_width,
+                "height": poster_height,
+                "zoom": poster_zoom,
+            }
+        )
+    primary_poster = poster_results[0]
 
     return {
         "output": None if poster_only else str(out_path),
         "poster_only": poster_only,
-        "poster": str(poster_path),
+        "posters": poster_results,
+        "poster": primary_poster["path"],
         "years": years,
         "label": year_label,
         "start_date": start_date.isoformat(),
@@ -1580,8 +1654,7 @@ def generate_heatmap_video(
         "visible_samples": visible_samples,
         "half_life_days": half_life_days,
         "viewport": viewport,
-        "poster_width": poster_width,
-        "poster_height": poster_height,
-        "poster_size": resolved_poster_size,
-        "poster_zoom": poster_zoom,
+        "poster_width": primary_poster["width"],
+        "poster_height": primary_poster["height"],
+        "poster_zoom": primary_poster["zoom"],
     }

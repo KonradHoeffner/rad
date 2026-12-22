@@ -27,7 +27,8 @@ imports/                             raw Strava/intervals/Google exports (ignore
 reports/<year>.md                    generated statistics
 reports/reconciliation-<year>.md     Strava/Timeline overlap and bike review
 reports/plots/                       overview plots and monthly summary CSV
-reports/video/                       generated Leipzig video + 16K/DIN A posters (gitignored)
+reports/bike-model/                  probabilistic bike attribution report + CSV
+reports/video/                       generated Leipzig video + landscape/portrait 16K posters (gitignored)
 reports/clusters/                    exploratory cluster graphics and summaries
 data/<year>.csv                      generated flat dataset
 src/rad/                             importer, reconciliation, validation, stats, site builder
@@ -183,7 +184,11 @@ is needed when PyYAML is installed system-wide).
 This starts a local-only web app showing all rides in and around Leipzig as a
 frequency heatmap (how often each road/path was ridden). Toggle ride lines to
 click individual rides and see date, distance, speed, bike and route quality.
-Building the JSON from all rides takes about 20 seconds for the current archive;
+GPS/recording discontinuities (jumps >500 m, >100 km/h, backwards time or
+long gaps >120 s with >40 m movement) are split into separate line runs so
+multi-day recordings do not draw straight teleport lines through buildings;
+the same splitting applies to heat samples and video sampling. Building the
+JSON from all rides takes about 20 seconds for the current archive;
 the server binds to loopback only and never uploads ride geometry. The basemap
 tiles are loaded from `openstreetmap.org` and Leaflet/leaflet.heat assets from
 `unpkg.com`, so the browser needs internet access; the map viewport is visible
@@ -213,19 +218,20 @@ and work. Do not enable Pages or push the workflow until that exposure is
 deliberately accepted; for private browsing use the local `rad map`/`rad site`
 server over LAN/Tailscale or an access-controlled host instead.
 
-### Leipzig heatmap video and 16K poster
+### Leipzig heatmap video and 16K posters
 
 ```sh
-# Default 3840x2160 HEVC NVENC video + 15360x8640 all-time poster
+# Default 3840x2160 HEVC NVENC video + landscape and portrait 16K posters
 .venv/bin/python ./rad video
-# Fast 1080p draft without rendering video frames
+# Fast 1080p draft without rendering video frames (both posters)
 .venv/bin/python ./rad video --width 1920 --height 1080 --poster-only \
   --out reports/video/2025-2026-leipzig-heatmap-1080p.mp4
-# Render the 1080p draft video as well (also renders the 16K poster)
+# Render the 1080p draft video as well (also renders both 16K posters)
 .venv/bin/python ./rad video --width 1920 --height 1080 \
   --out reports/video/2025-2026-leipzig-heatmap-1080p.mp4
-# Horizontal German DIN A poster (300 DPI landscape): A0, A1, A2, A3 or A4
-.venv/bin/python ./rad video --poster-only --poster-size A0
+# Only one orientation (landscape or portrait)
+.venv/bin/python ./rad video --poster-only --poster-orientation landscape
+.venv/bin/python ./rad video --poster-only --poster-orientation portrait
 .venv/bin/python ./rad video --year 2026  # single-year cut
 ```
 
@@ -237,28 +243,30 @@ is 3840×2160 at 30 fps; `--width`/`--height` select any even resolution (the
 resolution label in the default output filename follows, e.g. `1080p` or
 `4k`).
 
-Writes the video and a high-resolution poster under `reports/video/` (or
+Writes the video and high-resolution posters under `reports/video/` (or
 `--out`). These outputs are generated locally and **gitignored**, never
-committed; re-run the commands above to regenerate them. The poster default filename is
-independent of the draft resolution:
-`<year-or-range>-leipzig-heatmap-poster.jpg` (i.e.
-`2025-2026-leipzig-heatmap-poster.jpg`; `--poster` overrides it). It defaults
-to a 15360×8640 JPEG (`--poster-width`/`--poster-height` allow other
-sizes/aspects), rendered independently at poster resolution with the same
-framing. `--poster-size A0|A1|A2|A3|A4` selects a horizontal German DIN A
-sheet at 300 DPI (A0 14043×9933, A1 9933×7016, A2 7016×4961, A3 4961×3508,
-A4 3508×2480) and adds the size to the filename, e.g.
-`2025-2026-leipzig-heatmap-poster-A0.jpg`; the 16K 16:9 poster remains the
-default. Local A0/A1/A2 renders are generated under `reports/video/`. Unlike the video, the poster is an **all-time cumulative** heatmap
-(no time fade), omits the recent-intensity legend, and has no bottom timeline
-rail (it is a still image). Poster text is German: title `Konrad Fahrrad
-Leipzig 2025–2026`, German attribution, and the date range `März 2025 –
-Dezember 2026` in the small bottom attribution line. Its top title and stats
-panels are compact, with no subtitle; the top-right panel shows only total
-distance and `Fahrten` (no end-date stamp). Notable rides leaving the viewport
-are tagged at the map edge with destinations from `map_annotations.yaml`
-(currently Halle, Machern and Beucha). Edge tags and poster framing are shared
-with the video.
+committed; re-run the commands above to regenerate them. Poster filenames are
+independent of the draft resolution and use the DIN/ISO A aspect ratio
+(√2) with a 16K long edge, so any print size can be chosen later:
+
+- landscape: `15360×10861` → `<year-or-range>-leipzig-heatmap-poster.jpg`
+  (i.e. `2025-2026-leipzig-heatmap-poster.jpg`);
+- portrait: `10861×15360` → `<year-or-range>-leipzig-heatmap-poster-portrait.jpg`.
+
+`--poster-orientation landscape|portrait|both` defaults to `both` (the two
+posters are rendered sequentially). There are no A0–A4 size presets; use the
+single orientation and `--poster-width`/`--poster-height` for custom pixel
+dimensions. `--poster` overrides the base path; when both orientations are
+rendered, the portrait file gets a `-portrait` suffix. Unlike the video, each
+poster is an **all-time cumulative** heatmap (no time fade), omits the
+recent-intensity legend, and has no bottom timeline rail (it is a still
+image). Poster text is German: title `Konrad Fahrrad Leipzig 2025–2026`,
+German attribution, and the date range `März 2025 – Dezember 2026` in the
+small bottom attribution line. Its top title and stats panels are compact,
+with no subtitle; the top-right panel shows only total distance and `Fahrten`
+(no end-date stamp). Notable rides leaving the viewport are tagged at the map
+edge with destinations from `map_annotations.yaml` (currently Halle, Machern
+and Beucha). Edge tags and poster framing are shared with the video.
 
 Default viewport: centre `51.292°N, 12.375°E`, height `12.5 km` (aspect follows
 width/height); override with `--center-lat`, `--center-lon`, `--height-km`.
@@ -336,9 +344,37 @@ interpolated between sparse anchors and are comparative only.
 
 Writes `monthly_km_weather.png` (monthly distance with Leipzig 2015–2024
 Open-Meteo ERA5 average temperature and precipitation, seasons shaded),
-`weekday_km_by_bike.png` (distance per assigned bike and weekday), and
-`monthly_summary.csv`. Uses the same optional matplotlib dependency as the
-cluster analysis; output lives in [`reports/plots/2026/`](reports/plots/2026/).
+`weekday_km_by_bike.png` (distance per hard-assigned bike and weekday),
+`weekday_km_by_bike_probabilistic.png` (expected fractional km per bike using
+soft probabilities), `weekday_km_by_bike_very_sure.png` (only very-sure Rose /
+city-bike rides versus unknown), and `monthly_summary.csv`. Uses the same
+optional matplotlib/scikit-learn dependencies as the analysis commands; output
+lives in [`reports/plots/2026/`](reports/plots/2026/). Probabilistic plots are
+skipped with a warning if there are too few trusted labels or scikit-learn is
+unavailable.
+
+## Probabilistic bike attribution
+
+```sh
+.venv/bin/python ./rad bike-model --year 2026
+# optional: --threshold 0.9, --out reports/bike-model
+```
+
+Keeps the curated YAML bike fields unchanged and computes fractional expected
+shares instead of overwriting labels. Manual and Strava-gear labels are
+certain; rides before Rose availability are deterministically the city bike;
+all other post-availability rides (currently 305 unknown plus 41 provisional
+BBF-rule rides) are scored by a simple standardized logistic regression (Rose
+vs city) on log distance, log duration, average speed and straightness.
+City probability is allocated to the city bike active that day (BBF during
+the outage window, otherwise Rabeneick). This writes
+`reports/bike-model/2026.md` and `reports/bike-model/2026.csv` with training
+label counts, leave-one-out and month-grouped validation, standardized
+coefficients, hard-vs-expected totals, a very-sure-vs-unknown table at the
+confidence threshold (default 0.9), and threshold sensitivity. With the current
+32 manually confirmed labels (19 Rose, 13 city), validation remains small-sample
+and time-unstable: treat probabilities as uncertainty-weighted estimates for
+diagrams, not reliable per-ride ground truth.
 
 ### Cornering speed analysis
 
@@ -407,14 +443,21 @@ Manual bike corrections always win over rules and Strava gear:
   only rides where accurate raw phone GPS materially improves the fit, while
   preserving curated fields and remaining idempotent.
 - Local interactive ride heatmap (`./rad map`) with toggleable ride lines and
-  per-ride popups.
+  per-ride popups, splitting GPS teleports/time gaps to avoid false lines
+  through buildings.
 - Animated Leipzig heatmap video (`./rad video`) over all archived years with
   chronological build-up and exponential cooling, configurable resolution,
-  HEVC NVENC GPU drafts, satellite basemap, curated edge destination tags and a
-  separate 16K all-time cumulative poster plus horizontal German DIN A
-  landscape presets (`--poster-size A0`–`A4`, 300 DPI).
+  HEVC NVENC GPU drafts, satellite basemap, curated edge destination tags and
+  separate 16K all-time cumulative landscape and portrait posters (DIN/√2
+  aspect ratio, `--poster-orientation landscape|portrait|both`; no A-size
+  presets).
 - Monthly distance + Leipzig climate and weekday-by-bike overview plots
-  (`./rad plots`) plus a monthly CSV summary.
+  (`./rad plots`) plus a monthly CSV summary, including probabilistic expected
+  bike shares and a very-sure-versus-unknown diagram.
+- Probabilistic bike attribution report and per-ride CSV (`./rad bike-model`)
+  with fractional expected km, validation metrics, very-sure threshold
+  sensitivity, and honest small-sample caveats; curated YAML labels remain the
+  source of truth.
 - Declarative bike rules (source, weekdays, time/date window, distance, average
   speed, start/end proximity), manual overrides.
 - Reusable cluster analysis with feature export, k-means, PCA/t-SNE and graphics

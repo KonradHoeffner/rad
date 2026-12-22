@@ -16,7 +16,6 @@ from rad.heatmap_video import (
     build_ffmpeg_command,
     default_poster_dimensions,
     default_poster_path,
-    din_a_poster_dimensions,
     default_video_path,
     edge_anchor,
     load_edge_destinations,
@@ -37,6 +36,7 @@ from rad.heatmap_video import (
 class _Point:
     lat: float
     lon: float
+    time: datetime | None = None
 
 
 class HeatmapVideoHelperTests(unittest.TestCase):
@@ -60,6 +60,23 @@ class HeatmapVideoHelperTests(unittest.TestCase):
         times = [item[2] for item in samples]
         self.assertEqual(times, sorted(times))
         self.assertTrue(all(item[0] >= 51.0 and item[1] == 12.0 for item in samples))
+
+    def test_sample_route_does_not_interpolate_across_gps_jump(self):
+        t0 = datetime(2026, 5, 2, 8, 0, tzinfo=timezone.utc)
+        points = [
+            _Point(51.0000, 12.0, t0),
+            _Point(51.0018, 12.0, t0 + timedelta(seconds=60)),
+            _Point(51.0200, 12.0, t0 + timedelta(seconds=61)),
+            _Point(51.0218, 12.0, t0 + timedelta(seconds=120)),
+        ]
+        samples = sample_route(points, start_day=5.0, duration_day=0.25, step_m=50.0)
+        self.assertTrue(any(item[0] < 51.002 for item in samples))
+        self.assertTrue(any(item[0] > 51.019 for item in samples))
+        self.assertTrue(
+            all(not (51.0025 < item[0] < 51.0195) for item in samples)
+        )
+        times = [item[2] for item in samples]
+        self.assertEqual(times, sorted(times))
 
     def test_viewport_projection_round_trip(self):
         viewport = MapViewport(center_lat=51.325, center_lon=12.380, height_km=15.5)
@@ -124,19 +141,16 @@ class HeatmapVideoHelperTests(unittest.TestCase):
             "2025-2026-leipzig-heatmap-poster.jpg",
         )
         self.assertEqual(
-            default_poster_path(path, "2025–2026", "A0").name,
-            "2025-2026-leipzig-heatmap-poster-A0.jpg",
+            default_poster_path(path, "2025–2026", "portrait").name,
+            "2025-2026-leipzig-heatmap-poster-portrait.jpg",
         )
-        self.assertEqual(default_poster_dimensions(1920, 1080), (15360, 8640))
-        self.assertEqual(default_poster_dimensions(3840, 2160), (15360, 8640))
-        self.assertEqual(default_poster_dimensions(16000, 9000), (16000, 9000))
-        self.assertEqual(din_a_poster_dimensions("A0"), (14043, 9933))
-        self.assertEqual(din_a_poster_dimensions("a1"), (9933, 7016))
-        self.assertEqual(din_a_poster_dimensions("A2"), (7016, 4961))
-        self.assertEqual(din_a_poster_dimensions("A3"), (4961, 3508))
-        self.assertEqual(din_a_poster_dimensions("A4"), (3508, 2480))
         with self.assertRaises(ValueError):
-            din_a_poster_dimensions("Letter")
+            default_poster_path(path, "2025–2026", "both")
+        self.assertEqual(default_poster_dimensions("landscape"), (15360, 10861))
+        self.assertEqual(default_poster_dimensions("portrait"), (10861, 15360))
+        self.assertEqual(default_poster_dimensions("landscape", 3000), (3000, 2121))
+        with self.assertRaises(ValueError):
+            default_poster_dimensions("both")
         self.assertEqual(DEFAULT_ENCODER, "hevc_nvenc")
 
         nvenc = build_ffmpeg_command(
@@ -195,12 +209,13 @@ class HeatmapVideoHelperTests(unittest.TestCase):
                 "schema: 1\nroute:\n  file: tracks/2026-01-01T1200-timeline-test.gpx\n",
                 encoding="utf-8",
             )
+            track_points = "".join(
+                f'<trkpt lat="{51.300 + index * 0.004:.3f}" lon="12.375"/>'
+                for index in range(51)
+            )
             (track / f"{activity_id}.gpx").write_text(
                 '<?xml version="1.0"?><gpx xmlns="http://www.topografix.com/GPX/1/1">'
-                "<trk><trkseg>"
-                '<trkpt lat="51.300" lon="12.375"/>'
-                '<trkpt lat="51.500" lon="12.375"/>'
-                "</trkseg></trk></gpx>",
+                f"<trk><trkseg>{track_points}</trkseg></trk></gpx>",
                 encoding="utf-8",
             )
             (root / "map_annotations.yaml").write_text(
@@ -220,11 +235,21 @@ class HeatmapVideoHelperTests(unittest.TestCase):
         self.assertAlmostEqual(labels[0]["x"], 0.5, places=6)
         # Winding route: tag follows the actual boundary crossing, not the
         # radial direction of the furthest point.
-        route = [
+        waypoints = [
             _Point(51.292, 12.375),
             _Point(51.345, 12.300),
             _Point(51.400, 11.950),
         ]
+        route = [waypoints[0]]
+        for start, end, count in zip(waypoints, waypoints[1:], (20, 60)):
+            for step in range(1, count + 1):
+                t = step / count
+                route.append(
+                    _Point(
+                        start.lat + (end.lat - start.lat) * t,
+                        start.lon + (end.lon - start.lon) * t,
+                    )
+                )
         side2, x2, _, exit_lat2, _ = route_edge_anchor(viewport, route, route[-1])
         self.assertEqual(side2, "north")
         self.assertGreater(exit_lat2, 51.345)

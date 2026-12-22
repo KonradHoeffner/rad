@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .geo import TrackPoint, haversine_m, read_gpx
+from .geo import TrackPoint, haversine_m, read_gpx, split_track_segments
 from .model import iter_activity_paths, load_activity
 from .util import parse_dt, to_local
 
@@ -58,12 +58,24 @@ def build_map_data(root: str | Path, year: int | None = None, heat_spacing_m: fl
             distance_km = 0.0
         total_distance += float(distance_km)
 
-        line = _decimate(points, 20.0)
-        coordinates = [[round(p.lon, 6), round(p.lat, 6)] for p in line]
+        runs = [run for run in split_track_segments(points) if len(run) >= 2]
+        lines: list[list[list[float]]] = []
+        for run in runs:
+            line = _decimate(run, 20.0)
+            coordinates = [[round(p.lon, 6), round(p.lat, 6)] for p in line]
+            if len(coordinates) >= 2:
+                lines.append(coordinates)
+        if not lines:
+            skipped += 1
+            continue
+        if len(lines) == 1:
+            geometry = {"type": "LineString", "coordinates": lines[0]}
+        else:
+            geometry = {"type": "MultiLineString", "coordinates": lines}
         features.append(
             {
                 "type": "Feature",
-                "geometry": {"type": "LineString", "coordinates": coordinates},
+                "geometry": geometry,
                 "properties": {
                     "id": activity.get("id"),
                     "date": local_start.strftime("%Y-%m-%d"),
@@ -79,8 +91,9 @@ def build_map_data(root: str | Path, year: int | None = None, heat_spacing_m: fl
                 },
             }
         )
-        for point in _decimate(points, heat_spacing_m):
-            heat.append([round(point.lat, 6), round(point.lon, 6), 1])
+        for run in runs:
+            for point in _decimate(run, heat_spacing_m):
+                heat.append([round(point.lat, 6), round(point.lon, 6), 1])
 
     return {
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -238,8 +251,16 @@ async function init() {
     `${s.rides} rides · ${s.distance_km.toFixed(1)} km total`;
   renderHeat();
   const bounds = L.latLngBounds([]);
+  const extendCoords = (coords) => {
+    if (!Array.isArray(coords)) return;
+    if (typeof coords[0] === 'number') {
+      bounds.extend([coords[1], coords[0]]);
+    } else {
+      for (const part of coords) extendCoords(part);
+    }
+  };
   for (const feature of ridesData.features) {
-    for (const coord of feature.geometry.coordinates) bounds.extend([coord[1], coord[0]]);
+    extendCoords(feature.geometry.coordinates);
   }
   if (bounds.isValid()) map.fitBounds(bounds.pad(0.05));
   document.getElementById('toggleHeat').addEventListener('change', renderHeat);

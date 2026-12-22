@@ -1,7 +1,8 @@
 # Archive context and handover
 
-State as of 2026-12-22 (after Strava Bulk GPX export integration and Timeline
-backup restore). This file preserves the human/agent context that is not
+State as of 2026-12-22 (after Strava Bulk GPX export integration, Timeline
+backup restore, new manual bike labels, map jump cleanup and probabilistic bike
+attribution report). This file preserves the human/agent context that is not
 obvious from the data itself. Keep it current when plans or ownership facts
 change.
 
@@ -9,8 +10,8 @@ change.
 
 - `activities/` and `activities/<year>/tracks/` are the curated source of
   truth: one YAML + GPX per ride. `data/<year>.csv`, `reports/<year>.md`,
-  `reports/plots/`, `reports/clusters/`, `reports/corners/`,
-  `reports/surfaces/` are reproducible
+  `reports/plots/`, `reports/bike-model/`, `reports/clusters/`,
+  `reports/corners/`, `reports/surfaces/` are reproducible
   outputs.
 - **2025:** 541 rides, 5,301.8 km, all Google Timeline (`map_matched`, bike
   Rabeneick). Earliest retained Timeline data starts 2025-03-08; first ride is
@@ -18,13 +19,19 @@ change.
 - **2026:** **714 activities, 7,792.4 km overall**: 532 Timeline (529
   `map_matched` / 4,293.0 km, 3 `approximate` / 11.5 km) and 182 recorded
   Strava GPX rides (3,487.9 km; heart-rate metrics from GPX extensions on 72
-  rides). Resolved bikes: 402 rides / 3,774.9 km — Rabeneick 342 rides /
-  2,954.3 km, BBF Vaasa 41 rides / 145.4 km, Rose Backroad 19 rides /
-  675.2 km; 312 rides / 4,017.6 km have no resolved bike yet.
+  rides). Resolved bikes: 409 rides / 3,835.5 km — Rabeneick 349 rides /
+  3,014.9 km, BBF Vaasa 41 rides / 145.4 km, Rose Backroad 19 rides /
+  675.2 km; 305 rides / 3,956.9 km have no resolved bike yet.
+  Manual labels post-Rose currently total 32 rides: 19 Rose and 13 Rabeneick.
+  The 2026-12-20..22 batch added 7 manual Rabeneick/city labels (5 Strava +
+  the two 2026-12-22 evening Timeline rides), with Strava titles such as
+  `[Abeneick]`/`abeneick` supporting city-bike interpretation. The 41 BBF
+  Vaasa rides remain provisional outage-rule assignments (not manually
+  verified).
 - **Combined:** 1,255 rides, 13,094.2 km (generated poster locally in
-  `reports/video/`, gitignored). Existing local posters show the older
-  `12.607 km · 1.202 Fahrten` until rerendered; current archive totals are
-  `13.094 km · 1.255 Fahrten`.
+  `reports/video/`, gitignored). Current archive totals are
+  `13.094 km · 1.255 Fahrten`; render both landscape and portrait posters
+  with the current code after label/geometry changes.
 - **Strava integration (2026-12-22):** imported 190 cycling rides from the
   Bulk GPX Export Chromium extension zip
   (`imports/strava_gpx_2026-12-22.zip`; 200 activities including 10
@@ -71,6 +78,19 @@ change.
   activities (`20072505323`, `20277666249`, `20335933634`, `20425012064`)
   were retained as winners over 8 shorter duplicate Strava recordings; their
   long stationary gaps are handled by the active-window matching.
+- **GPS discontinuity cleanup (map/heat/video):** `geo.split_track_segments`
+  splits tracks at edges with distance >500 m, speed >100 km/h, backwards time,
+  or >120 s gaps with >40 m movement (same-time jumps >40 m are also cut when
+  timestamps vary; distance-only jumps work for untimed Timeline tracks).
+  `mapapp` emits LineString/MultiLineString runs, computes heat per run, and
+  recursively handles nested bounds; `heatmap_video.sample_route` samples
+  valid runs without bridging teleports and keeps monotonic timing over valid
+  distance. Long building-crossing teleport lines are gone; the two old
+  approximate 2-point Timeline activities (`2026-02-09T1432-timeline-87e6cde2fc`,
+  `2026-02-11T1009-timeline-e37ddf027f`) are omitted from map lines/heat
+  because each becomes only single-point runs. Residual >20 m building overlaps
+  are 10 short local dense-GPS segments (~20–40 m) in 9 rides, not long
+  teleports.
 - intervals.icu gear metadata is reference only and never auto-assigns bikes.
 
 ## Bike and device timeline
@@ -83,8 +103,9 @@ change.
 - **Rose Backroad** (gravel): first ride 2026-06-15, active. No automatic rule
   assigns Rose yet; 19 manually confirmed Strava rides (including explicit
   Strava titles such as `rose`) are assigned `rose` manually as of 2026-12-22.
-  The extension export has no gear column; further labels or a classifier must
-  supply the rest.
+  Rabeneick manually confirmed city rides now total 13 (including 2026-12-20..22
+  titles/labels such as `[Abeneick]`/`abeneick`). The extension export has no
+  gear column; further labels or a classifier must supply the rest.
 - **BBF Vaasa** (city bike): substitute during the Rabeneick outage from
   2026-10-20 through 2026-12-09. Provisional rule
   `rabeneick-outage-short-bbf` assigns rides ≤ 6 km in that window to BBF;
@@ -145,29 +166,29 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   `--width/--height` change resolution and filename label; `--encoder`,
   `--crf`, `--preset`, `--half-life-days`, `--duration`, `--fps`, viewport
   flags and `--offline` are available.
-- Poster: separate 15360×8640 (16K long edge) JPEG render at 2× tile zoom
-  capped at z16, all-time cumulative heat (no time decay), no recent-intensity
-  legend, no bottom timeline rail (still image), compact top title/stats
-  panels, routes 30% thinner than video (`POSTER_ROUTE_WIDTH_FACTOR = 0.7`,
-  kernel brightness compensated), same viewport/edge labels. Edge tags anchor
-  at the actual route boundary crossing nearest the furthest point (fixes the
-  Halle tag floating far from its ride) and avoid top HUD panels. Default
-  path is `reports/video/<year-or-range>-leipzig-heatmap-poster.jpg` (no
-  resolution suffix, even when poster-only runs with draft `--width/--height`).
-- **DIN A landscape posters:** `--poster-size A0|A1|A2|A3|A4` renders German
-  DIN A landscape at 300 DPI: A0 1189×841 mm → 14043×9933 px, A1 841×594 mm
-  → 9933×7016 px, A2 594×420 mm → 7016×4961 px, A3 4961×3508 px, A4
-  3508×2480 px. Filenames add the size: e.g.
-  `reports/video/2025-2026-leipzig-heatmap-poster-A0.jpg`. Local copies of
-  A0/A1/A2 were rendered on 2026-12-22 and inspected; all-time heat and
-  Halle/Machern/Beucha edge labels are visible. `--poster-width/--poster-height`
-  cannot be combined with `--poster-size`.
+- Posters: both orientations render separately at DIN/ISO A aspect ratio
+  (√2) with a 16K long edge — landscape `15360×10861` (default filename
+  `reports/video/<year-or-range>-leipzig-heatmap-poster.jpg`) and portrait
+  `10861×15360` (`...-leipzig-heatmap-poster-portrait.jpg`). They use 2× tile
+  zoom capped at z16, all-time cumulative heat (no time decay), no
+  recent-intensity legend, no bottom timeline rail (still image), compact top
+  title/stats panels, routes 30% thinner than video
+  (`POSTER_ROUTE_WIDTH_FACTOR = 0.7`, kernel brightness compensated), same
+  viewport/edge labels. Edge tags anchor at the actual route boundary crossing
+  nearest the furthest point (fixes the Halle tag floating far from its ride)
+  and avoid top HUD panels. `--poster-orientation landscape|portrait|both`
+  defaults to `both`; explicit `--poster-width/--poster-height` require a
+  single orientation. `--poster` overrides the base path; with both
+  orientations the portrait file gets a `-portrait` suffix. There are no
+  DIN A0–A4 presets or `--poster-size` flag.
 - Poster and overlay text are German: title `Konrad Fahrrad Leipzig
   2025–2026`, date range `März 2025 – Dezember 2026` in the small bottom
   attribution line (not as a top subtitle), German months, stats
   `13.094 km · 1.255 Fahrten`; poster top-right has no end-date stamp.
   `--poster-only` skips the video; `--poster-width/--poster-height` override
-  size and `--poster` overrides path (`.jpg`/`.png`/`.webp`).
+  size for one orientation and `--poster` overrides path
+  (`.jpg`/`.png`/`.webp`). Re-render both posters locally and inspect layout
+  after changes; old local A0/A1/A2 preview files should not be kept.
 - **Generated media (gitignored):** `reports/video/*` (MP4/WebM videos,
   poster JPEG/PNG/WebP) is reproducible with `./rad video` and intentionally
   not tracked in Git or pushed. Local copies may exist from previews but are
@@ -175,6 +196,36 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   fresh PC, tiles re-download under `work/tiles/esri-satellite/` unless the
   cache was copied locally. Local `2025-2026-leipzig-heatmap-1080p.mp4` is an
   older draft and can be overwritten when a new video is wanted.
+
+## Probabilistic bike attribution
+
+- `./rad bike-model --year 2026` (run with `.venv/bin/python`; scikit-learn is
+  optional and only required for this command/plots) writes
+  `reports/bike-model/2026.md` and `2026.csv` without changing activity YAML
+  bike fields. `./rad plots` writes
+  `weekday_km_by_bike_probabilistic.png` (expected fractional km per exact
+  bike) and `weekday_km_by_bike_very_sure.png` (very-sure Rose / city bike
+  versus unknown) alongside the existing hard-assignment chart.
+- Method: trusted `manual`/`strava_gear` labels are exact certainty; rides
+  before Rose `active_from` (2026-06-15) are deterministically Rabeneick; all
+  other post-availability rides (currently 305 unknown + 41 provisional BBF
+  rule rides) are scored with standardized L2 logistic regression (C=0.2;
+  features log distance, log duration, average speed, straightness) for Rose
+  vs city. City probability is assigned to the city bike active on that date:
+  BBF during 2026-10-20..2026-12-09, otherwise Rabeneick. Manual/rules remain
+  the YAML source of truth; soft probabilities are analysis-only.
+- Current 2026 results: 32 trusted labels (19 Rose, 13 city); coefficients
+  log_distance 0.4644, log_duration 0.4589, avg_speed 0.2483, straightness
+  0.2347, intercept 0.4911. LOO accuracy 0.688, AUC 0.765, log loss 0.540,
+  Brier 0.182; month-grouped accuracy 0.531, AUC 0.668, log loss 0.634,
+  Brier 0.223. Expected soft totals: Rose 150.75 rides/3,131.0 km, Rabeneick
+  501.05/4,197.5 km, BBF 62.21/463.8 km (sums to 714/7,792.4 km). At threshold
+  0.9 very-sure totals: Rose 20/751.0 km, city 382/3,060.6 km, unknown
+  312/3,980.9 km; threshold 0.8 gives far more model coverage (21 Rose/939.7 km,
+  116 city/335.6 km, 209 unknown/2,827.1 km model-only). Caveat: small n=32,
+  semi-trusted labels and weak temporal generalization mean probabilities are
+  indicative uncertainty weights, not reliable per-ride ground truth; the
+  very-sure view is deliberately conservative.
 
 ## Static site / GitHub Pages
 
@@ -251,18 +302,22 @@ result.
       `Strava has no GPX` (exactly 200 were exported; maybe another page/API
       limit or transient failure).
 - [ ] Replace provisional bike rules with manual labels or real gear labels
-      from a complete Strava archive/export; review the 312 unresolved-bike
-      rides (especially 2026-10-20..2026-12-09 long rides and post-2026-12-10
-      rides).
+      from a complete Strava archive/export; review the 305 unresolved-bike
+      rides plus the 41 provisional BBF-rule rides (especially
+      2026-10-20..2026-12-09 long rides and post-2026-12-10 rides). Add more
+      trusted labels and regenerate `./rad bike-model`/`./rad plots`; the
+      probabilistic model is currently small-sample (32 manual labels).
 - [ ] Update/refresh stale exploratory cluster summaries (several still quote
       the pre-Strava 749-ride archive) or mark them historical; re-run
       `./rad clusters` variants as needed.
-- [ ] Approve the poster layout and render any desired final video cut; DIN A
-      horizontal posters A0/A1/A2 are locally generated and ready for review.
+- [ ] Approve the poster layout and render any desired final video cut; render
+      and inspect the new landscape `15360×10861` and portrait `10861×15360`
+      posters locally (no DIN A presets remain).
 - [ ] Keep `reports/<year>.md`, `data/<year>.csv` and source/docs in sync
       after data changes (`./rad stats --year YYYY`, `./rad validate`).
 - [ ] Expand the research-paper draft with a manual verification set and
-      classifier experiments once labels exist.
+      date/route-grouped classifier experiments; current 32-label logistic and
+      soft-attribution results are documented but remain exploratory.
 - [ ] Regenerate gitignored `reports/video/` outputs locally when needed; do
       not add them to Git.
 - [ ] Decide on public GitHub Pages exposure vs private hosting; site builder +
