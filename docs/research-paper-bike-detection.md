@@ -143,6 +143,7 @@ not yet establish a supervised classifier.
 | Pedal-pause / gear-shift signature | Partial | Not observable yet | GPX has no cadence channel; all 75 Polar FIT files also carry null cadence/power fields. Position-speed dips before 10 km/h after starts occur in 21% of gravel vs 17% of city starts (plateau ≥2 s: 16% vs 8%), not diagnostic; traffic, obstacles and GPS noise produce similar traces in both classes. |
 | Route geometry / lake loops / time-of-day | Partly | Weak-to-moderate context cue | Lake-loop and weekday patterns reflect purpose and schedule; useful as features, but easily confounded with which bike was available. |
 | School-run corridor & time context | Partly (65 morning Strava rides near school) | Confounder control, not a bike signal | Weekday 06:30–08:30 rides within 120 m of Werner-Vogel-Schule: 65 total — 41 via Holsteinstraße, 9 via Oststraße/Mühlstraße, 10 outside the classification band, 5 other. 7 are labeled (5 Rose, 1 Rabeneick, 1 BBF); 6 of those 7 took the Holsteinstraße corridor before first passing the school. The near-school rides fall entirely in term time (last pre-holiday ride 2026-07-03; **zero** during Saxony summer holidays 2026-07-04..2026-08-14 despite many Cossi rides; first again 2026-08-17 when school restarted), consistent with real school-run/commute geometry rather than a Strava start/end artifact. Corridor choice reflects schedule/child logistics (Holstein often with child, Oststraße when child takes the bus), and long rides continue toward Cossi after passing the school. Mask corridor/time segments or stratify/evaluate separately; deleting whole rides would discard too many labels and still confound load with bike. |
+| Parking/dwell context (shops vs home/garden/work) | Partial (labeled + unlabeled recorded rides) | Soft prior / active-learning cue, not yet evaluated | Rider reports the gravel Rose is kept indoors and rarely left long outdoors at Aldi/REWE or other errands, whereas long outdoor stops away from home, garden, work or painting course tend to mean the city Rabeneick. In the 30 labeled Strava rides there is no long (>10 min) parking dwell at Aldi/REWE; the only long commercial-POI stop is a Rose ride's 7.5 min at a Konsum by the school (school-run context), and the Rose Decathlon ride had only ~1 min gaps at Petersbogen/Go Asia. Several unlabeled rides have 5–15 min dwells within 50 m of Aldi/Petersbogen/Hornbach/HIT/Go Asia, making them good active-learning queries. However, POI proximity ≠ parking (traffic/pickup), exceptions (garden, school, work, painting course) matter, and both bikes stop at the same garden/Cossi locations. Basement-vs-courtyard retrieval is not visible because recorded tracks start at the courtyard. |
 | Terrain/surface (elevation/slope variation) | Planned | Likely useful for gravel vs city | Not yet extracted; related GPS-only surface work suggests slope/direction variation carries surface signal. |
 
 **Supervised check (30 Strava labels, exploratory):** a standardized
@@ -182,6 +183,11 @@ specific bike was used on every ride is not solved by simple speed thresholds.
 - No cadence or power channel is available in the Strava GPX or the imported
   Polar FIT files, so hub-gear pedalling pauses and shift signatures cannot be
   measured directly with the current data.
+- Parking/dwell context is only a soft prior: Strava auto-pause, 1-Hz GPS
+  gaps and POI proximity cannot distinguish shopping from traffic lights or
+  school pickup, and garden/Cossi/work/painting-course stops are exceptions.
+  Basement-vs-courtyard bike retrieval is invisible in tracks that start at
+  the courtyard.
 - Timeline routes are map-matched from sparse anchors, so their speed and
   cornering statistics are weaker than recorded GPX.
 - 44 Strava rides failed to download as GPX and are missing from the current
@@ -197,6 +203,10 @@ specific bike was used on every ride is not solved by simple speed thresholds.
   explicitly mask/stratify school-run corridors and time windows (especially
   Holsteinstraße vs Oststraße/Mühlstraße 06:30–08:30) so load/logistics does
   not masquerade as bike identity.
+- Use long-dwell commercial-POI stops as active-learning candidates: ask the
+  rider about unlabeled rides with 5–15 min stops near shops, while excluding
+  home, garden, work, school and painting-course contexts; validate whether
+  shopping dwell is a genuine city-bike prior once enough labels exist.
 - Collect a cadence/power channel if available to test gear-shift signatures.
 - Rewrite the results as a proper supervised evaluation with uncertainty
   intervals and explicit failure cases.
