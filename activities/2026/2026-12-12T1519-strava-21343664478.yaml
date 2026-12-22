@@ -1,0 +1,33 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-12-12T1519-strava-21343664478
+source: strava
+source_id: '21343664478'
+name: Cycling
+activity_type: Ride
+start: '2026-12-12T15:19:36+01:00'
+end: '2026-12-12T15:41:00+01:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-12-12T1519-strava-21343664478.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-12-12T1521-timeline-14e47df3c6
+    side: suffix
+    timeline_quality: current
+    extension_distance_km: 0.404
+    extension_duration_s: 140
+    boundary_distance_m: 199.3
+    extension_avg_speed_kmh: 10.4
+    min_cycling_probability: 0.958
+metrics:
+  distance_km: 4.244
+  moving_time_s: 1065
+  elapsed_time_s: 1284
+  elevation_gain_m: 13.0
+  avg_speed_kmh: 14.35
+  speed_quality: measured

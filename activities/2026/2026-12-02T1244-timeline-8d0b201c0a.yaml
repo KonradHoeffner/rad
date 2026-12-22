@@ -1,0 +1,78 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-12-02T1244-timeline-8d0b201c0a
+source: timeline
+source_id: 8d0b201c0a
+name: null
+activity_type: Ride
+start: '2026-12-02T12:44:58+01:00'
+end: '2026-12-02T13:26:53+01:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-12-02T1244-timeline-8d0b201c0a.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 11
+    removed_anchors: 0
+    legs: 10
+    detour_ratio: 1.47
+metrics:
+  distance_km: 8.91
+  moving_time_s: 1975
+  elapsed_time_s: 2515
+  elevation_gain_m: null
+  avg_speed_kmh: 16.24
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-12-02T12:44:58+01:00'
+    end: '2026-12-02T13:05:08+01:00'
+    reported_distance_km: 4.117
+    probability: 0.9812248945236206
+  - start: '2026-12-02T13:14:08+01:00'
+    end: '2026-12-02T13:26:53+01:00'
+    reported_distance_km: 2.158
+    probability: 0.9658152461051941
+  stop_gaps_s:
+  - 540
+  reported_distance_km: 6.274
+  anchors:
+  - lat: 51.3380668
+    lon: 12.3309203
+    time: '2026-12-02T12:44:58+01:00'
+  - lat: 51.338629
+    lon: 12.3298605
+    time: '2026-12-02T12:46:00+01:00'
+  - lat: 51.3379292
+    lon: 12.3330365
+    time: '2026-12-02T12:48:00+01:00'
+  - lat: 51.3367358
+    lon: 12.3352429
+    time: '2026-12-02T12:48:00+01:00'
+  - lat: 51.3355767
+    lon: 12.3396128
+    time: '2026-12-02T12:50:00+01:00'
+  - lat: 51.3353417
+    lon: 12.3424831
+    time: '2026-12-02T12:52:00+01:00'
+  - lat: 51.3310013
+    lon: 12.3466158
+    time: '2026-12-02T12:56:00+01:00'
+  - lat: 51.3327157
+    lon: 12.3787384
+    time: '2026-12-02T13:05:00+01:00'
+  - lat: 51.3324298
+    lon: 12.3780346
+    time: '2026-12-02T13:14:00+01:00'
+  - lat: 51.3304187
+    lon: 12.3967859
+    time: '2026-12-02T13:21:00+01:00'
+  - lat: 51.3307928
+    lon: 12.4085391
+    time: '2026-12-02T13:27:00+01:00'

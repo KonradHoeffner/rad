@@ -1,0 +1,174 @@
+# Automatic Bicycle Detection from GPX Routes
+
+**Research draft stub** · 2026-12-22 · Konrad's `rad` archive
+
+> Status: early draft / outline. The numbers below are preliminary and come
+> from a small personal archive with semi-trusted labels; they are meant to
+> guide a proper supervised evaluation, not to claim a general result.
+
+## 1. Introduction and motivation
+
+Cyclists with more than one bicycle often want to know which bike was used
+for each ride. Practical reasons include:
+
+- **Maintenance and component lifetime:** chain, cassette, brake pads, tyres
+  and bearings wear with distance and conditions. Per-bike odometers make it
+  possible to replace components on time and to investigate how long parts
+  actually last.
+- **Performance comparison:** which bike is faster on which kind of route,
+  and how does that change with fitness, weather or terrain?
+- **Curiosity and record keeping:** an accurate riding history is simply more
+  useful and interesting when the bike is recorded.
+
+Manual tagging is easy to forget, and recorded GPS traces usually contain no
+bike identifier. At the same time, different bikes leave different signatures
+in a route: speed, speed variability, cornering, heart rate at a given speed,
+route choice, season and time of day. This project asks whether those GPX
+signals are enough to assign rides to bikes automatically, either to fill
+missing labels or to prioritise rides for manual review.
+
+## 2. Related work
+
+- **Bike Selector (Nicolai Erbs, 2026-08-01)** — a Strava webhook service that
+  extracts about 44 effort, speed, terrain, sensor and context features and
+  trains XGBoost on the user's own Strava history, with age-decay weighting
+  and inverse class frequency. It ignores self-labelled rides. Closest
+  published system to this draft: <https://www.erbs.eu/bikeselector>,
+  code at <https://github.com/nicolaierbs/bike-selector>.
+- **Strava automatic gear assignment (DC Rainmaker, 2023-05-17)** — Strava
+  assigns gear from sport type (for example mountain-bike ride to the selected
+  mountain bike), not from route behaviour; older activities are not
+  retroactively updated. This is rule-based sport matching rather than
+  per-ride GPX inference.
+- **"Which Bike Was It? Strava Ride Classification with R" (Stephon Beaufort,
+  2019-09-22)** — classifies gravel versus road rides from Strava data;
+  <https://lookingatnumbers.com/post/which-bike-1>.
+- **GPS-only surface estimation** — "Surface Type Estimation from GPS Tracked
+  Bicycle Activities" (arXiv:1809.09745) classifies paved versus unpaved
+  surfaces using direction/slope variation features with SVM/kNN/decision
+  trees. Related, because surface is a strong cue for bike type:
+  <https://arxiv.org/html/1809.09745v1>.
+- **Smartphone/IMU bike-type classification** — e.g. "Bike type identification
+  using smartphone sensors" (UbiComp/ISWC 2019 adjunct) and "Towards Bike Type
+  and E-Scooter Classification With Smartphone Sensors" (ACM 2019/2020), with
+  reported F1 around 0.92 and accuracy around 0.90; a smartphone+smartwatch
+  study reports 93.05% bike-type accuracy. These use inertial sensors rather
+  than GPX-only traces.
+- **GPS trajectory mode classification** — reviews and datasets such as
+  GeoLife distinguish transport modes (walk, bike, car, bus), not individual
+  bicycles. E-bike route-choice studies likewise stop at vehicle class.
+
+**Gap:** individual-bike identification from GPX and heart-rate traces, with
+noisy self-selected labels and a strong default-bike prior, is not well
+studied. Rules for sport type or surface proximity are useful priors, but they
+do not settle which of several city/gravel bikes was used on a given ride.
+
+## 3. Methods
+
+### Data and sample sizes
+
+All data are from one rider's personal archive (Leipzig, 2025–2026):
+
+| Source | Rides | Role in this study |
+|---|---:|---|
+| Google Maps Timeline | 530 in 2026 + 490 in 2025 | Sparse/reconstructed routes; fills gaps; not used as high-trust training ground truth |
+| Strava GPX (Bulk GPX Export extension) | 190 imported from 2026-06-27..2026-12-22; 8 shorter duplicates archived → **182 kept** | Primary recorded tracks with timestamps; 72 rides have GPX heart rate |
+| intervals.icu / Polar FIT | 74 imported earlier in 2026 | All duplicate recordings covered by Strava; archived as duplicates, not counted twice |
+| Wahoo | no separate Wahoo export tracked | Recorded rides enter via Strava GPX / intervals.icu |
+
+Three bicycles are in scope:
+
+1. **Rose Backroad** — gravel bike, first ride 2026-06-15.
+2. **Rabeneick** — city bike, the regular bike until mid-2026 and again after
+   the 2026-12-09 wheel swap.
+3. **BBF Vaasa** — city substitute from 2026-10-20 through 2026-12-09 while
+   the Rabeneick was out of action.
+
+### Semi-trusted labels and default-bike prior
+
+Only a very small set of rides is manually verified. Most labels come from
+availability rules and, where available, Strava gear fields, and should be
+treated as semi-trusted rather than ground truth.
+
+A key observation is an asymmetric labelling prior: a rider is likely to
+leave the default bike selected when using the default bike, and less likely
+to deliberately select a non-default gear when switching bikes. Therefore a
+"default bike" label has high trust for ordinary rides, while an explicitly
+selected non-default bike is informative but rarer; rides outside the default
+bike's availability window are useful negative evidence. Labels from
+intervals.icu gear metadata are explicitly **not** trusted because they often
+reflect a default selection.
+
+### Candidate features
+
+From GPX/HR metrics: distance, moving/elapsed duration, average speed, maximum
+speed, speed quantiles and within-ride speed coefficient of variation
+(overall and moving-only), stop/pause fraction, heart rate (average/max),
+heart-rate-versus-speed slope/residual, cornering speed relative to ride
+average and approach, elevation/slope variation, acceleration/braking
+proxies, start hour/weekday/season, route geometry/loopiness, proximity to
+the lake loop and other habitual routes, and whether the trip is a short
+utility ride versus a longer leisure ride.
+
+### Evaluation plan
+
+1. Manually label a stratified subset spanning bike models, availability
+   periods and ride purposes; quantify inter-label reliability.
+2. Train simple interpretable baselines (logistic regression / decision tree)
+   and a gradient-boosted model with date- and route-aware validation splits.
+3. Report confusion matrices, per-bike precision/recall, abstention/confidence
+   calibration, and feature ablations.
+4. Treat `unknown` and default-bike labels as probabilistic rather than hard
+   labels, and explicitly test the sensitivity of results to the default-bike
+   prior.
+
+## 4. Results (preliminary)
+
+The table summarises features tried so far. "Cleanly separates" means a
+consistent, interpretable separation in the current small archive; it does
+not yet establish a supervised classifier.
+
+| Feature / signal | Tried | Cleanly separates? | Evidence / interpretation |
+|---|---|---|---|
+| Ride distance & duration | Yes | Yes, but for **ride mode**, not bike | 2026 all-year clustering (pre-Strava archive, 749 rides, k=2, silhouette 0.25) splits short ~3.5 km/12.4 km/h rides from longer ~14 km/16.6 km/h rides. Similar short-vs-long modes persist in the 72 Strava HR rides. |
+| Average speed | Yes | Partly | Speed alone gives two speed modes (silhouette 0.53 in the 72-ride HR set), but both faster and slower modes occur before and during the BBF availability window. |
+| Speed variation (within-ride CV) | Yes | Weak / confounded | Earlier archive: raw within-ride CV was slightly higher after Rose arrived (~0.49–0.57 vs ~0.39–0.48 moving-only), but distance bins explain much of it (CV rises from ~0.30 for 0–3 km to ~0.63 for 15+ km). Not a clean bike discriminator yet. |
+| Max speed | Planned/partial | Unclear | Needs consistent recorded-GPX extraction and exclusion of GPS spikes; likely overlaps heavily between city and gravel bikes on shared paths. |
+| Heart rate & speed-vs-HR | Yes (72 Strava rides) | Separates effort modes, not bikes cleanly | Speed–HR correlation r=0.70 (R²≈0.49); HR alone separates slow/fast modes slightly better than speed (silhouette 0.60 vs 0.53), but combining both drops to 0.47. Median HR cost differs little between speed clusters; HR adds effort context, not a bike ID by itself. |
+| Cornering speed | Yes (182 recorded Strava rides, 18,894 corners) | Not cleanly | Median corner speed ~6.6 km/h; BBF (5 rides, 173 corners) ~8.6 km/h and corner/average ~0.63, almost identical to the 176-ride unknown group (~0.63). Sample for BBF is tiny. |
+| Route geometry / lake loops / time-of-day | Partly | Weak-to-moderate context cue | Lake-loop and weekday patterns reflect purpose and schedule; useful as features, but easily confounded with which bike was available. |
+| Terrain/surface (elevation/slope variation) | Planned | Likely useful for gravel vs city | Not yet extracted; related GPS-only surface work suggests slope/direction variation carries surface signal. |
+
+**Preliminary conclusion:** the problem looks **easy for coarse ride-style
+clustering** (short utility vs long/fast leisure; effort modes from HR and
+speed) but **hard for individual-bike identification** with the current data.
+City bikes Rabeneick and BBF Vaasa have similar speed/cornering behaviour and
+mostly short overlapping trips, while label noise and the missing gear column
+in the Strava extension limit supervised separation. Gravel Rose Backroad
+versus city bikes may be more separable using speed/terrain/route features,
+but that hypothesis needs a manually verified Rose sample. Distinguishing
+"easy vs hard" depends on the target: detecting ride purpose is easy;
+identifying which specific bike was used on every ride is a medium-to-hard
+labeling-and-classification problem, not solved by simple speed thresholds.
+
+## 5. Limitations
+
+- Small, single-rider archive with seasonal and fitness confounding.
+- Semi-trusted labels and default-bike bias; no large manually verified set.
+- Strava extension has no gear field; intervals.icu gear was not reliable.
+- Timeline routes are map-matched from sparse anchors, so their speed and
+  cornering statistics are weaker than recorded GPX.
+- 44 Strava rides failed to download as GPX and are missing from the current
+  2026 sample.
+- Privacy: routes and heart-rate data are personal and must remain private.
+
+## 6. Next steps for this draft
+
+- Complete a small manual verification set (including Rose rides) and report
+  sample counts per bike and source.
+- Add elevation/slope, acceleration and route-context features; compare
+  models and ablations.
+- Rewrite the results as a proper supervised evaluation with uncertainty
+  intervals and explicit failure cases.
+- Add citations in a consistent bibliography style and consider whether this
+  is better framed as a case study or a benchmark/data paper.

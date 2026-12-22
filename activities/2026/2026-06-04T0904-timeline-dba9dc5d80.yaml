@@ -1,0 +1,91 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-04T0904-timeline-dba9dc5d80
+source: timeline
+source_id: dba9dc5d80
+name: null
+activity_type: Ride
+start: '2026-06-04T09:04:23+02:00'
+end: '2026-06-04T09:46:21+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-06-04T0904-timeline-dba9dc5d80.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 17
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.064
+metrics:
+  distance_km: 12.167
+  moving_time_s: 2518
+  elapsed_time_s: 2518
+  elevation_gain_m: null
+  avg_speed_kmh: 17.4
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-06-04T09:04:23+02:00'
+    end: '2026-06-04T09:46:21+02:00'
+    reported_distance_km: 11.754
+    probability: 0.9792113900184631
+  stop_gaps_s: []
+  reported_distance_km: 11.754
+  anchors:
+  - lat: 51.3306582
+    lon: 12.4086103
+    time: '2026-06-04T09:04:00+02:00'
+  - lat: 51.3304606
+    lon: 12.4049495
+    time: '2026-06-04T09:07:00+02:00'
+  - lat: 51.3245017
+    lon: 12.4016584
+    time: '2026-06-04T09:09:00+02:00'
+  - lat: 51.3207223
+    lon: 12.3846417
+    time: '2026-06-04T09:14:00+02:00'
+  - lat: 51.3208274
+    lon: 12.3787352
+    time: '2026-06-04T09:16:00+02:00'
+  - lat: 51.3212829
+    lon: 12.3622942
+    time: '2026-06-04T09:21:00+02:00'
+  - lat: 51.3195622
+    lon: 12.3526119
+    time: '2026-06-04T09:23:00+02:00'
+  - lat: 51.3060662
+    lon: 12.3424676
+    time: '2026-06-04T09:29:00+02:00'
+  - lat: 51.3041326
+    lon: 12.340557
+    time: '2026-06-04T09:30:00+02:00'
+  - lat: 51.301713
+    lon: 12.3401225
+    time: '2026-06-04T09:30:00+02:00'
+  - lat: 51.2997582
+    lon: 12.3378901
+    time: '2026-06-04T09:32:00+02:00'
+  - lat: 51.2979999
+    lon: 12.326892
+    time: '2026-06-04T09:35:00+02:00'
+  - lat: 51.2930311
+    lon: 12.3197808
+    time: '2026-06-04T09:37:00+02:00'
+  - lat: 51.2848172
+    lon: 12.3100599
+    time: '2026-06-04T09:41:00+02:00'
+  - lat: 51.2847758
+    lon: 12.2998216
+    time: '2026-06-04T09:43:00+02:00'
+  - lat: 51.2810069
+    lon: 12.2987793
+    time: '2026-06-04T09:44:00+02:00'
+  - lat: 51.2805304
+    lon: 12.2884391
+    time: '2026-06-04T09:46:00+02:00'

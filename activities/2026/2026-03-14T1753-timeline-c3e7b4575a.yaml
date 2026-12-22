@@ -1,0 +1,79 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-03-14T1753-timeline-c3e7b4575a
+source: timeline
+source_id: c3e7b4575a
+name: null
+activity_type: Ride
+start: '2026-03-14T17:53:39+01:00'
+end: '2026-03-14T18:44:05+01:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-03-14T1753-timeline-c3e7b4575a.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 13
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.186
+metrics:
+  distance_km: 11.586
+  moving_time_s: 3026
+  elapsed_time_s: 3026
+  elevation_gain_m: null
+  avg_speed_kmh: 13.78
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-03-14T17:53:39+01:00'
+    end: '2026-03-14T18:44:05+01:00'
+    reported_distance_km: 9.99
+    probability: 0.969464123249054
+  stop_gaps_s: []
+  reported_distance_km: 9.99
+  anchors:
+  - lat: 51.3154041
+    lon: 12.2922099
+    time: '2026-03-14T17:54:00+01:00'
+  - lat: 51.3183513
+    lon: 12.2906465
+    time: '2026-03-14T17:57:00+01:00'
+  - lat: 51.3217973
+    lon: 12.3076174
+    time: '2026-03-14T18:03:00+01:00'
+  - lat: 51.327056
+    lon: 12.3140161
+    time: '2026-03-14T18:08:00+01:00'
+  - lat: 51.3304224
+    lon: 12.3241161
+    time: '2026-03-14T18:12:00+01:00'
+  - lat: 51.330365
+    lon: 12.3302257
+    time: '2026-03-14T18:14:00+01:00'
+  - lat: 51.3280627
+    lon: 12.3385375
+    time: '2026-03-14T18:16:00+01:00'
+  - lat: 51.3242821
+    lon: 12.3439155
+    time: '2026-03-14T18:20:00+01:00'
+  - lat: 51.3215328
+    lon: 12.363276
+    time: '2026-03-14T18:28:00+01:00'
+  - lat: 51.3206702
+    lon: 12.3810217
+    time: '2026-03-14T18:33:00+01:00'
+  - lat: 51.3244836
+    lon: 12.4020306
+    time: '2026-03-14T18:40:00+01:00'
+  - lat: 51.3303096
+    lon: 12.4055148
+    time: '2026-03-14T18:42:00+01:00'
+  - lat: 51.3306556
+    lon: 12.4084139
+    time: '2026-03-14T18:44:00+01:00'

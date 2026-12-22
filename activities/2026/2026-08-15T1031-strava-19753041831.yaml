@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-15T1031-strava-19753041831
+source: strava
+source_id: '19753041831'
+name: Adrian Hitze Park
+activity_type: Ride
+start: '2026-08-15T10:31:02+02:00'
+end: '2026-08-15T15:49:07+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-15T1031-strava-19753041831.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 11.67
+  moving_time_s: 4662
+  elapsed_time_s: 19085
+  elevation_gain_m: 52.0
+  avg_speed_kmh: 9.01
+  speed_quality: measured

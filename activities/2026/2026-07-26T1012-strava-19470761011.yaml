@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-07-26T1012-strava-19470761011
+source: strava
+source_id: '19470761011'
+name: Ruhige Runde
+activity_type: Ride
+start: '2026-07-26T10:12:36+02:00'
+end: '2026-07-26T12:48:53+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-07-26T1012-strava-19470761011.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 16.99
+  moving_time_s: 6462
+  elapsed_time_s: 9377
+  elevation_gain_m: 40.0
+  avg_speed_kmh: 9.47
+  speed_quality: measured

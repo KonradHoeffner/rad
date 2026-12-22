@@ -1,0 +1,85 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-15T1006-timeline-1cf608d90e
+source: timeline
+source_id: 1cf608d90e
+name: null
+activity_type: Ride
+start: '2026-06-15T10:06:01+02:00'
+end: '2026-06-15T10:58:27+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-06-15T1006-timeline-1cf608d90e.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 15
+    removed_anchors: 0
+    legs: 14
+    detour_ratio: 1.383
+metrics:
+  distance_km: 15.534
+  moving_time_s: 3146
+  elapsed_time_s: 3146
+  elevation_gain_m: null
+  avg_speed_kmh: 17.78
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-06-15T10:06:01+02:00'
+    end: '2026-06-15T10:58:27+02:00'
+    reported_distance_km: 11.321
+    probability: 0.9858815670013428
+  stop_gaps_s: []
+  reported_distance_km: 11.321
+  anchors:
+  - lat: 51.3306548
+    lon: 12.4084823
+    time: '2026-06-15T10:06:00+02:00'
+  - lat: 51.3285322
+    lon: 12.3986114
+    time: '2026-06-15T10:12:00+02:00'
+  - lat: 51.3262235
+    lon: 12.39939
+    time: '2026-06-15T10:14:00+02:00'
+  - lat: 51.3240776
+    lon: 12.3966149
+    time: '2026-06-15T10:16:00+02:00'
+  - lat: 51.3228435
+    lon: 12.390472
+    time: '2026-06-15T10:20:00+02:00'
+  - lat: 51.3210068
+    lon: 12.3695032
+    time: '2026-06-15T10:28:00+02:00'
+  - lat: 51.3209836
+    lon: 12.3572683
+    time: '2026-06-15T10:32:00+02:00'
+  - lat: 51.3191823
+    lon: 12.3513995
+    time: '2026-06-15T10:34:00+02:00'
+  - lat: 51.3001386
+    lon: 12.3365984
+    time: '2026-06-15T10:42:00+02:00'
+  - lat: 51.2983574
+    lon: 12.3281929
+    time: '2026-06-15T10:44:00+02:00'
+  - lat: 51.2949427
+    lon: 12.3200659
+    time: '2026-06-15T10:48:00+02:00'
+  - lat: 51.28468
+    lon: 12.310205
+    time: '2026-06-15T10:52:00+02:00'
+  - lat: 51.2849369
+    lon: 12.3017336
+    time: '2026-06-15T10:54:00+02:00'
+  - lat: 51.2808665
+    lon: 12.298665
+    time: '2026-06-15T10:56:00+02:00'
+  - lat: 51.280461
+    lon: 12.2895364
+    time: '2026-06-15T10:58:00+02:00'

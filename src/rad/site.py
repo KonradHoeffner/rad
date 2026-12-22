@@ -1,0 +1,366 @@
+from __future__ import annotations
+
+import html
+import json
+import shutil
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
+
+from .mapapp import _map_html, build_map_data
+from .model import load_activities
+
+
+def _fmt_de(value: float, decimals: int = 1) -> str:
+    text = f"{value:,.{decimals}f}"
+    return text.translate(str.maketrans({",": ".", ".": ","}))
+
+
+def _fmt_int_de(value: int) -> str:
+    return f"{value:,}".replace(",", ".")
+
+
+def _collect_stats(root: Path) -> dict:
+    activities_root = root / "activities"
+    years = sorted(
+        int(path.name)
+        for path in activities_root.iterdir()
+        if path.is_dir() and path.name.isdigit()
+    ) if activities_root.is_dir() else []
+    per_year = []
+    total_rides = 0
+    total_km = 0.0
+    for year in years:
+        activities = load_activities(root, year)
+        rides = len(activities)
+        distance = round(
+            sum(
+                float((activity.get("metrics") or {}).get("distance_km") or 0.0)
+                for activity in activities
+            ),
+            1,
+        )
+        resolved = [
+            activity
+            for activity in activities
+            if activity.get("bike") and activity.get("bike") != "unknown"
+        ]
+        resolved_km = round(
+            sum(
+                float((activity.get("metrics") or {}).get("distance_km") or 0.0)
+                for activity in resolved
+            ),
+            1,
+        )
+        bikes = Counter(str(activity.get("bike")) for activity in resolved)
+        per_year.append(
+            {
+                "year": year,
+                "rides": rides,
+                "distance_km": distance,
+                "resolved_rides": len(resolved),
+                "resolved_km": resolved_km,
+                "bikes": bikes.most_common(),
+            }
+        )
+        total_rides += rides
+        total_km += distance
+    return {
+        "years": per_year,
+        "rides": total_rides,
+        "distance_km": round(total_km, 1),
+    }
+
+
+def _report_files(root: Path) -> list[str]:
+    reports_root = root / "reports"
+    if not reports_root.is_dir():
+        return []
+    paths = []
+    for path in sorted(reports_root.rglob("*.md")):
+        relative = path.relative_to(reports_root)
+        if relative.parts and relative.parts[0] == "video":
+            continue
+        paths.append((root / "reports" / relative).relative_to(root).as_posix())
+    return paths
+
+
+def _report_label(relative_path: str) -> str:
+    name = relative_path.removeprefix("reports/").removesuffix(".md")
+    if name.isdigit():
+        return f"Fahrradstatistik {name}"
+    if name.startswith("reconciliation-"):
+        return f"Abgleich {name.rsplit('-', 1)[-1]}"
+    parts = name.split("/")
+    if parts[0] == "clusters":
+        if parts[-1] == "summary":
+            return "Cluster: " + " / ".join(parts[1:-1])
+        return "Analyse: " + " / ".join(parts[1:])
+    if parts[0] == "corners":
+        return "Kurven: " + " / ".join(parts[1:])
+    return name
+
+
+def _index_html(
+    stats: dict, report_paths: list[str], generated_at: str, gallery_exists: bool = False
+) -> str:
+    year_cards = []
+    for item in stats["years"]:
+        bikes = " · ".join(
+            f"{html.escape(str(bike))}: {_fmt_int_de(count)}"
+            for bike, count in item["bikes"]
+        )
+        bike_line = (
+            f"<p class=\"muted\">{html.escape(bikes)}</p>"
+            if bikes
+            else "<p class=\"muted\">keine Fahrradzuordnung</p>"
+        )
+        year_cards.append(
+            "<article class=\"year-card\">"
+            f"<h3>{item['year']}</h3>"
+            f"<strong>{_fmt_int_de(item['rides'])} Fahrten</strong>"
+            f"<span>{_fmt_de(item['distance_km'])} km</span>"
+            f"{bike_line}</article>"
+        )
+    top_reports = [path for path in report_paths if path.count("/") == 1]
+    other_reports = [path for path in report_paths if path not in top_reports]
+
+    def report_items(paths: list[str]) -> str:
+        return "\n".join(
+            "<li><a href=\"report.html?path="
+            + quote(path, safe="/")
+            + "\">"
+            + html.escape(_report_label(path))
+            + "</a></li>"
+            for path in paths
+        )
+
+    top_report_html = report_items(top_reports)
+    other_report_html = report_items(other_reports)
+    analyses_block = (
+        f"<h3>Cluster &amp; Detailanalysen</h3><ul class=\"report-list\">{other_report_html}</ul>"
+        if other_report_html
+        else ""
+    )
+    gallery_link = (
+        "<a class=\"card\" href=\"reports/clusters/gallery.html\">"
+        "<strong>Cluster-Galerie</strong>"
+        "<span>Alle PCA-/t-SNE-Grafiken und Zusammenfassungen auf einen Blick.</span></a>"
+        if gallery_exists
+        else ""
+    )
+    template = """<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konrad Fahrrad Leipzig</title>
+<style>
+:root { color-scheme: light; --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#dfe4ea; --accent:#2e6f95; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+.eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; font-weight:700; margin:0 0 6px; }
+h1 { margin:0 0 8px; font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; }
+.lead { color:var(--muted); font-size:1.1rem; margin:0 0 28px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+.card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+.card:hover { border-color:var(--accent); }
+.card strong { display:block; font-size:1.08rem; margin-bottom:5px; color:var(--accent); }
+.card span { color:var(--muted); font-size:.92rem; }
+section { margin-top:36px; }
+h2 { font-size:1.35rem; margin:0 0 12px; }
+h3 { margin:0 0 8px; }
+.year-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.year-card h3 { color:var(--accent); }
+.year-card strong { display:block; font-size:1.15rem; }
+.year-card span { display:block; margin:2px 0 6px; }
+.muted { color:var(--muted); font-size:.88rem; margin:0; }
+.report-list { columns:2 280px; padding-left:20px; margin:8px 0 24px; }
+.report-list li { margin:4px 0; break-inside:avoid; }
+a { color:var(--accent); }
+footer { margin-top:42px; color:var(--muted); font-size:.8rem; }
+@media (max-width: 620px) { .report-list { columns:1; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Persönliches Fahrradarchiv</p>
+  <h1>Konrad Fahrrad Leipzig</h1>
+  <p class="lead">__LEAD__</p>
+  <nav class="grid">
+    <a class="card" href="map.html"><strong>Interaktive Heatmap</strong><span>Alle aufgezeichneten Fahrten als Häufigkeitskarte; Fahrten anklicken für Details.</span></a>
+    __GALLERY_LINK__
+    __REPORT_CARD__
+  </nav>
+  <section>
+    <h2>Jahre</h2>
+    <div class="grid">__YEAR_CARDS__</div>
+  </section>
+  <section>
+    <h2>Berichte</h2>
+    <ul class="report-list">__TOP_REPORTS__</ul>
+    __ANALYSES_BLOCK__
+  </section>
+  <footer>Erzeugt am __GENERATED_AT__ aus dem privaten Fahrradarchiv. Kartenkacheln: OpenStreetMap-Mitwirkende.</footer>
+</main>
+</body>
+</html>
+"""
+    report_card = (
+        "<a class=\"card\" href=\"report.html?path=reports/2026.md\">"
+        "<strong>Bericht 2026</strong><span>Statistik, Monate, Fahrräder und offene Zuordnungen.</span></a>"
+        if "reports/2026.md" in report_paths
+        else ""
+    )
+    return (
+        template.replace(
+            "__LEAD__",
+            f"{_fmt_int_de(stats['rides'])} Fahrten · {_fmt_de(stats['distance_km'])} km",
+        )
+        .replace("__GALLERY_LINK__", gallery_link)
+        .replace("__REPORT_CARD__", report_card)
+        .replace("__YEAR_CARDS__", "".join(year_cards))
+        .replace("__TOP_REPORTS__", top_report_html)
+        .replace("__ANALYSES_BLOCK__", analyses_block)
+        .replace("__GENERATED_AT__", html.escape(generated_at))
+    )
+
+
+def _report_html(default_path: str | None) -> str:
+    template = """<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bericht — Konrad Fahrrad Leipzig</title>
+<style>
+:root { color-scheme: light; --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#dfe4ea; --accent:#2e6f95; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+main { max-width: 1000px; margin:0 auto; padding: 24px 20px 70px; }
+.topbar { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-bottom:18px; font-size:.9rem; }
+.topbar a { color:var(--accent); text-decoration:none; }
+.topbar a:hover { text-decoration:underline; }
+#content { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 30px; overflow-wrap:anywhere; }
+#content h1 { margin-top:0; line-height:1.2; }
+#content h2 { margin-top:1.8em; border-bottom:1px solid var(--line); padding-bottom:.25em; }
+#content img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; }
+#content table { border-collapse:collapse; width:100%; font-size:.9rem; display:block; overflow-x:auto; }
+#content th, #content td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+#content th { background:#eef2f6; }
+#content pre { overflow-x:auto; background:#eef2f6; padding:12px; border-radius:8px; }
+#content code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; }
+#content a { color:var(--accent); }
+@media (max-width: 640px) { #content { padding:18px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="topbar">
+    <a href="index.html">← Übersicht &amp; Berichte</a>
+    <a href="map.html">Heatmap</a>
+    <a href="reports/clusters/gallery.html">Cluster-Galerie</a>
+  </nav>
+  <div id="content">Bericht wird geladen…</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const requested = params.get('path') || __DEFAULT_PATH__;
+const safePath = requested.replace(/^\\/+/, '');
+const content = document.getElementById('content');
+
+if (!safePath.startsWith('reports/') || safePath.includes('..')) {
+  content.textContent = 'Ungültiger Berichtspfad.';
+} else {
+  const baseUrl = new URL(safePath, location.href);
+  const siteRoot = new URL('./', location.href);
+  fetch(baseUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.text();
+    })
+    .then((markdown) => {
+      content.innerHTML = marked.parse(markdown, { gfm: true });
+      const heading = content.querySelector('h1');
+      if (heading) document.title = heading.textContent + ' — Konrad Fahrrad Leipzig';
+      content.querySelectorAll('img[src], a[href]').forEach((element) => {
+        const attr = element.tagName === 'IMG' ? 'src' : 'href';
+        const raw = element.getAttribute(attr);
+        if (!raw || /^(?:[a-z]+:|\\/\\/|#)/i.test(raw)) return;
+        const resolved = new URL(raw, baseUrl);
+        if (resolved.origin !== location.origin) return;
+        const rel = resolved.pathname.slice(siteRoot.pathname.length);
+        if (element.tagName === 'A' && rel.endsWith('.md')) {
+          element.setAttribute('href', 'report.html?path=' + encodeURIComponent(rel));
+        } else {
+          element.setAttribute(attr, resolved.href);
+        }
+      });
+    })
+    .catch((error) => {
+      content.textContent = 'Bericht konnte nicht geladen werden: ' + error.message;
+    });
+}
+</script>
+</body>
+</html>
+"""
+    return template.replace("__DEFAULT_PATH__", json.dumps(default_path or "reports/2026.md"))
+
+
+def build_site(root: str | Path, out_dir: str | Path) -> dict:
+    """Build a static, self-contained site (interactive map + rendered reports)."""
+    root = Path(root).resolve()
+    out = Path(out_dir).resolve()
+    if out == root or out in root.parents:
+        raise ValueError("Refusing to remove the repository root or its parent as site output.")
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    reports_root = root / "reports"
+    copied_reports = 0
+    if reports_root.is_dir():
+        for path in sorted(reports_root.rglob("*")):
+            relative = path.relative_to(reports_root)
+            if relative.parts and relative.parts[0] == "video":
+                continue
+            if not path.is_file() or path.name == ".gitkeep":
+                continue
+            destination = out / "reports" / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, destination)
+            copied_reports += 1
+
+    map_data = build_map_data(root, year=None)
+    map_path = out / "data" / "map-data.json"
+    map_path.parent.mkdir(parents=True, exist_ok=True)
+    map_payload = json.dumps(map_data, ensure_ascii=False, separators=(",", ":"))
+    map_path.write_text(map_payload, encoding="utf-8")
+    (out / "map.html").write_text(
+        _map_html(data_url="data/map-data.json", home_url="index.html"),
+        encoding="utf-8",
+    )
+
+    stats = _collect_stats(root)
+    report_paths = _report_files(root)
+    generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    gallery_exists = (out / "reports" / "clusters" / "gallery.html").is_file()
+    index_html = _index_html(stats, report_paths, generated_at, gallery_exists=gallery_exists)
+    (out / "index.html").write_text(index_html, encoding="utf-8")
+    default_report = "reports/2026.md" if "reports/2026.md" in report_paths else (
+        report_paths[0] if report_paths else None
+    )
+    (out / "report.html").write_text(_report_html(default_report), encoding="utf-8")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    return {
+        "out": str(out),
+        "rides": map_data["summary"]["rides"],
+        "distance_km": map_data["summary"]["distance_km"],
+        "reports": len(report_paths),
+        "report_files": copied_reports,
+        "map_bytes": map_path.stat().st_size,
+    }

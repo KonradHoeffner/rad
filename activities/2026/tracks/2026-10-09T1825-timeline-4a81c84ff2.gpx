@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="rad" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Timeline ride 2026-10-09</name>
+    <time>2026-12-22T11:25:34Z</time>
+  </metadata>
+  <trk>
+    <name>Timeline ride 2026-10-09</name>
+    <trkseg>
+      <trkpt lat="51.3307390" lon="12.4053890">
+        <time>2026-10-09T16:24:00Z</time>
+      </trkpt>
+      <trkpt lat="51.3308970" lon="12.4054730">
+        <time>2026-10-09T16:24:29Z</time>
+      </trkpt>
+      <trkpt lat="51.3309830" lon="12.4055100">
+        <time>2026-10-09T16:24:45Z</time>
+      </trkpt>
+      <trkpt lat="51.3309580" lon="12.4056380">
+        <time>2026-10-09T16:25:00Z</time>
+      </trkpt>
+      <trkpt lat="51.3308930" lon="12.4059790">
+        <time>2026-10-09T16:25:20Z</time>
+      </trkpt>
+      <trkpt lat="51.3307830" lon="12.4065440">
+        <time>2026-10-09T16:25:55Z</time>
+      </trkpt>
+      <trkpt lat="51.3307290" lon="12.4068220">
+        <time>2026-10-09T16:26:12Z</time>
+      </trkpt>
+      <trkpt lat="51.3304590" lon="12.4080850">
+        <time>2026-10-09T16:27:30Z</time>
+      </trkpt>
+      <trkpt lat="51.3304270" lon="12.4082360">
+        <time>2026-10-09T16:27:40Z</time>
+      </trkpt>
+      <trkpt lat="51.3303950" lon="12.4083850">
+        <time>2026-10-09T16:27:49Z</time>
+      </trkpt>
+      <trkpt lat="51.3303590" lon="12.4085580">
+        <time>2026-10-09T16:28:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

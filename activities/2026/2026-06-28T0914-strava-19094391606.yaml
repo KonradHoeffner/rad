@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-28T0914-strava-19094391606
+source: strava
+source_id: '19094391606'
+name: Zuhause Garten Rose grüne Welle
+activity_type: Ride
+start: '2026-06-28T09:14:13+02:00'
+end: '2026-06-28T09:42:55+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-06-28T0914-strava-19094391606.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 12.01
+  moving_time_s: 1707
+  elapsed_time_s: 1722
+  elevation_gain_m: 29.0
+  avg_speed_kmh: 25.33
+  speed_quality: measured

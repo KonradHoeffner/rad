@@ -1,0 +1,90 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-03-09T1542-timeline-c2617e28b3
+source: timeline
+source_id: c2617e28b3
+name: null
+activity_type: Ride
+start: '2026-03-09T15:42:40+01:00'
+end: '2026-03-09T16:29:00+01:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-03-09T1542-timeline-c2617e28b3.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 13
+    removed_anchors: 2
+    legs: 12
+    detour_ratio: 1.566
+metrics:
+  distance_km: 13.892
+  moving_time_s: 2449
+  elapsed_time_s: 2780
+  elevation_gain_m: null
+  avg_speed_kmh: 20.42
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-03-09T15:42:40+01:00'
+    end: '2026-03-09T15:58:52+01:00'
+    reported_distance_km: 4.063
+    probability: 0.9889132380485535
+  - start: '2026-03-09T16:04:23+01:00'
+    end: '2026-03-09T16:29:00+01:00'
+    reported_distance_km: 4.096
+    probability: 0.4911425709724426
+  stop_gaps_s:
+  - 331
+  reported_distance_km: 8.159
+  anchors:
+  - lat: 51.3307129
+    lon: 12.4084025
+    time: '2026-03-09T15:43:00+01:00'
+  - lat: 51.3273967
+    lon: 12.408384
+    time: '2026-03-09T15:45:00+01:00'
+  - lat: 51.3233435
+    lon: 12.4052343
+    time: '2026-03-09T15:47:00+01:00'
+  - lat: 51.3195322
+    lon: 12.4064149
+    time: '2026-03-09T15:49:00+01:00'
+  - lat: 51.3135488
+    lon: 12.4101229
+    time: '2026-03-09T15:51:00+01:00'
+  - lat: 51.3115404
+    lon: 12.400954
+    time: '2026-03-09T15:53:00+01:00'
+  - lat: 51.3026045
+    lon: 12.4014025
+    time: '2026-03-09T15:57:00+01:00'
+  - lat: 51.2994945
+    lon: 12.3992739
+    time: '2026-03-09T15:59:00+01:00'
+  - lat: 51.2994053
+    lon: 12.3991345
+    time: '2026-03-09T16:04:00+01:00'
+  - lat: 51.3055499
+    lon: 12.3963496
+    time: '2026-03-09T16:12:00+01:00'
+  - lat: 51.3180684
+    lon: 12.3942354
+    time: '2026-03-09T16:17:00+01:00'
+  - lat: 51.3247865
+    lon: 12.3938346
+    time: '2026-03-09T16:19:00+01:00'
+  - lat: 51.3329366
+    lon: 12.3777618
+    time: '2026-03-09T16:25:00+01:00'
+  - lat: 51.3340819
+    lon: 12.3754201
+    time: '2026-03-09T16:27:00+01:00'
+  - lat: 51.3367462
+    lon: 12.3751566
+    time: '2026-03-09T16:29:00+01:00'

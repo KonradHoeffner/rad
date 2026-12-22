@@ -1,0 +1,35 @@
+# Fictional example only. Copy the structure into bikes.yaml, not this file.
+bikes:
+  city:
+    name: City bike
+    type: city
+    aliases: ["City bike", "Stadtrad"]
+    active_from: 2026-01-01
+    active_until: null
+  road:
+    name: Road bike
+    type: road
+    aliases: ["Road bike", "Rennrad"]
+    active_from: 2026-01-01
+    active_until: null
+
+default_bike: road
+
+rules:
+  # Strava often keeps the default road bike on a short weekday commute.
+  - id: weekday-commute-city
+    bike: city
+    when:
+      source: strava
+      weekdays: [0, 1, 2, 3, 4]
+      time_from: "06:00"
+      time_to: "09:30"
+      start_near: {lat: 51.3400, lon: 12.3700, radius_m: 300}
+      max_distance_km: 8
+
+  # Timeline rides are often errands around home; revisit after seeing the list.
+  - id: short-errand-city
+    bike: city
+    when:
+      source: timeline
+      max_distance_km: 6

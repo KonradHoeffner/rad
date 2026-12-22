@@ -1,0 +1,33 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-09-14T1546-strava-20174916695
+source: strava
+source_id: '20174916695'
+name: Afternoon Ride
+activity_type: Ride
+start: '2026-09-14T15:43:00+02:00'
+end: '2026-09-14T20:45:35+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-09-14T1546-strava-20174916695.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-09-14T1543-timeline-feeabdcda4
+    side: prefix
+    timeline_quality: current
+    extension_distance_km: 0.486
+    extension_duration_s: 233
+    boundary_distance_m: 42.3
+    extension_avg_speed_kmh: 7.5
+    min_cycling_probability: 0.955
+metrics:
+  distance_km: 18.026
+  moving_time_s: 7563
+  elapsed_time_s: 18155
+  elevation_gain_m: 49.0
+  avg_speed_kmh: 8.58
+  speed_quality: measured

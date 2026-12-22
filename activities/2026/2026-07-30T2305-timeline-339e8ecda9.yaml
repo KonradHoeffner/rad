@@ -1,0 +1,61 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-07-30T2305-timeline-339e8ecda9
+source: timeline
+source_id: 339e8ecda9
+name: null
+activity_type: Ride
+start: '2026-07-30T23:05:09+02:00'
+end: '2026-07-30T23:23:22+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-07-30T2305-timeline-339e8ecda9.gpx
+  quality: map_matched
+  confidence: medium
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 7
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.516
+metrics:
+  distance_km: 5.246
+  moving_time_s: 1093
+  elapsed_time_s: 1093
+  elevation_gain_m: null
+  avg_speed_kmh: 17.28
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-07-30T23:05:09+02:00'
+    end: '2026-07-30T23:23:22+02:00'
+    reported_distance_km: 3.299
+    probability: 0.9800830483436584
+  stop_gaps_s: []
+  reported_distance_km: 3.299
+  anchors:
+  - lat: 51.3181264
+    lon: 12.3673298
+    time: '2026-07-30T23:05:00+02:00'
+  - lat: 51.3207056
+    lon: 12.3760222
+    time: '2026-07-30T23:09:00+02:00'
+  - lat: 51.3203947
+    lon: 12.3898825
+    time: '2026-07-30T23:13:00+02:00'
+  - lat: 51.3274135
+    lon: 12.4018912
+    time: '2026-07-30T23:17:00+02:00'
+  - lat: 51.329868
+    lon: 12.407766
+    time: '2026-07-30T23:21:00+02:00'
+  - lat: 51.3306184
+    lon: 12.408485
+    time: '2026-07-30T23:23:00+02:00'
+  - lat: 51.329868
+    lon: 12.407766
+    time: '2026-07-30T23:23:22+02:00'

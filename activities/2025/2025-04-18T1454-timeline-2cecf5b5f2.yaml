@@ -1,0 +1,76 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-04-18T1454-timeline-2cecf5b5f2
+source: timeline
+source_id: 2cecf5b5f2
+name: null
+activity_type: Ride
+start: '2025-04-18T14:54:58+02:00'
+end: '2025-04-18T15:35:44+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-04-18T1454-timeline-2cecf5b5f2.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 12
+    removed_anchors: 0
+    legs: 11
+    detour_ratio: 1.441
+metrics:
+  distance_km: 15.976
+  moving_time_s: 2446
+  elapsed_time_s: 2446
+  elevation_gain_m: null
+  avg_speed_kmh: 23.51
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-04-18T14:54:58+02:00'
+    end: '2025-04-18T15:35:44+02:00'
+    reported_distance_km: 11.117
+    probability: 0.9854233860969543
+  stop_gaps_s: []
+  reported_distance_km: 11.117
+  anchors:
+  - lat: 51.2804775
+    lon: 12.2882727
+    time: '2025-04-18T14:55:00+02:00'
+  - lat: 51.2801925
+    lon: 12.2950153
+    time: '2025-04-18T14:57:00+02:00'
+  - lat: 51.2844908
+    lon: 12.3115885
+    time: '2025-04-18T15:02:00+02:00'
+  - lat: 51.2941272
+    lon: 12.3199386
+    time: '2025-04-18T15:06:00+02:00'
+  - lat: 51.2999869
+    lon: 12.3214004
+    time: '2025-04-18T15:08:00+02:00'
+  - lat: 51.2989722
+    lon: 12.328602
+    time: '2025-04-18T15:10:00+02:00'
+  - lat: 51.3116599
+    lon: 12.3471072
+    time: '2025-04-18T15:16:00+02:00'
+  - lat: 51.3215064
+    lon: 12.3628134
+    time: '2025-04-18T15:22:00+02:00'
+  - lat: 51.3204427
+    lon: 12.3768279
+    time: '2025-04-18T15:26:00+02:00'
+  - lat: 51.3224569
+    lon: 12.3880952
+    time: '2025-04-18T15:28:00+02:00'
+  - lat: 51.3221082
+    lon: 12.3922053
+    time: '2025-04-18T15:30:00+02:00'
+  - lat: 51.3303815
+    lon: 12.408174
+    time: '2025-04-18T15:36:00+02:00'

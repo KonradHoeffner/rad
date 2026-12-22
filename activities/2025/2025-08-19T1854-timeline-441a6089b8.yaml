@@ -1,0 +1,67 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-08-19T1854-timeline-441a6089b8
+source: timeline
+source_id: 441a6089b8
+name: null
+activity_type: Ride
+start: '2025-08-19T18:54:10+02:00'
+end: '2025-08-19T19:16:20+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-08-19T1854-timeline-441a6089b8.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 9
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.277
+metrics:
+  distance_km: 6.333
+  moving_time_s: 1330
+  elapsed_time_s: 1330
+  elevation_gain_m: null
+  avg_speed_kmh: 17.14
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-08-19T18:54:10+02:00'
+    end: '2025-08-19T19:16:20+02:00'
+    reported_distance_km: 5.018
+    probability: 0.9943231344223022
+  stop_gaps_s: []
+  reported_distance_km: 5.018
+  anchors:
+  - lat: 51.3485923
+    lon: 12.4694172
+    time: '2025-08-19T18:54:00+02:00'
+  - lat: 51.3488045
+    lon: 12.4588131
+    time: '2025-08-19T18:57:00+02:00'
+  - lat: 51.3456751
+    lon: 12.4363094
+    time: '2025-08-19T19:03:00+02:00'
+  - lat: 51.3430743
+    lon: 12.4301724
+    time: '2025-08-19T19:05:00+02:00'
+  - lat: 51.340709
+    lon: 12.4291787
+    time: '2025-08-19T19:07:00+02:00'
+  - lat: 51.3379727
+    lon: 12.4283969
+    time: '2025-08-19T19:09:00+02:00'
+  - lat: 51.3356713
+    lon: 12.4231295
+    time: '2025-08-19T19:11:00+02:00'
+  - lat: 51.3339938
+    lon: 12.4201445
+    time: '2025-08-19T19:12:00+02:00'
+  - lat: 51.3312092
+    lon: 12.4095068
+    time: '2025-08-19T19:16:00+02:00'

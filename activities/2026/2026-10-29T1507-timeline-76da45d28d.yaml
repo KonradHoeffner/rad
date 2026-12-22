@@ -1,0 +1,109 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-10-29T1507-timeline-76da45d28d
+source: timeline
+source_id: 76da45d28d
+name: null
+activity_type: Ride
+start: '2026-10-29T15:07:58+01:00'
+end: '2026-10-29T16:03:49+01:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-10-29T1507-timeline-76da45d28d.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 23
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.222
+metrics:
+  distance_km: 10.484
+  moving_time_s: 3351
+  elapsed_time_s: 3351
+  elevation_gain_m: null
+  avg_speed_kmh: 11.26
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-10-29T15:07:58+01:00'
+    end: '2026-10-29T16:03:49+01:00'
+    reported_distance_km: 8.862
+    probability: 0.9498414993286133
+  stop_gaps_s: []
+  reported_distance_km: 8.862
+  anchors:
+  - lat: 51.3332335
+    lon: 12.374696
+    time: '2026-10-29T15:08:00+01:00'
+  - lat: 51.3319639
+    lon: 12.3670099
+    time: '2026-10-29T15:13:00+01:00'
+  - lat: 51.3320021
+    lon: 12.360727
+    time: '2026-10-29T15:14:00+01:00'
+  - lat: 51.3312745
+    lon: 12.3578382
+    time: '2026-10-29T15:15:00+01:00'
+  - lat: 51.3227791
+    lon: 12.3580477
+    time: '2026-10-29T15:19:00+01:00'
+  - lat: 51.325201
+    lon: 12.3577477
+    time: '2026-10-29T15:20:00+01:00'
+  - lat: 51.3212729
+    lon: 12.3604331
+    time: '2026-10-29T15:20:00+01:00'
+  - lat: 51.3205913
+    lon: 12.3568806
+    time: '2026-10-29T15:22:00+01:00'
+  - lat: 51.3185665
+    lon: 12.3573549
+    time: '2026-10-29T15:23:00+01:00'
+  - lat: 51.3152949
+    lon: 12.3578891
+    time: '2026-10-29T15:24:00+01:00'
+  - lat: 51.3142246
+    lon: 12.3607075
+    time: '2026-10-29T15:27:00+01:00'
+  - lat: 51.3108078
+    lon: 12.3632752
+    time: '2026-10-29T15:28:00+01:00'
+  - lat: 51.3049519
+    lon: 12.3624811
+    time: '2026-10-29T15:30:00+01:00'
+  - lat: 51.302133
+    lon: 12.3661811
+    time: '2026-10-29T15:32:00+01:00'
+  - lat: 51.30267
+    lon: 12.3704038
+    time: '2026-10-29T15:34:00+01:00'
+  - lat: 51.3009781
+    lon: 12.3735091
+    time: '2026-10-29T15:35:00+01:00'
+  - lat: 51.2995968
+    lon: 12.3771167
+    time: '2026-10-29T15:40:00+01:00'
+  - lat: 51.295153
+    lon: 12.3795013
+    time: '2026-10-29T15:42:00+01:00'
+  - lat: 51.2950998
+    lon: 12.3836184
+    time: '2026-10-29T15:43:00+01:00'
+  - lat: 51.2962089
+    lon: 12.395858
+    time: '2026-10-29T15:50:00+01:00'
+  - lat: 51.2990478
+    lon: 12.3961092
+    time: '2026-10-29T15:51:00+01:00'
+  - lat: 51.2998289
+    lon: 12.3990838
+    time: '2026-10-29T15:53:00+01:00'
+  - lat: 51.2998815
+    lon: 12.3985204
+    time: '2026-10-29T16:04:00+01:00'

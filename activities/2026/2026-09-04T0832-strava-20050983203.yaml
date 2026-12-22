@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-09-04T0832-strava-20050983203
+source: strava
+source_id: '20050983203'
+name: Arzt Decathlon und so
+activity_type: Ride
+start: '2026-09-04T08:32:19+02:00'
+end: '2026-09-04T22:15:08+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-09-04T0832-strava-20050983203.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 16.05
+  moving_time_s: 8258
+  elapsed_time_s: 49369
+  elevation_gain_m: 32.0
+  avg_speed_kmh: 7.0
+  speed_quality: measured

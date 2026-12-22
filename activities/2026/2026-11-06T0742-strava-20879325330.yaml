@@ -1,0 +1,36 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-11-06T0742-strava-20879325330
+source: strava
+source_id: '20879325330'
+name: Morning Ride
+activity_type: Ride
+start: '2026-11-06T07:21:00+01:00'
+end: '2026-11-06T08:53:21+01:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-11-06T0742-strava-20879325330.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-11-06T0721-timeline-399dda917e
+    side: prefix
+    timeline_quality: map_matched
+    extension_distance_km: 5.011
+    extension_duration_s: 1312
+    boundary_distance_m: 41.8
+    extension_avg_speed_kmh: 13.7
+    min_cycling_probability: 0.993
+metrics:
+  distance_km: 21.741
+  moving_time_s: 4837
+  elapsed_time_s: 5541
+  elevation_gain_m: 21.0
+  avg_speed_kmh: 16.18
+  speed_quality: measured
+  avg_heart_rate_bpm: 107
+  max_heart_rate_bpm: 151
+  heart_rate_samples: 3926

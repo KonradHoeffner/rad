@@ -1,0 +1,105 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-01-20T0735-timeline-286a068160
+source: timeline
+source_id: 286a068160
+name: null
+activity_type: Ride
+start: '2026-01-20T07:35:18+01:00'
+end: '2026-01-20T08:35:24+01:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-01-20T0735-timeline-286a068160.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 20
+    removed_anchors: 0
+    legs: 19
+    detour_ratio: 1.484
+metrics:
+  distance_km: 16.003
+  moving_time_s: 3379
+  elapsed_time_s: 3606
+  elevation_gain_m: null
+  avg_speed_kmh: 17.05
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-01-20T07:35:18+01:00'
+    end: '2026-01-20T07:57:18+01:00'
+    reported_distance_km: 3.871
+    probability: 0.9844894409179688
+  - start: '2026-01-20T08:01:05+01:00'
+    end: '2026-01-20T08:35:24+01:00'
+    reported_distance_km: 7.064
+    probability: 0.9740242958068848
+  stop_gaps_s:
+  - 227
+  reported_distance_km: 10.935
+  anchors:
+  - lat: 51.3304214
+    lon: 12.4083727
+    time: '2026-01-20T07:35:00+01:00'
+  - lat: 51.3283457
+    lon: 12.4093304
+    time: '2026-01-20T07:38:00+01:00'
+  - lat: 51.3209745
+    lon: 12.4045218
+    time: '2026-01-20T07:43:00+01:00'
+  - lat: 51.3123875
+    lon: 12.4028307
+    time: '2026-01-20T07:48:00+01:00'
+  - lat: 51.3112724
+    lon: 12.3994576
+    time: '2026-01-20T07:49:00+01:00'
+  - lat: 51.3056538
+    lon: 12.3999663
+    time: '2026-01-20T07:52:00+01:00'
+  - lat: 51.3021904
+    lon: 12.4015856
+    time: '2026-01-20T07:54:00+01:00'
+  - lat: 51.3003294
+    lon: 12.4009365
+    time: '2026-01-20T07:55:00+01:00'
+  - lat: 51.3000955
+    lon: 12.3981538
+    time: '2026-01-20T07:57:00+01:00'
+  - lat: 51.299893
+    lon: 12.3980985
+    time: '2026-01-20T08:01:00+01:00'
+  - lat: 51.2988616
+    lon: 12.3922625
+    time: '2026-01-20T08:03:00+01:00'
+  - lat: 51.2962708
+    lon: 12.3896313
+    time: '2026-01-20T08:04:00+01:00'
+  - lat: 51.294562
+    lon: 12.3857193
+    time: '2026-01-20T08:09:00+01:00'
+  - lat: 51.3073819
+    lon: 12.3653548
+    time: '2026-01-20T08:15:00+01:00'
+  - lat: 51.308344
+    lon: 12.3625113
+    time: '2026-01-20T08:17:00+01:00'
+  - lat: 51.3193148
+    lon: 12.3578882
+    time: '2026-01-20T08:21:00+01:00'
+  - lat: 51.3260717
+    lon: 12.3590899
+    time: '2026-01-20T08:23:00+01:00'
+  - lat: 51.3298611
+    lon: 12.3590734
+    time: '2026-01-20T08:27:00+01:00'
+  - lat: 51.3323113
+    lon: 12.3631477
+    time: '2026-01-20T08:29:00+01:00'
+  - lat: 51.3328747
+    lon: 12.3748003
+    time: '2026-01-20T08:35:00+01:00'

@@ -1,0 +1,52 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-10-21T1044-timeline-ee4feb92c3
+source: timeline
+source_id: ee4feb92c3
+name: null
+activity_type: Ride
+start: '2026-10-21T10:44:13+02:00'
+end: '2026-10-21T10:57:22+02:00'
+bike: bbf
+bike_source: rule:rabeneick-outage-short-bbf
+route:
+  file: tracks/2026-10-21T1044-timeline-ee4feb92c3.gpx
+  quality: map_matched
+  confidence: medium
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 4
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.144
+metrics:
+  distance_km: 2.889
+  moving_time_s: 789
+  elapsed_time_s: 789
+  elevation_gain_m: null
+  avg_speed_kmh: 13.18
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-10-21T10:44:13+02:00'
+    end: '2026-10-21T10:57:22+02:00'
+    reported_distance_km: 2.541
+    probability: 0.9888426661491394
+  stop_gaps_s: []
+  reported_distance_km: 2.541
+  anchors:
+  - lat: 51.330604
+    lon: 12.4088417
+    time: '2026-10-21T10:44:00+02:00'
+  - lat: 51.3322506
+    lon: 12.3952859
+    time: '2026-10-21T10:49:00+02:00'
+  - lat: 51.3309546
+    lon: 12.391426
+    time: '2026-10-21T10:51:00+02:00'
+  - lat: 51.3324604
+    lon: 12.3734173
+    time: '2026-10-21T10:57:00+02:00'

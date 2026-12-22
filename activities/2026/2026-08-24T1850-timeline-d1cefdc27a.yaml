@@ -1,0 +1,78 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-24T1850-timeline-d1cefdc27a
+source: timeline
+source_id: d1cefdc27a
+name: null
+activity_type: Ride
+start: '2026-08-24T18:50:32+02:00'
+end: '2026-08-24T19:30:25+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-24T1850-timeline-d1cefdc27a.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 9
+    removed_anchors: 2
+    legs: 8
+    detour_ratio: 1.402
+metrics:
+  distance_km: 7.466
+  moving_time_s: 1554
+  elapsed_time_s: 2393
+  elevation_gain_m: null
+  avg_speed_kmh: 17.3
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-08-24T18:50:32+02:00'
+    end: '2026-08-24T19:03:17+02:00'
+    reported_distance_km: 2.528
+    probability: 0.9775893092155457
+  - start: '2026-08-24T19:17:16+02:00'
+    end: '2026-08-24T19:30:25+02:00'
+    reported_distance_km: 2.639
+    probability: 0.9880908131599426
+  stop_gaps_s:
+  - 839
+  reported_distance_km: 5.167
+  anchors:
+  - lat: 51.3313325
+    lon: 12.4078767
+    time: '2026-08-24T18:50:32+02:00'
+  - lat: 51.330754
+    lon: 12.4085385
+    time: '2026-08-24T18:51:00+02:00'
+  - lat: 51.3351931
+    lon: 12.3910836
+    time: '2026-08-24T18:56:00+02:00'
+  - lat: 51.3380167
+    lon: 12.3855378
+    time: '2026-08-24T18:58:00+02:00'
+  - lat: 51.3381605
+    lon: 12.376669
+    time: '2026-08-24T19:01:00+02:00'
+  - lat: 51.3373808
+    lon: 12.3745777
+    time: '2026-08-24T19:03:00+02:00'
+  - lat: 51.3372148
+    lon: 12.3763987
+    time: '2026-08-24T19:17:00+02:00'
+  - lat: 51.3349625
+    lon: 12.3784526
+    time: '2026-08-24T19:18:00+02:00'
+  - lat: 51.3328008
+    lon: 12.3819359
+    time: '2026-08-24T19:21:00+02:00'
+  - lat: 51.3302045
+    lon: 12.404801
+    time: '2026-08-24T19:28:00+02:00'
+  - lat: 51.3305911
+    lon: 12.4088028
+    time: '2026-08-24T19:30:00+02:00'

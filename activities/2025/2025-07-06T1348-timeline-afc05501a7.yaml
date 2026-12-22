@@ -1,0 +1,61 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-07-06T1348-timeline-afc05501a7
+source: timeline
+source_id: afc05501a7
+name: null
+activity_type: Ride
+start: '2025-07-06T13:48:44+02:00'
+end: '2025-07-06T14:06:45+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-07-06T1348-timeline-afc05501a7.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 7
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.217
+metrics:
+  distance_km: 4.378
+  moving_time_s: 1081
+  elapsed_time_s: 1081
+  elevation_gain_m: null
+  avg_speed_kmh: 14.58
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-07-06T13:48:44+02:00'
+    end: '2025-07-06T14:06:45+02:00'
+    reported_distance_km: 3.785
+    probability: 0.990127444267273
+  stop_gaps_s: []
+  reported_distance_km: 3.785
+  anchors:
+  - lat: 51.3306547
+    lon: 12.4084636
+    time: '2025-07-06T13:49:00+02:00'
+  - lat: 51.3296167
+    lon: 12.4043231
+    time: '2025-07-06T13:51:00+02:00'
+  - lat: 51.3238664
+    lon: 12.3989723
+    time: '2025-07-06T13:55:00+02:00'
+  - lat: 51.3242091
+    lon: 12.394184
+    time: '2025-07-06T13:57:00+02:00'
+  - lat: 51.3210871
+    lon: 12.388569
+    time: '2025-07-06T13:59:00+02:00'
+  - lat: 51.3197889
+    lon: 12.3673652
+    time: '2025-07-06T14:05:00+02:00'
+  - lat: 51.3179257
+    lon: 12.3667997
+    time: '2025-07-06T14:07:00+02:00'

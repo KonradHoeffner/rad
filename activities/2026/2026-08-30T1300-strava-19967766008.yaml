@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-30T1300-strava-19967766008
+source: strava
+source_id: '19967766008'
+name: Adrian's längste Tour Teil 2
+activity_type: Ride
+start: '2026-08-30T13:00:55+02:00'
+end: '2026-08-30T20:19:28+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-30T1300-strava-19967766008.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 56.82
+  moving_time_s: 14581
+  elapsed_time_s: 26313
+  elevation_gain_m: 201.0
+  avg_speed_kmh: 14.03
+  speed_quality: measured

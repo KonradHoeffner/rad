@@ -1,0 +1,88 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-08-19T1404-timeline-8364465b22
+source: timeline
+source_id: 8364465b22
+name: null
+activity_type: Ride
+start: '2025-08-19T14:04:58+02:00'
+end: '2025-08-19T15:59:51+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-08-19T1404-timeline-8364465b22.gpx
+  quality: map_matched
+  confidence: medium
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 16
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.358
+metrics:
+  distance_km: 10.987
+  moving_time_s: 6893
+  elapsed_time_s: 6893
+  elevation_gain_m: null
+  avg_speed_kmh: 5.74
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-08-19T14:04:58+02:00'
+    end: '2025-08-19T15:59:51+02:00'
+    reported_distance_km: 0.18
+    probability: 0.5222984552383423
+  stop_gaps_s: []
+  reported_distance_km: 0.18
+  anchors:
+  - lat: 51.3340787
+    lon: 12.3740965
+    time: '2025-08-19T14:05:00+02:00'
+  - lat: 51.3317402
+    lon: 12.3862978
+    time: '2025-08-19T14:12:00+02:00'
+  - lat: 51.329857
+    lon: 12.3984045
+    time: '2025-08-19T14:16:00+02:00'
+  - lat: 51.3306298
+    lon: 12.4086945
+    time: '2025-08-19T14:20:00+02:00'
+  - lat: 51.3303769
+    lon: 12.4174874
+    time: '2025-08-19T15:38:00+02:00'
+  - lat: 51.3322474
+    lon: 12.4221666
+    time: '2025-08-19T15:40:00+02:00'
+  - lat: 51.3361383
+    lon: 12.4236281
+    time: '2025-08-19T15:43:00+02:00'
+  - lat: 51.3362535
+    lon: 12.4271193
+    time: '2025-08-19T15:44:00+02:00'
+  - lat: 51.3381723
+    lon: 12.4284826
+    time: '2025-08-19T15:45:00+02:00'
+  - lat: 51.3405554
+    lon: 12.4291581
+    time: '2025-08-19T15:46:00+02:00'
+  - lat: 51.3435071
+    lon: 12.4302604
+    time: '2025-08-19T15:47:00+02:00'
+  - lat: 51.3450598
+    lon: 12.4344932
+    time: '2025-08-19T15:49:00+02:00'
+  - lat: 51.3461455
+    lon: 12.444654
+    time: '2025-08-19T15:52:00+02:00'
+  - lat: 51.3456398
+    lon: 12.4589378
+    time: '2025-08-19T15:56:00+02:00'
+  - lat: 51.3484171
+    lon: 12.4587946
+    time: '2025-08-19T15:57:00+02:00'
+  - lat: 51.3485879
+    lon: 12.4693564
+    time: '2025-08-19T16:00:00+02:00'

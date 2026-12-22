@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-10T1914-strava-19684624451
+source: strava
+source_id: '19684624451'
+name: Adrian Kleiner Garten Zuhause
+activity_type: Ride
+start: '2026-08-10T19:14:17+02:00'
+end: '2026-08-10T19:55:19+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-10T1914-strava-19684624451.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 6.2
+  moving_time_s: 1782
+  elapsed_time_s: 2462
+  elevation_gain_m: 19.0
+  avg_speed_kmh: 12.53
+  speed_quality: measured

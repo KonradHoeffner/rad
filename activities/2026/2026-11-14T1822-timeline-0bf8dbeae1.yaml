@@ -1,0 +1,100 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-11-14T1822-timeline-0bf8dbeae1
+source: timeline
+source_id: 0bf8dbeae1
+name: null
+activity_type: Ride
+start: '2026-11-14T18:22:59+01:00'
+end: '2026-11-14T20:46:37+01:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-11-14T1822-timeline-0bf8dbeae1.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 17
+    removed_anchors: 3
+    legs: 16
+    detour_ratio: 1.446
+metrics:
+  distance_km: 24.669
+  moving_time_s: 8618
+  elapsed_time_s: 8618
+  elevation_gain_m: null
+  avg_speed_kmh: 10.3
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-11-14T18:22:59+01:00'
+    end: '2026-11-14T20:46:37+01:00'
+    reported_distance_km: 0.22
+    probability: 0.4042437672615051
+  stop_gaps_s: []
+  reported_distance_km: 0.22
+  anchors:
+  - lat: 51.3385593
+    lon: 12.4016576
+    time: '2026-11-14T18:23:00+01:00'
+  - lat: 51.3361746
+    lon: 12.4011993
+    time: '2026-11-14T18:24:00+01:00'
+  - lat: 51.3306604
+    lon: 12.4089015
+    time: '2026-11-14T18:30:00+01:00'
+  - lat: 51.3303411
+    lon: 12.404961
+    time: '2026-11-14T19:41:00+01:00'
+  - lat: 51.3236798
+    lon: 12.3991451
+    time: '2026-11-14T19:45:00+01:00'
+  - lat: 51.3205191
+    lon: 12.3818928
+    time: '2026-11-14T19:51:00+01:00'
+  - lat: 51.3195898
+    lon: 12.3581149
+    time: '2026-11-14T19:59:00+01:00'
+  - lat: 51.3078395
+    lon: 12.3641851
+    time: '2026-11-14T20:06:00+01:00'
+  - lat: 51.307278
+    lon: 12.3694339
+    time: '2026-11-14T20:12:00+01:00'
+  - lat: 51.3001241
+    lon: 12.3404932
+    time: '2026-11-14T20:14:00+01:00'
+  - lat: 51.3024071
+    lon: 12.3386883
+    time: '2026-11-14T20:15:00+01:00'
+  - lat: 51.3152619
+    lon: 12.3487554
+    time: '2026-11-14T20:23:00+01:00'
+  - lat: 51.3181192
+    lon: 12.342671
+    time: '2026-11-14T20:25:00+01:00'
+  - lat: 51.3211241
+    lon: 12.3631557
+    time: '2026-11-14T20:29:00+01:00'
+  - lat: 51.3210385
+    lon: 12.3878632
+    time: '2026-11-14T20:35:00+01:00'
+  - lat: 51.3266942
+    lon: 12.386882
+    time: '2026-11-14T20:37:00+01:00'
+  - lat: 51.3245863
+    lon: 12.3973838
+    time: '2026-11-14T20:39:00+01:00'
+  - lat: 51.3283971
+    lon: 12.4028881
+    time: '2026-11-14T20:43:00+01:00'
+  - lat: 51.3295621
+    lon: 12.4076249
+    time: '2026-11-14T20:45:00+01:00'
+  - lat: 51.3306988
+    lon: 12.4086116
+    time: '2026-11-14T20:47:00+01:00'

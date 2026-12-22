@@ -1,0 +1,94 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-09-30T1512-timeline-b0fbfc846b
+source: timeline
+source_id: b0fbfc846b
+name: null
+activity_type: Ride
+start: '2026-09-30T15:12:46+02:00'
+end: '2026-09-30T16:22:46+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-09-30T1512-timeline-b0fbfc846b.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 13
+    removed_anchors: 0
+    legs: 12
+    detour_ratio: 1.631
+metrics:
+  distance_km: 6.648
+  moving_time_s: 1985
+  elapsed_time_s: 4200
+  elevation_gain_m: null
+  avg_speed_kmh: 12.06
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-09-30T15:12:46+02:00'
+    end: '2026-09-30T15:14:35+02:00'
+    reported_distance_km: 0.355
+    probability: 0.8819472789764404
+  - start: '2026-09-30T15:27:21+02:00'
+    end: '2026-09-30T15:31:48+02:00'
+    reported_distance_km: 0.337
+    probability: 0.8812886476516724
+  - start: '2026-09-30T15:39:57+02:00'
+    end: '2026-09-30T16:02:44+02:00'
+    reported_distance_km: 3.065
+    probability: 0.9368103742599487
+  - start: '2026-09-30T16:18:44+02:00'
+    end: '2026-09-30T16:22:46+02:00'
+    reported_distance_km: 0.14
+    probability: 0.8571415543556213
+  stop_gaps_s:
+  - 766
+  - 489
+  - 960
+  reported_distance_km: 3.898
+  anchors:
+  - lat: 51.3343249
+    lon: 12.3747649
+    time: '2026-09-30T15:13:00+02:00'
+  - lat: 51.3371343
+    lon: 12.3750923
+    time: '2026-09-30T15:15:00+02:00'
+  - lat: 51.3371395
+    lon: 12.375072
+    time: '2026-09-30T15:27:00+02:00'
+  - lat: 51.3396314
+    lon: 12.3777392
+    time: '2026-09-30T15:32:00+02:00'
+  - lat: 51.3397514
+    lon: 12.3778173
+    time: '2026-09-30T15:40:00+02:00'
+  - lat: 51.3363068
+    lon: 12.3783884
+    time: '2026-09-30T15:43:00+02:00'
+  - lat: 51.333275
+    lon: 12.3823874
+    time: '2026-09-30T15:46:00+02:00'
+  - lat: 51.3310938
+    lon: 12.3913483
+    time: '2026-09-30T15:50:00+02:00'
+  - lat: 51.3284912
+    lon: 12.4043416
+    time: '2026-09-30T16:00:00+02:00'
+  - lat: 51.3310571
+    lon: 12.4109122
+    time: '2026-09-30T16:03:00+02:00'
+  - lat: 51.3320564
+    lon: 12.41167
+    time: '2026-09-30T16:19:00+02:00'
+  - lat: 51.3306215
+    lon: 12.4084576
+    time: '2026-09-30T16:22:00+02:00'
+  - lat: 51.3305347
+    lon: 12.4090306
+    time: '2026-09-30T16:23:00+02:00'

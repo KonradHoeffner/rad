@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="rad" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Timeline ride 2026-09-26</name>
+    <time>2026-12-22T11:25:34Z</time>
+  </metadata>
+  <trk>
+    <name>Timeline ride 2026-09-26</name>
+    <trkseg>
+      <trkpt lat="51.3306510" lon="12.4084360">
+        <time>2026-09-26T11:27:00Z</time>
+      </trkpt>
+      <trkpt lat="51.3305200" lon="12.4083460">
+        <time>2026-09-26T11:28:05Z</time>
+      </trkpt>
+      <trkpt lat="51.3304730" lon="12.4083140">
+        <time>2026-09-26T11:28:29Z</time>
+      </trkpt>
+      <trkpt lat="51.3304270" lon="12.4082360">
+        <time>2026-09-26T11:29:00Z</time>
+      </trkpt>
+      <trkpt lat="51.3303670" lon="12.4081610">
+        <time>2026-09-26T11:29:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

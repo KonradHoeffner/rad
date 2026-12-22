@@ -1,0 +1,152 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-25T0723-timeline-e490ae3428
+source: timeline
+source_id: e490ae3428
+name: null
+activity_type: Ride
+start: '2026-06-25T07:23:57+02:00'
+end: '2026-06-25T08:49:33+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-06-25T0723-timeline-e490ae3428.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 32
+    removed_anchors: 2
+    legs: 31
+    detour_ratio: 1.139
+metrics:
+  distance_km: 20.798
+  moving_time_s: 4461
+  elapsed_time_s: 5136
+  elevation_gain_m: null
+  avg_speed_kmh: 16.78
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-06-25T07:23:57+02:00'
+    end: '2026-06-25T07:31:59+02:00'
+    reported_distance_km: 1.734
+    probability: 0.8982747197151184
+  - start: '2026-06-25T07:39:09+02:00'
+    end: '2026-06-25T07:55:18+02:00'
+    reported_distance_km: 3.177
+    probability: 0.7800847887992859
+  - start: '2026-06-25T07:59:23+02:00'
+    end: '2026-06-25T08:49:33+02:00'
+    reported_distance_km: 13.791
+    probability: 0.9789455533027649
+  stop_gaps_s:
+  - 430
+  - 245
+  reported_distance_km: 18.702
+  anchors:
+  - lat: 51.3309827
+    lon: 12.4108479
+    time: '2026-06-25T07:24:00+02:00'
+  - lat: 51.3323935
+    lon: 12.4021328
+    time: '2026-06-25T07:28:00+02:00'
+  - lat: 51.3303926
+    lon: 12.3922091
+    time: '2026-06-25T07:30:00+02:00'
+  - lat: 51.3281591
+    lon: 12.3879923
+    time: '2026-06-25T07:32:00+02:00'
+  - lat: 51.3272349
+    lon: 12.3892507
+    time: '2026-06-25T07:39:00+02:00'
+  - lat: 51.3231197
+    lon: 12.3934268
+    time: '2026-06-25T07:43:00+02:00'
+  - lat: 51.3050684
+    lon: 12.3959619
+    time: '2026-06-25T07:49:00+02:00'
+  - lat: 51.3013076
+    lon: 12.3964086
+    time: '2026-06-25T07:51:00+02:00'
+  - lat: 51.2999351
+    lon: 12.3978503
+    time: '2026-06-25T07:55:00+02:00'
+  - lat: 51.2991042
+    lon: 12.3982655
+    time: '2026-06-25T07:59:00+02:00'
+  - lat: 51.2950716
+    lon: 12.4006982
+    time: '2026-06-25T08:01:00+02:00'
+  - lat: 51.292741
+    lon: 12.3999975
+    time: '2026-06-25T08:03:00+02:00'
+  - lat: 51.2885787
+    lon: 12.4023634
+    time: '2026-06-25T08:05:00+02:00'
+  - lat: 51.2873183
+    lon: 12.3927842
+    time: '2026-06-25T08:07:00+02:00'
+  - lat: 51.2799185
+    lon: 12.3962099
+    time: '2026-06-25T08:10:00+02:00'
+  - lat: 51.2776782
+    lon: 12.3959273
+    time: '2026-06-25T08:10:00+02:00'
+  - lat: 51.2770818
+    lon: 12.3922053
+    time: '2026-06-25T08:12:00+02:00'
+  - lat: 51.2737741
+    lon: 12.3859503
+    time: '2026-06-25T08:15:00+02:00'
+  - lat: 51.2730475
+    lon: 12.3817826
+    time: '2026-06-25T08:16:00+02:00'
+  - lat: 51.2726468
+    lon: 12.3703924
+    time: '2026-06-25T08:19:00+02:00'
+  - lat: 51.2740782
+    lon: 12.3561505
+    time: '2026-06-25T08:23:00+02:00'
+  - lat: 51.2749523
+    lon: 12.3488104
+    time: '2026-06-25T08:26:00+02:00'
+  - lat: 51.2797187
+    lon: 12.3507039
+    time: '2026-06-25T08:27:00+02:00'
+  - lat: 51.2814394
+    lon: 12.3498355
+    time: '2026-06-25T08:28:00+02:00'
+  - lat: 51.2860918
+    lon: 12.3451538
+    time: '2026-06-25T08:30:00+02:00'
+  - lat: 51.2866052
+    lon: 12.3420499
+    time: '2026-06-25T08:30:00+02:00'
+  - lat: 51.285627
+    lon: 12.336216
+    time: '2026-06-25T08:34:00+02:00'
+  - lat: 51.2744638
+    lon: 12.3262892
+    time: '2026-06-25T08:38:00+02:00'
+  - lat: 51.2751872
+    lon: 12.3168277
+    time: '2026-06-25T08:40:00+02:00'
+  - lat: 51.273845
+    lon: 12.313498
+    time: '2026-06-25T08:40:00+02:00'
+  - lat: 51.2759815
+    lon: 12.30946
+    time: '2026-06-25T08:42:00+02:00'
+  - lat: 51.278513
+    lon: 12.3100894
+    time: '2026-06-25T08:43:00+02:00'
+  - lat: 51.280816
+    lon: 12.3079107
+    time: '2026-06-25T08:44:00+02:00'
+  - lat: 51.2805043
+    lon: 12.2884426
+    time: '2026-06-25T08:50:00+02:00'

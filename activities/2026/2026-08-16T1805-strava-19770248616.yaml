@@ -1,0 +1,33 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-16T1805-strava-19770248616
+source: strava
+source_id: '19770248616'
+name: Garten hin
+activity_type: Ride
+start: '2026-08-16T17:12:00+02:00'
+end: '2026-08-16T18:43:29+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-16T1805-strava-19770248616.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-08-16T1712-timeline-52e2417729
+    side: prefix
+    timeline_quality: current
+    extension_distance_km: 6.277
+    extension_duration_s: 3213
+    boundary_distance_m: 181.1
+    extension_avg_speed_kmh: 7.0
+    min_cycling_probability: 0.956
+metrics:
+  distance_km: 14.217
+  moving_time_s: 4978
+  elapsed_time_s: 5489
+  elevation_gain_m: 17.0
+  avg_speed_kmh: 10.28
+  speed_quality: measured

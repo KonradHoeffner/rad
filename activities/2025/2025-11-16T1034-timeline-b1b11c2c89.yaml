@@ -1,0 +1,75 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-11-16T1034-timeline-b1b11c2c89
+source: timeline
+source_id: b1b11c2c89
+name: null
+activity_type: Ride
+start: '2025-11-16T10:34:41+01:00'
+end: '2025-11-16T11:23:47+01:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-11-16T1034-timeline-b1b11c2c89.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 10
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.159
+metrics:
+  distance_km: 4.879
+  moving_time_s: 1634
+  elapsed_time_s: 2946
+  elevation_gain_m: null
+  avg_speed_kmh: 10.75
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-11-16T10:34:41+01:00'
+    end: '2025-11-16T10:54:53+01:00'
+    reported_distance_km: 2.839
+    probability: 0.9777117967605591
+  - start: '2025-11-16T11:16:45+01:00'
+    end: '2025-11-16T11:23:47+01:00'
+    reported_distance_km: 1.362
+    probability: 0.9656145572662354
+  stop_gaps_s:
+  - 1312
+  reported_distance_km: 4.201
+  anchors:
+  - lat: 51.3305252
+    lon: 12.4082376
+    time: '2025-11-16T10:35:00+01:00'
+  - lat: 51.3301562
+    lon: 12.3980035
+    time: '2025-11-16T10:41:00+01:00'
+  - lat: 51.3276595
+    lon: 12.3985172
+    time: '2025-11-16T10:43:00+01:00'
+  - lat: 51.3247284
+    lon: 12.3974469
+    time: '2025-11-16T10:47:00+01:00'
+  - lat: 51.3204359
+    lon: 12.3825677
+    time: '2025-11-16T10:53:00+01:00'
+  - lat: 51.3175453
+    lon: 12.3813697
+    time: '2025-11-16T10:55:00+01:00'
+  - lat: 51.3175188
+    lon: 12.3817731
+    time: '2025-11-16T11:17:00+01:00'
+  - lat: 51.3214898
+    lon: 12.3874386
+    time: '2025-11-16T11:19:00+01:00'
+  - lat: 51.3218433
+    lon: 12.3922856
+    time: '2025-11-16T11:21:00+01:00'
+  - lat: 51.3246753
+    lon: 12.3969997
+    time: '2025-11-16T11:24:00+01:00'

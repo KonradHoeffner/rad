@@ -1,0 +1,79 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-04T1828-timeline-04acfdec90
+source: timeline
+source_id: 04acfdec90
+name: null
+activity_type: Ride
+start: '2026-08-04T18:28:00+02:00'
+end: '2026-08-04T19:06:31+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-04T1828-timeline-04acfdec90.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 13
+    removed_anchors: 0
+    legs: 12
+    detour_ratio: 1.274
+metrics:
+  distance_km: 14.42
+  moving_time_s: 2311
+  elapsed_time_s: 2311
+  elevation_gain_m: null
+  avg_speed_kmh: 22.46
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-08-04T18:28:00+02:00'
+    end: '2026-08-04T19:06:31+02:00'
+    reported_distance_km: 11.32
+    probability: 0.9654281139373779
+  stop_gaps_s: []
+  reported_distance_km: 11.32
+  anchors:
+  - lat: 51.2801611
+    lon: 12.2882182
+    time: '2026-08-04T18:28:00+02:00'
+  - lat: 51.2850797
+    lon: 12.3052701
+    time: '2026-08-04T18:35:00+02:00'
+  - lat: 51.2875414
+    lon: 12.3146489
+    time: '2026-08-04T18:37:00+02:00'
+  - lat: 51.2933377
+    lon: 12.3200493
+    time: '2026-08-04T18:39:00+02:00'
+  - lat: 51.2998244
+    lon: 12.3209277
+    time: '2026-08-04T18:41:00+02:00'
+  - lat: 51.2992476
+    lon: 12.3291714
+    time: '2026-08-04T18:43:00+02:00'
+  - lat: 51.3177084
+    lon: 12.3434035
+    time: '2026-08-04T18:49:00+02:00'
+  - lat: 51.3206472
+    lon: 12.3806071
+    time: '2026-08-04T18:57:00+02:00'
+  - lat: 51.3210774
+    lon: 12.387716
+    time: '2026-08-04T18:59:00+02:00'
+  - lat: 51.323369
+    lon: 12.3925741
+    time: '2026-08-04T19:01:00+02:00'
+  - lat: 51.3243139
+    lon: 12.4008038
+    time: '2026-08-04T19:03:00+02:00'
+  - lat: 51.32987
+    lon: 12.4069377
+    time: '2026-08-04T19:06:00+02:00'
+  - lat: 51.3304594
+    lon: 12.4084524
+    time: '2026-08-04T19:07:00+02:00'

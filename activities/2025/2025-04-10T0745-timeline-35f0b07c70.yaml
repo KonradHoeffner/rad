@@ -1,0 +1,78 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-04-10T0745-timeline-35f0b07c70
+source: timeline
+source_id: 35f0b07c70
+name: null
+activity_type: Ride
+start: '2025-04-10T07:45:57+02:00'
+end: '2025-04-10T08:36:14+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-04-10T0745-timeline-35f0b07c70.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 11
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.247
+metrics:
+  distance_km: 5.783
+  moving_time_s: 1861
+  elapsed_time_s: 3017
+  elevation_gain_m: null
+  avg_speed_kmh: 11.19
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-04-10T07:45:57+02:00'
+    end: '2025-04-10T08:12:58+02:00'
+    reported_distance_km: 3.982
+    probability: 0.9084754586219788
+  - start: '2025-04-10T08:32:14+02:00'
+    end: '2025-04-10T08:36:14+02:00'
+    reported_distance_km: 0.254
+    probability: 0.8423745036125183
+  stop_gaps_s:
+  - 1156
+  reported_distance_km: 4.236
+  anchors:
+  - lat: 51.3027549
+    lon: 12.3962846
+    time: '2025-04-10T07:45:00+02:00'
+  - lat: 51.3014399
+    lon: 12.3962534
+    time: '2025-04-10T07:46:00+02:00'
+  - lat: 51.3000511
+    lon: 12.3992126
+    time: '2025-04-10T07:50:00+02:00'
+  - lat: 51.3036121
+    lon: 12.4011998
+    time: '2025-04-10T07:56:00+02:00'
+  - lat: 51.3092839
+    lon: 12.4016315
+    time: '2025-04-10T08:01:00+02:00'
+  - lat: 51.3150815
+    lon: 12.4070261
+    time: '2025-04-10T08:05:00+02:00'
+  - lat: 51.3194158
+    lon: 12.4066528
+    time: '2025-04-10T08:07:00+02:00'
+  - lat: 51.321496
+    lon: 12.4042929
+    time: '2025-04-10T08:08:00+02:00'
+  - lat: 51.3324819
+    lon: 12.4118582
+    time: '2025-04-10T08:13:00+02:00'
+  - lat: 51.3317254
+    lon: 12.4116282
+    time: '2025-04-10T08:32:00+02:00'
+  - lat: 51.3304351
+    lon: 12.4086095
+    time: '2025-04-10T08:36:00+02:00'

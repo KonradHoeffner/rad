@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-07-03T1827-strava-19179688982
+source: strava
+source_id: '19179688982'
+name: Evening Ride
+activity_type: Ride
+start: '2026-07-03T18:27:31+02:00'
+end: '2026-07-03T20:41:21+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-07-03T1827-strava-19179688982.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 14.15
+  moving_time_s: 3754
+  elapsed_time_s: 8030
+  elevation_gain_m: 32.0
+  avg_speed_kmh: 13.57
+  speed_quality: measured

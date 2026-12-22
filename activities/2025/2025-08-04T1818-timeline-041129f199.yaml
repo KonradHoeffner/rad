@@ -1,0 +1,79 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-08-04T1818-timeline-041129f199
+source: timeline
+source_id: 041129f199
+name: null
+activity_type: Ride
+start: '2025-08-04T18:18:26+02:00'
+end: '2025-08-04T19:04:08+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-08-04T1818-timeline-041129f199.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 13
+    removed_anchors: 0
+    legs: 12
+    detour_ratio: 1.323
+metrics:
+  distance_km: 14.882
+  moving_time_s: 2742
+  elapsed_time_s: 2742
+  elevation_gain_m: null
+  avg_speed_kmh: 19.54
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-08-04T18:18:26+02:00'
+    end: '2025-08-04T19:04:08+02:00'
+    reported_distance_km: 13.555
+    probability: 0.9902676343917847
+  stop_gaps_s: []
+  reported_distance_km: 13.555
+  anchors:
+  - lat: 51.2804275
+    lon: 12.2884252
+    time: '2025-08-04T18:18:00+02:00'
+  - lat: 51.2779284
+    lon: 12.2944544
+    time: '2025-08-04T18:20:00+02:00'
+  - lat: 51.2870924
+    lon: 12.3142132
+    time: '2025-08-04T18:26:00+02:00'
+  - lat: 51.2963435
+    lon: 12.3243901
+    time: '2025-08-04T18:30:00+02:00'
+  - lat: 51.2987418
+    lon: 12.3309163
+    time: '2025-08-04T18:32:00+02:00'
+  - lat: 51.3180162
+    lon: 12.3467503
+    time: '2025-08-04T18:39:00+02:00'
+  - lat: 51.3210189
+    lon: 12.3614054
+    time: '2025-08-04T18:45:00+02:00'
+  - lat: 51.3210671
+    lon: 12.3734295
+    time: '2025-08-04T18:49:00+02:00'
+  - lat: 51.3199437
+    lon: 12.3829521
+    time: '2025-08-04T18:55:00+02:00'
+  - lat: 51.3236748
+    lon: 12.3989402
+    time: '2025-08-04T18:59:00+02:00'
+  - lat: 51.3272372
+    lon: 12.4004042
+    time: '2025-08-04T19:01:00+02:00'
+  - lat: 51.3295652
+    lon: 12.4046351
+    time: '2025-08-04T19:03:00+02:00'
+  - lat: 51.3303816
+    lon: 12.4084474
+    time: '2025-08-04T19:04:00+02:00'

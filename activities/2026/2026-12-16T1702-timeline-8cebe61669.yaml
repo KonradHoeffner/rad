@@ -1,0 +1,58 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-12-16T1702-timeline-8cebe61669
+source: timeline
+source_id: 8cebe61669
+name: null
+activity_type: Ride
+start: '2026-12-16T17:02:39+01:00'
+end: '2026-12-16T17:13:26+01:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-12-16T1702-timeline-8cebe61669.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 6
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.125
+metrics:
+  distance_km: 1.571
+  moving_time_s: 647
+  elapsed_time_s: 647
+  elevation_gain_m: null
+  avg_speed_kmh: 8.74
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-12-16T17:02:39+01:00'
+    end: '2026-12-16T17:13:26+01:00'
+    reported_distance_km: 1.495
+    probability: 0.9825853705406189
+  stop_gaps_s: []
+  reported_distance_km: 1.495
+  anchors:
+  - lat: 51.3284877
+    lon: 12.389694
+    time: '2026-12-16T17:03:00+01:00'
+  - lat: 51.3298603
+    lon: 12.3916547
+    time: '2026-12-16T17:03:00+01:00'
+  - lat: 51.3305533
+    lon: 12.3964213
+    time: '2026-12-16T17:05:00+01:00'
+  - lat: 51.3302226
+    lon: 12.4051155
+    time: '2026-12-16T17:08:00+01:00'
+  - lat: 51.330697
+    lon: 12.4084626
+    time: '2026-12-16T17:10:00+01:00'
+  - lat: 51.3306352
+    lon: 12.4083949
+    time: '2026-12-16T17:13:00+01:00'

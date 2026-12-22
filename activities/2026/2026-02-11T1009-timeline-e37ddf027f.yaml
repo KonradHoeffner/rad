@@ -1,0 +1,38 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-02-11T1009-timeline-e37ddf027f
+source: timeline
+source_id: e37ddf027f
+name: null
+activity_type: Ride
+start: '2026-02-11T10:09:09+01:00'
+end: '2026-02-11T10:15:14+01:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-02-11T1009-timeline-e37ddf027f.gpx
+  quality: approximate
+  confidence: low
+metrics:
+  distance_km: 0.465
+  moving_time_s: 365
+  elapsed_time_s: 365
+  elevation_gain_m: null
+  avg_speed_kmh: 4.59
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-02-11T10:09:09+01:00'
+    end: '2026-02-11T10:15:14+01:00'
+    reported_distance_km: 0.609
+    probability: 0.3722154498100281
+  stop_gaps_s: []
+  reported_distance_km: 0.609
+  anchors:
+  - lat: 50.4036944
+    lon: 12.9833854
+    time: '2026-02-11T10:09:00+01:00'
+  - lat: 50.4059697
+    lon: 12.9778733
+    time: '2026-02-11T10:15:00+01:00'

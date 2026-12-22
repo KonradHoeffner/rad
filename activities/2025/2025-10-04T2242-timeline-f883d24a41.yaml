@@ -1,0 +1,97 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-10-04T2242-timeline-f883d24a41
+source: timeline
+source_id: f883d24a41
+name: null
+activity_type: Ride
+start: '2025-10-04T22:42:06+02:00'
+end: '2025-10-04T23:20:38+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-10-04T2242-timeline-f883d24a41.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 19
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.049
+metrics:
+  distance_km: 8.671
+  moving_time_s: 2312
+  elapsed_time_s: 2312
+  elevation_gain_m: null
+  avg_speed_kmh: 13.5
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-10-04T22:42:06+02:00'
+    end: '2025-10-04T23:20:38+02:00'
+    reported_distance_km: 8.444
+    probability: 0.9868041276931763
+  stop_gaps_s: []
+  reported_distance_km: 8.444
+  anchors:
+  - lat: 51.2790346
+    lon: 12.4739182
+    time: '2025-10-04T22:42:00+02:00'
+  - lat: 51.2806281
+    lon: 12.4700826
+    time: '2025-10-04T22:44:00+02:00'
+  - lat: 51.2849592
+    lon: 12.4671219
+    time: '2025-10-04T22:48:00+02:00'
+  - lat: 51.2867528
+    lon: 12.4638369
+    time: '2025-10-04T22:51:00+02:00'
+  - lat: 51.2877102
+    lon: 12.4613852
+    time: '2025-10-04T22:51:00+02:00'
+  - lat: 51.2924128
+    lon: 12.455745
+    time: '2025-10-04T22:56:00+02:00'
+  - lat: 51.2983222
+    lon: 12.453581
+    time: '2025-10-04T22:58:00+02:00'
+  - lat: 51.2998314
+    lon: 12.4516781
+    time: '2025-10-04T22:58:00+02:00'
+  - lat: 51.3020703
+    lon: 12.4509569
+    time: '2025-10-04T22:59:00+02:00'
+  - lat: 51.304019
+    lon: 12.4518437
+    time: '2025-10-04T23:00:00+02:00'
+  - lat: 51.3101509
+    lon: 12.4522421
+    time: '2025-10-04T23:06:00+02:00'
+  - lat: 51.3121022
+    lon: 12.4481462
+    time: '2025-10-04T23:07:00+02:00'
+  - lat: 51.3122802
+    lon: 12.4446089
+    time: '2025-10-04T23:08:00+02:00'
+  - lat: 51.3199981
+    lon: 12.4277447
+    time: '2025-10-04T23:13:00+02:00'
+  - lat: 51.3198265
+    lon: 12.4221241
+    time: '2025-10-04T23:15:00+02:00'
+  - lat: 51.3297343
+    lon: 12.4168322
+    time: '2025-10-04T23:19:00+02:00'
+  - lat: 51.3308054
+    lon: 12.4137969
+    time: '2025-10-04T23:19:00+02:00'
+  - lat: 51.3311398
+    lon: 12.4107642
+    time: '2025-10-04T23:20:00+02:00'
+  - lat: 51.3308916
+    lon: 12.4086277
+    time: '2025-10-04T23:21:00+02:00'

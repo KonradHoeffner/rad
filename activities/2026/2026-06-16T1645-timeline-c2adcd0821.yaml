@@ -1,0 +1,84 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-16T1645-timeline-c2adcd0821
+source: timeline
+source_id: c2adcd0821
+name: null
+activity_type: Ride
+start: '2026-06-16T16:45:59+02:00'
+end: '2026-06-16T17:35:05+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-06-16T1645-timeline-c2adcd0821.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 13
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.29
+metrics:
+  distance_km: 8.568
+  moving_time_s: 2338
+  elapsed_time_s: 2946
+  elevation_gain_m: null
+  avg_speed_kmh: 13.19
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-06-16T16:45:59+02:00'
+    end: '2026-06-16T17:02:05+02:00'
+    reported_distance_km: 3.385
+    probability: 0.9943329095840454
+  - start: '2026-06-16T17:12:13+02:00'
+    end: '2026-06-16T17:35:05+02:00'
+    reported_distance_km: 3.261
+    probability: 0.9843456149101257
+  stop_gaps_s:
+  - 608
+  reported_distance_km: 6.647
+  anchors:
+  - lat: 51.3309943
+    lon: 12.4087637
+    time: '2026-06-16T16:46:00+02:00'
+  - lat: 51.332291
+    lon: 12.400246
+    time: '2026-06-16T16:48:00+02:00'
+  - lat: 51.3314639
+    lon: 12.3804464
+    time: '2026-06-16T16:54:00+02:00'
+  - lat: 51.333722
+    lon: 12.3686517
+    time: '2026-06-16T16:58:00+02:00'
+  - lat: 51.3364791
+    lon: 12.3686019
+    time: '2026-06-16T17:00:00+02:00'
+  - lat: 51.3381471
+    lon: 12.3666187
+    time: '2026-06-16T17:02:00+02:00'
+  - lat: 51.3380202
+    lon: 12.3666246
+    time: '2026-06-16T17:12:00+02:00'
+  - lat: 51.3381496
+    lon: 12.3715178
+    time: '2026-06-16T17:15:00+02:00'
+  - lat: 51.3324539
+    lon: 12.3783514
+    time: '2026-06-16T17:21:00+02:00'
+  - lat: 51.3306178
+    lon: 12.3923704
+    time: '2026-06-16T17:27:00+02:00'
+  - lat: 51.3307519
+    lon: 12.3963213
+    time: '2026-06-16T17:29:00+02:00'
+  - lat: 51.3305988
+    lon: 12.4083647
+    time: '2026-06-16T17:35:00+02:00'
+  - lat: 51.3306346
+    lon: 12.4084577
+    time: '2026-06-16T17:37:00+02:00'

@@ -1,0 +1,27 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-11-15T1328-strava-20998217765
+source: strava
+source_id: '20998217765'
+name: Auf Irrwegen mit Google Maps
+activity_type: Ride
+start: '2026-11-15T13:28:14+01:00'
+end: '2026-11-15T15:18:37+01:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-11-15T1328-strava-20998217765.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 28.45
+  moving_time_s: 5960
+  elapsed_time_s: 6623
+  elevation_gain_m: 64.0
+  avg_speed_kmh: 17.18
+  speed_quality: measured
+  avg_heart_rate_bpm: 103
+  max_heart_rate_bpm: 153
+  heart_rate_samples: 6624

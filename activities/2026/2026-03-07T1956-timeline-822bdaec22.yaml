@@ -1,0 +1,76 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-03-07T1956-timeline-822bdaec22
+source: timeline
+source_id: 822bdaec22
+name: null
+activity_type: Ride
+start: '2026-03-07T19:56:33+01:00'
+end: '2026-03-07T20:22:29+01:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-03-07T1956-timeline-822bdaec22.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 12
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.245
+metrics:
+  distance_km: 6.841
+  moving_time_s: 1556
+  elapsed_time_s: 1556
+  elevation_gain_m: null
+  avg_speed_kmh: 15.83
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-03-07T19:56:33+01:00'
+    end: '2026-03-07T20:22:29+01:00'
+    reported_distance_km: 5.512
+    probability: 0.9932754039764404
+  stop_gaps_s: []
+  reported_distance_km: 5.512
+  anchors:
+  - lat: 51.3486799
+    lon: 12.4693994
+    time: '2026-03-07T19:57:00+01:00'
+  - lat: 51.3488072
+    lon: 12.4589791
+    time: '2026-03-07T20:00:00+01:00'
+  - lat: 51.3457024
+    lon: 12.4587765
+    time: '2026-03-07T20:01:00+01:00'
+  - lat: 51.3456989
+    lon: 12.4372071
+    time: '2026-03-07T20:07:00+01:00'
+  - lat: 51.3435099
+    lon: 12.4302026
+    time: '2026-03-07T20:09:00+01:00'
+  - lat: 51.3420427
+    lon: 12.4280111
+    time: '2026-03-07T20:10:00+01:00'
+  - lat: 51.3372635
+    lon: 12.4279662
+    time: '2026-03-07T20:12:00+01:00'
+  - lat: 51.3359947
+    lon: 12.4246096
+    time: '2026-03-07T20:14:00+01:00'
+  - lat: 51.3328782
+    lon: 12.4187579
+    time: '2026-03-07T20:16:00+01:00'
+  - lat: 51.3312802
+    lon: 12.408696
+    time: '2026-03-07T20:20:00+01:00'
+  - lat: 51.33083
+    lon: 12.4086541
+    time: '2026-03-07T20:22:00+01:00'
+  - lat: 51.3312802
+    lon: 12.408696
+    time: '2026-03-07T20:22:29+01:00'

@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-16T2018-strava-19772062801
+source: strava
+source_id: '19772062801'
+name: Garten zurück Teil
+activity_type: Ride
+start: '2026-08-16T20:18:58+02:00'
+end: '2026-08-16T22:33:58+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-16T2018-strava-19772062801.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 13.07
+  moving_time_s: 4928
+  elapsed_time_s: 8100
+  elevation_gain_m: 29.0
+  avg_speed_kmh: 9.55
+  speed_quality: measured

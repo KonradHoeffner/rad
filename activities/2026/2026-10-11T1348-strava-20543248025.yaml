@@ -1,0 +1,27 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-10-11T1348-strava-20543248025
+source: strava
+source_id: '20543248025'
+name: Adrian Markkleeberger See
+activity_type: Ride
+start: '2026-10-11T13:48:03+02:00'
+end: '2026-10-11T16:14:50+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-10-11T1348-strava-20543248025.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 16.58
+  moving_time_s: 6673
+  elapsed_time_s: 8807
+  elevation_gain_m: 98.0
+  avg_speed_kmh: 8.94
+  speed_quality: measured
+  avg_heart_rate_bpm: 80
+  max_heart_rate_bpm: 133
+  heart_rate_samples: 8808

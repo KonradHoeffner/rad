@@ -1,0 +1,29 @@
+# Raw personal exports: never commit these.
+imports/*
+!imports/.gitkeep
+
+# Generated videos/posters: reproducible via ./rad video, never commit.
+reports/video/*
+!reports/video/.gitkeep
+
+# Generated static GitHub Pages site: reproducible via ./rad site, never commit.
+site/
+
+# Local routing/map data and scratch space.
+work/
+*.osm.pbf
+*.osm.pbf.gz
+*.valhalla.tar
+*.valhalla/
+docker/valhalla_data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Editors / OS
+.DS_Store
+*.swp

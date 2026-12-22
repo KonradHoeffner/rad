@@ -1,0 +1,64 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-05-07T0759-timeline-facabe7e90
+source: timeline
+source_id: facabe7e90
+name: null
+activity_type: Ride
+start: '2025-05-07T07:59:53+02:00'
+end: '2025-05-07T08:35:54+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-05-07T0759-timeline-facabe7e90.gpx
+  quality: map_matched
+  confidence: medium
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 8
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.446
+metrics:
+  distance_km: 9.842
+  moving_time_s: 2161
+  elapsed_time_s: 2161
+  elevation_gain_m: null
+  avg_speed_kmh: 16.4
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-05-07T07:59:53+02:00'
+    end: '2025-05-07T08:35:54+02:00'
+    reported_distance_km: 7.778
+    probability: 0.9773589968681335
+  stop_gaps_s: []
+  reported_distance_km: 7.778
+  anchors:
+  - lat: 51.2998365
+    lon: 12.3979969
+    time: '2025-05-07T08:00:00+02:00'
+  - lat: 51.2952542
+    lon: 12.3847041
+    time: '2025-05-07T08:04:00+02:00'
+  - lat: 51.3033459
+    lon: 12.3782104
+    time: '2025-05-07T08:10:00+02:00'
+  - lat: 51.3083786
+    lon: 12.3624209
+    time: '2025-05-07T08:16:00+02:00'
+  - lat: 51.3169266
+    lon: 12.3583808
+    time: '2025-05-07T08:22:00+02:00'
+  - lat: 51.3250921
+    lon: 12.3577057
+    time: '2025-05-07T08:26:00+02:00'
+  - lat: 51.3296316
+    lon: 12.3598547
+    time: '2025-05-07T08:28:00+02:00'
+  - lat: 51.333462
+    lon: 12.3742009
+    time: '2025-05-07T08:36:00+02:00'

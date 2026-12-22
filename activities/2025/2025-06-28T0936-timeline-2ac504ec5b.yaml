@@ -1,0 +1,91 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-06-28T0936-timeline-2ac504ec5b
+source: timeline
+source_id: 2ac504ec5b
+name: null
+activity_type: Ride
+start: '2025-06-28T09:36:49+02:00'
+end: '2025-06-28T10:40:16+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-06-28T0936-timeline-2ac504ec5b.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 17
+    removed_anchors: 0
+    legs: 16
+    detour_ratio: 1.365
+metrics:
+  distance_km: 16.539
+  moving_time_s: 3807
+  elapsed_time_s: 3807
+  elevation_gain_m: null
+  avg_speed_kmh: 15.64
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-06-28T09:36:49+02:00'
+    end: '2025-06-28T10:40:16+02:00'
+    reported_distance_km: 10.935
+    probability: 0.980068564414978
+  stop_gaps_s: []
+  reported_distance_km: 10.935
+  anchors:
+  - lat: 51.3305893
+    lon: 12.4084273
+    time: '2025-06-28T09:36:49+02:00'
+  - lat: 51.3304881
+    lon: 12.4086608
+    time: '2025-06-28T09:37:00+02:00'
+  - lat: 51.3284155
+    lon: 12.3981842
+    time: '2025-06-28T09:48:00+02:00'
+  - lat: 51.3234994
+    lon: 12.3968659
+    time: '2025-06-28T09:50:00+02:00'
+  - lat: 51.3208622
+    lon: 12.3784425
+    time: '2025-06-28T09:56:00+02:00'
+  - lat: 51.3207274
+    lon: 12.3755606
+    time: '2025-06-28T09:58:00+02:00'
+  - lat: 51.3150713
+    lon: 12.3652965
+    time: '2025-06-28T10:04:00+02:00'
+  - lat: 51.3084779
+    lon: 12.3628775
+    time: '2025-06-28T10:08:00+02:00'
+  - lat: 51.3018745
+    lon: 12.3702141
+    time: '2025-06-28T10:14:00+02:00'
+  - lat: 51.2987198
+    lon: 12.3309611
+    time: '2025-06-28T10:20:00+02:00'
+  - lat: 51.2982843
+    lon: 12.3274279
+    time: '2025-06-28T10:22:00+02:00'
+  - lat: 51.2940703
+    lon: 12.3199118
+    time: '2025-06-28T10:26:00+02:00'
+  - lat: 51.2870636
+    lon: 12.3144524
+    time: '2025-06-28T10:28:00+02:00'
+  - lat: 51.2849678
+    lon: 12.3088057
+    time: '2025-06-28T10:32:00+02:00'
+  - lat: 51.2852158
+    lon: 12.3036795
+    time: '2025-06-28T10:34:00+02:00'
+  - lat: 51.2817759
+    lon: 12.3001987
+    time: '2025-06-28T10:36:00+02:00'
+  - lat: 51.2804611
+    lon: 12.2883923
+    time: '2025-06-28T10:40:00+02:00'

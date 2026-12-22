@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-09-12T2125-strava-20148785086
+source: strava
+source_id: '20148785086'
+name: Night Ride
+activity_type: Ride
+start: '2026-09-12T21:25:23+02:00'
+end: '2026-09-12T21:33:04+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-09-12T2125-strava-20148785086.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 1.77
+  moving_time_s: 405
+  elapsed_time_s: 461
+  elevation_gain_m: 3.0
+  avg_speed_kmh: 15.73
+  speed_quality: measured

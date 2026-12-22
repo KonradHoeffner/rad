@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-25T0802-strava-19888809061
+source: strava
+source_id: '19888809061'
+name: Schule Cossi Garten Office
+activity_type: Ride
+start: '2026-08-25T08:02:25+02:00'
+end: '2026-08-25T09:33:26+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-25T0802-strava-19888809061.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 25.74
+  moving_time_s: 4386
+  elapsed_time_s: 5461
+  elevation_gain_m: 37.0
+  avg_speed_kmh: 21.13
+  speed_quality: measured

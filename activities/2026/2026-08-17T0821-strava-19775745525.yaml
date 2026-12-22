@@ -1,0 +1,33 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-17T0821-strava-19775745525
+source: strava
+source_id: '19775745525'
+name: Schule und Garden office
+activity_type: Ride
+start: '2026-08-17T07:35:00+02:00'
+end: '2026-08-17T09:34:27+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-17T0821-strava-19775745525.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-08-17T0735-timeline-7857c372fb
+    side: prefix
+    timeline_quality: current
+    extension_distance_km: 6.451
+    extension_duration_s: 2797
+    boundary_distance_m: 5.2
+    extension_avg_speed_kmh: 8.3
+    min_cycling_probability: 0.975
+metrics:
+  distance_km: 20.721
+  moving_time_s: 6063
+  elapsed_time_s: 7167
+  elevation_gain_m: 34.0
+  avg_speed_kmh: 12.3
+  speed_quality: measured

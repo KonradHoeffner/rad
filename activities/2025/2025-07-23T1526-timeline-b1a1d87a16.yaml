@@ -1,0 +1,148 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-07-23T1526-timeline-b1a1d87a16
+source: timeline
+source_id: b1a1d87a16
+name: null
+activity_type: Ride
+start: '2025-07-23T15:26:48+02:00'
+end: '2025-07-23T18:23:05+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-07-23T1526-timeline-b1a1d87a16.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 28
+    removed_anchors: 3
+    legs: 27
+    detour_ratio: 1.352
+metrics:
+  distance_km: 32.466
+  moving_time_s: 6537
+  elapsed_time_s: 10577
+  elevation_gain_m: null
+  avg_speed_kmh: 17.88
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-07-23T15:26:48+02:00'
+    end: '2025-07-23T16:19:59+02:00'
+    reported_distance_km: 9.492
+    probability: 0.9445629715919495
+  - start: '2025-07-23T17:04:55+02:00'
+    end: '2025-07-23T17:21:02+02:00'
+    reported_distance_km: 4.874
+    probability: 0.9510582089424133
+  - start: '2025-07-23T17:33:02+02:00'
+    end: '2025-07-23T17:46:21+02:00'
+    reported_distance_km: 2.194
+    probability: 0.9752851128578186
+  - start: '2025-07-23T17:56:45+02:00'
+    end: '2025-07-23T18:23:05+02:00'
+    reported_distance_km: 5.825
+    probability: 0.9806482195854187
+  stop_gaps_s:
+  - 2696
+  - 720
+  - 624
+  reported_distance_km: 22.385
+  anchors:
+  - lat: 51.3304441
+    lon: 12.408613
+    time: '2025-07-23T15:27:00+02:00'
+  - lat: 51.3293682
+    lon: 12.4045181
+    time: '2025-07-23T15:30:00+02:00'
+  - lat: 51.3231532
+    lon: 12.3933038
+    time: '2025-07-23T15:34:00+02:00'
+  - lat: 51.3207279
+    lon: 12.3785517
+    time: '2025-07-23T15:38:00+02:00'
+  - lat: 51.32144
+    lon: 12.3735477
+    time: '2025-07-23T15:40:00+02:00'
+  - lat: 51.318865
+    lon: 12.3512571
+    time: '2025-07-23T15:48:00+02:00'
+  - lat: 51.3069731
+    lon: 12.3435782
+    time: '2025-07-23T15:54:00+02:00'
+  - lat: 51.3026253
+    lon: 12.3395618
+    time: '2025-07-23T15:56:00+02:00'
+  - lat: 51.29559
+    lon: 12.3218577
+    time: '2025-07-23T16:02:00+02:00'
+  - lat: 51.2852021
+    lon: 12.3117717
+    time: '2025-07-23T16:08:00+02:00'
+  - lat: 51.2852104
+    lon: 12.303538
+    time: '2025-07-23T16:14:00+02:00'
+  - lat: 51.28085
+    lon: 12.2992694
+    time: '2025-07-23T16:16:00+02:00'
+  - lat: 51.2804513
+    lon: 12.28839
+    time: '2025-07-23T16:20:00+02:00'
+  - lat: 51.2804521
+    lon: 12.28839
+    time: '2025-07-23T17:05:00+02:00'
+  - lat: 51.2791272
+    lon: 12.2949566
+    time: '2025-07-23T17:07:00+02:00'
+  - lat: 51.2918276
+    lon: 12.2937856
+    time: '2025-07-23T17:13:00+02:00'
+  - lat: 51.2865589
+    lon: 12.3088869
+    time: '2025-07-23T17:15:00+02:00'
+  - lat: 51.3002912
+    lon: 12.3155709
+    time: '2025-07-23T17:19:00+02:00'
+  - lat: 51.3013748
+    lon: 12.3169005
+    time: '2025-07-23T17:21:00+02:00'
+  - lat: 51.3011564
+    lon: 12.3163068
+    time: '2025-07-23T17:33:00+02:00'
+  - lat: 51.2999992
+    lon: 12.3220033
+    time: '2025-07-23T17:35:00+02:00'
+  - lat: 51.307682
+    lon: 12.3444289
+    time: '2025-07-23T17:46:00+02:00'
+  - lat: 51.3073966
+    lon: 12.3434874
+    time: '2025-07-23T17:57:00+02:00'
+  - lat: 51.3210196
+    lon: 12.3571944
+    time: '2025-07-23T18:03:00+02:00'
+  - lat: 51.3206431
+    lon: 12.3744415
+    time: '2025-07-23T18:09:00+02:00'
+  - lat: 51.3203207
+    lon: 12.3827442
+    time: '2025-07-23T18:13:00+02:00'
+  - lat: 51.3217394
+    lon: 12.3908918
+    time: '2025-07-23T18:15:00+02:00'
+  - lat: 51.3232382
+    lon: 12.3935323
+    time: '2025-07-23T18:17:00+02:00'
+  - lat: 51.3249629
+    lon: 12.4023831
+    time: '2025-07-23T18:19:00+02:00'
+  - lat: 51.3298695
+    lon: 12.4066275
+    time: '2025-07-23T18:21:00+02:00'
+  - lat: 51.3306553
+    lon: 12.4084124
+    time: '2025-07-23T18:23:00+02:00'

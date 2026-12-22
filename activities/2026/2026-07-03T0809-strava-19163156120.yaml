@@ -1,0 +1,33 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-07-03T0809-strava-19163156120
+source: strava
+source_id: '19163156120'
+name: Schule Garten abeneick
+activity_type: Ride
+start: '2026-07-03T07:31:00+02:00'
+end: '2026-07-03T15:01:41+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-07-03T0809-strava-19163156120.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-07-03T0730-timeline-426eede010
+    side: prefix
+    timeline_quality: current
+    extension_distance_km: 5.011
+    extension_duration_s: 2323
+    boundary_distance_m: 24.0
+    extension_avg_speed_kmh: 7.8
+    min_cycling_probability: 0.946
+metrics:
+  distance_km: 16.311
+  moving_time_s: 5151
+  elapsed_time_s: 27041
+  elevation_gain_m: 21.0
+  avg_speed_kmh: 11.4
+  speed_quality: measured

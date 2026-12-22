@@ -1,0 +1,84 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-10-10T1725-timeline-10da069a23
+source: timeline
+source_id: 10da069a23
+name: null
+activity_type: Ride
+start: '2026-10-10T17:25:33+02:00'
+end: '2026-10-10T18:53:27+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-10-10T1725-timeline-10da069a23.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 13
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.289
+metrics:
+  distance_km: 10.262
+  moving_time_s: 2659
+  elapsed_time_s: 5274
+  elevation_gain_m: null
+  avg_speed_kmh: 13.89
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-10-10T17:25:33+02:00'
+    end: '2026-10-10T17:48:11+02:00'
+    reported_distance_km: 3.792
+    probability: 0.9630947113037109
+  - start: '2026-10-10T18:31:46+02:00'
+    end: '2026-10-10T18:53:27+02:00'
+    reported_distance_km: 4.321
+    probability: 0.9484829306602478
+  stop_gaps_s:
+  - 2615
+  reported_distance_km: 8.112
+  anchors:
+  - lat: 51.3306612
+    lon: 12.4085302
+    time: '2026-10-10T17:26:00+02:00'
+  - lat: 51.3303021
+    lon: 12.4047946
+    time: '2026-10-10T17:29:00+02:00'
+  - lat: 51.3292755
+    lon: 12.399386
+    time: '2026-10-10T17:31:00+02:00'
+  - lat: 51.3267549
+    lon: 12.400392
+    time: '2026-10-10T17:34:00+02:00'
+  - lat: 51.3224414
+    lon: 12.3918255
+    time: '2026-10-10T17:40:00+02:00'
+  - lat: 51.3210006
+    lon: 12.3694132
+    time: '2026-10-10T17:46:00+02:00'
+  - lat: 51.3179067
+    lon: 12.3669134
+    time: '2026-10-10T17:48:00+02:00'
+  - lat: 51.3178428
+    lon: 12.3671388
+    time: '2026-10-10T18:32:00+02:00'
+  - lat: 51.3288416
+    lon: 12.3722472
+    time: '2026-10-10T18:38:00+02:00'
+  - lat: 51.332812
+    lon: 12.3722178
+    time: '2026-10-10T18:40:00+02:00'
+  - lat: 51.3312407
+    lon: 12.3891814
+    time: '2026-10-10T18:46:00+02:00'
+  - lat: 51.3297885
+    lon: 12.3988641
+    time: '2026-10-10T18:48:00+02:00'
+  - lat: 51.3306068
+    lon: 12.4086249
+    time: '2026-10-10T18:53:00+02:00'

@@ -1,0 +1,92 @@
+# Bike registry and automatic assignment rules.
+#
+# Keys are stable internal IDs used in activity files and statistics. "name" is
+# what reports show. "aliases" should cover the exact gear labels used in
+# Strava, plus common spellings. Assignment priority is:
+#   manual > first matching rule > Strava gear label (via alias) > unknown
+#
+# Rules are checked in order before Strava gear labels, so a rule can correct a
+# ride that was recorded with Strava's default bike. First matching rule wins.
+# A manual assignment (bike_source: manual) always wins over rules.
+#
+# Supported "when" keys:
+#   source: timeline | strava (or a list)
+#   activity_type: Ride | GravelRide | ... (or a list)
+#   weekdays: [0, 1, 2, 3, 4]     # Monday=0 ... Sunday=6
+#   time_from: "06:00"            # local start time, inclusive
+#   time_to: "10:00"              # local start time, inclusive
+#   date_from: 2026-01-01         # local start date, inclusive
+#   date_to: 2026-12-31           # local start date, inclusive
+#   min_distance_km / max_distance_km
+#   min_avg_speed_kmh / max_avg_speed_kmh
+#   start_near / end_near: {lat: 51.34, lon: 12.37, radius_m: 250}
+#
+# Example rule (revisit once the real Strava gear labels and ride patterns are
+# available):
+# rules:
+#   - id: weekday-commute-on-city-bike
+#     bike: bbf
+#     when:
+#       source: strava
+#       weekdays: [0, 1, 2, 3, 4]
+#       time_from: "06:30"
+#       time_to: "09:30"
+#       start_near: {lat: 51.3400, lon: 12.3700, radius_m: 300}
+
+bikes:
+  rose:
+    name: Rose Backroad
+    type: gravel
+    aliases:
+      - Rose
+      - Rose Backroad
+      - Rose Backroad GRX RX820
+      - Rose Backroad GRX RX820 1x12
+    active_from: 2026-06-15
+    active_until: null
+  rabeneick:
+    name: Rabeneick
+    type: city
+    aliases:
+      - Rabeneick
+      - Abeneick
+      - abeneick
+    active_from: null
+    active_until: null
+  bbf:
+    name: BBF Vaasa
+    type: city
+    aliases:
+      - BBF
+      - BBF Vaasa
+      - bbf
+    active_from: null
+    # Wheels were swapped with Rabeneick on 2026-12-09 (evening). From
+    # 2026-12-10 BBF is no longer drivable and never used again.
+    active_until: 2026-12-09
+
+# Strava's default bike was not known without the archive; set this once the
+# real gear labels have been reviewed. It is informational only and does not
+# assign rides: rules and aliases do that.
+default_bike: null
+
+# First-match rules, ordered from specific to general.
+rules:
+  # Rose Backroad had its first ride on 2026-06-15. Before that date the only
+  # regular bike was Rabeneick.
+  - id: before-rose-rabeneick
+    bike: rabeneick
+    when:
+      date_to: 2026-06-14
+  # Rabeneick broke down in the middle of 2026-10-19; the only ride that day
+  # was in the morning and stays with Rabeneick. During the outage BBF
+  # replaced it for short city rides from 2026-10-20 until the wheel switch on
+  # 2026-12-09 evening. Longer rides in this window were normally Rose; this
+  # rule is a provisional distance-based heuristic and can be refined with
+  # Strava data.
+  - id: rabeneick-outage-short-bbf
+    bike: bbf
+    when:
+      date_from: 2026-10-20
+      date_to: 2026-12-09
+      max_distance_km: 6

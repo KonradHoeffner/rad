@@ -1,0 +1,27 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-09-13T1448-strava-20158094774
+source: strava
+source_id: '20158094774'
+name: Afternoon Ride
+activity_type: Ride
+start: '2026-09-13T14:48:13+02:00'
+end: '2026-09-13T15:02:00+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-09-13T1448-strava-20158094774.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 3.32
+  moving_time_s: 735
+  elapsed_time_s: 827
+  elevation_gain_m: 12.0
+  avg_speed_kmh: 16.26
+  speed_quality: measured
+  avg_heart_rate_bpm: 112
+  max_heart_rate_bpm: 140
+  heart_rate_samples: 828

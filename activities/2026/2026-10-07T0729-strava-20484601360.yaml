@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-10-07T0729-strava-20484601360
+source: strava
+source_id: '20484601360'
+name: Morning Ride
+activity_type: Ride
+start: '2026-10-07T07:29:13+02:00'
+end: '2026-10-07T08:25:26+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-10-07T0729-strava-20484601360.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 12.82
+  moving_time_s: 3175
+  elapsed_time_s: 3373
+  elevation_gain_m: 32.0
+  avg_speed_kmh: 14.54
+  speed_quality: measured

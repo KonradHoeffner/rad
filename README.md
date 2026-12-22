@@ -1,0 +1,435 @@
+# rad — personal bicycle archive
+
+A git-tracked archive of my bicycle rides, with reproducible statistics.
+Recorded GPX rides from Strava (including the Bulk GPX Export Chromium
+extension format) are the primary route source; Google Maps Timeline fills
+rides without a recording. Earlier intervals.icu/Polar FIT recordings were
+imported and reconciled as duplicates of Strava rides. See
+[docs/context.md](docs/context.md) for current archive state, bike/device
+ownership dates and handover notes, and
+[docs/research-paper-bike-detection.md](docs/research-paper-bike-detection.md)
+for the provisional draft on automatic bicycle detection from GPX.
+
+**Privacy:** this repository is intended to stay private. The GitHub remote
+`origin` is `git@github.com:KonradHoeffner/rad.git` for private sync; curated
+routes still reveal home, work and habits. Raw exports live under `imports/` and
+are gitignored. Do not make the repository public or push without deliberately
+sanitising start/end points.
+
+## Layout
+
+```text
+activities/<year>/<id>.yaml          curated activity records (source of truth)
+activities/<year>/tracks/<id>.gpx    routes (recorded or reconstructed)
+bikes.yaml                           bikes, aliases, default, assignment rules
+map_annotations.yaml                 curated edge destination labels for map/video/poster
+imports/                             raw Strava/intervals/Google exports (ignored)
+reports/<year>.md                    generated statistics
+reports/reconciliation-<year>.md     Strava/Timeline overlap and bike review
+reports/plots/                       overview plots and monthly summary CSV
+reports/video/                       generated Leipzig video + 16K/DIN A posters (gitignored)
+reports/clusters/                    exploratory cluster graphics and summaries
+data/<year>.csv                      generated flat dataset
+src/rad/                             importer, reconciliation, validation, stats, site builder
+docs/research-paper-bike-detection.md provisional research-paper draft stub
+.github/workflows/pages.yml          optional GitHub Pages build/deploy workflow
+```
+
+Each activity stores provenance: source, bike source (`strava_gear`, `rule:…`,
+`manual`, `unknown`), route quality (`recorded`, `map_matched`, `approximate`,
+`virtual`, `unavailable`) and whether speed is `measured` or `estimated`.
+
+## Workflow
+
+The repository-local command is `./rad` (Python 3.11+ with PyYAML; no virtualenv
+is needed when PyYAML is installed system-wide).
+
+1. Put exports in `imports/` (see [docs/exporting.md](docs/exporting.md)).
+   Raw exports are gitignored and must stay there (not in the repository root).
+
+2. Import recorded Strava data first, then stage Timeline data:
+
+   ```sh
+   ./rad import-strava imports/strava_export.zip
+   # or a Bulk GPX Export Chromium extension zip/activities.csv + GPX files:
+   ./rad import-strava imports/strava_gpx_2026-12-22.zip
+   ./rad import-timeline imports/Timeline.json
+   ```
+
+   The extension CSV (`Sport, File, Date, Title, Time, Distance, Elevation`)
+   is detected automatically: start/end come from GPX timestamps, `Time` is
+   moving time, formatted distance/elevation are parsed, and heart rate is
+   read from `gpxtpx:hr` extensions. It has no gear column, so bikes follow
+   `bikes.yaml` rules/manual labels. If I used more than one phone in 2026,
+   pass every export to `import-timeline` and it merges/deduplicates the
+   candidates. Strava can still be imported later if Timeline was filled first.
+
+3. Reconcile recorded rides and fill gaps with Timeline rides not covered by
+   Strava:
+
+   ```sh
+   ./rad fill
+   ```
+
+   This writes **provisional** Timeline activities with sparse anchor points.
+   When a recorded ride (Strava/intervals) matches the Timeline active movement
+   window, the recorded track wins. Active-window matching ignores stationary
+   gaps in multi-day recordings, and duplicate recorded rides are grouped by
+   overlapping active windows plus spatial route similarity (median proximity
+   ≤120 m): Strava beats intervals.icu, then the longer/larger ride wins.
+   When a recorded ride only partially overlaps a longer Timeline candidate,
+   the missing Timeline prefix/suffix is appended to the recorded ride if the
+   boundary is close (≤250 m), the extension is long enough (>2 min, >0.15 km),
+   has plausible cycling speed (3–35 km/h, max point speed ≤55 km/h) and
+   cycling probability ≥0.7; low-probability or implausible fragments (e.g.
+   possible tram/walk misclassification) are rejected. Use `--no-extend` to
+   disable extensions. `reports/reconciliation-2026.md` lists included rides,
+   overlaps, applied extensions, rejected extensions, partial overlaps,
+   superseded recorded duplicates and rides still missing a bike.
+
+   Reconcile and archive covered Timeline rides and duplicate recordings:
+
+   ```sh
+   ./rad fill --prune-covered
+   ```
+
+   Covered Timeline and losing recorded YAML/GPX files are moved to
+   `work/superseded/<timestamp>/` (gitignored), not deleted permanently;
+   manual bike labels and missing HR metrics are carried to winning rides.
+
+   If a recorded GPX paused and failed to restart, splice a Timeline track
+   into the gap (adds distance/moving time, keeps elapsed wall time):
+
+   ```sh
+   ./rad repair-gap --year 2026 2026-07-31T0832-strava-19545556880 \
+     2026-07-31T1611-timeline-9949bf05fa
+   ```
+
+   On 2026-07-31 this reconstructed a 10.7 km loop south of Cospudener See
+   around Zwenkauer See (490 Timeline points; metadata in
+   `route.gap_repairs`). Use `--dry-run` to preview.
+
+   intervals.icu activities recorded by a Polar/device (source `POLAR`) can be
+   fetched directly; Strava-sourced intervals.icu entries are only metadata
+   stubs and contain no route geometry:
+
+   ```sh
+   # key from env INTERVALS (e.g. source ~/.zshrc.local)
+   ./rad sync-intervals --year 2026       # metadata + FIT files under imports/intervals/
+   ./rad import-intervals --year 2026      # recorded activities, route quality "recorded"
+   ./rad import-intervals --year 2026 --refresh-metrics  # backfill HR without touching curated fields
+   ./rad fill --prune-covered              # archive Timeline rides covered by them
+   ```
+
+   intervals.icu gear labels are stored as raw metadata inside the activity's
+   `intervals` block but are not trusted for bike assignment (they often show
+   the default bike); rules/manual corrections still apply. Polar FIT heart
+   rate is stored in `metrics.avg_heart_rate_bpm`, `max_heart_rate_bpm` and
+   `heart_rate_samples`.
+
+4. Reconstruct probable real routes for the remaining Timeline rides using
+   local OSM bicycle routing (see [docs/routing.md](docs/routing.md)):
+
+   ```sh
+   ./rad match-timeline
+   ```
+
+   This replaces sparse anchors with `map_matched` routes and records a
+   confidence. Rides that fail to match stay `approximate` and are listed.
+
+5. Optionally improve existing map-matched Timeline routes with raw phone GPS
+   signals from a Google Takeout `Timeline Edits.json` (no location data
+   leaves the machine; the same local Valhalla service is used):
+
+   ```sh
+   ./rad enrich-timeline --year 2026 \
+     --edits imports/timeline-edits-<date>.json --dry-run
+   ./rad enrich-timeline --year 2026 --edits imports/timeline-edits-<date>.json
+   ```
+
+   Only accurate `GPS` points (≤25 m by default, at least 10 per ride) are
+   considered. A ride is re-routed only if p90 distance to the raw GPS drops
+   by at least 10% and at least 3 m while the matched route length is
+   0.85–1.15× the raw GPS track length. Each applied ride stores its fit
+   before/after, raw GPS point count, added anchors and raw-track fingerprint
+   in `timeline.edits_enrichment`; rerunning with the same input is idempotent.
+   Curated bike labels and other manual fields are never changed.
+
+6. Configure bikes and rules in `bikes.yaml`, then apply them:
+
+   ```sh
+   ./rad bikes --apply
+   ./rad validate
+   ```
+
+7. Generate statistics:
+
+   ```sh
+   ./rad stats --year 2026
+   ```
+
+   Outputs `reports/<year>.md` and `data/<year>.csv`. Average speed is total
+   distance divided by total moving time, not the mean of ride averages.
+   Activities whose bike is still `unknown` are excluded from per-bike and total
+   figures and listed separately instead.
+
+### Ride heatmap
+
+```sh
+./rad map                 # all years, http://127.0.0.1:8765/
+./rad map --year 2026     # only 2026
+```
+
+This starts a local-only web app showing all rides in and around Leipzig as a
+frequency heatmap (how often each road/path was ridden). Toggle ride lines to
+click individual rides and see date, distance, speed, bike and route quality.
+Building the JSON from all rides takes about 20 seconds for the current archive;
+the server binds to loopback only and never uploads ride geometry. The basemap
+tiles are loaded from `openstreetmap.org` and Leaflet/leaflet.heat assets from
+`unpkg.com`, so the browser needs internet access; the map viewport is visible
+to those services, the routes are not. Use `--port`, `--host` or `--no-open` as
+needed.
+
+### Static site / GitHub Pages
+
+```sh
+./rad site                         # build site/ (gitignored)
+python3 -m http.server 8000 -d site  # preview at http://127.0.0.1:8000/
+```
+
+`rad site` builds a static site from the tracked archive without committing
+generated output: an overview with ride/km totals and year cards, an
+interactive Leaflet heatmap (`map.html`) using prebuilt map data, and all
+`reports/**/*.md` reports rendered client-side (plus links to the existing
+cluster gallery and plots). The generated `site/` directory is gitignored.
+
+`.github/workflows/pages.yml` can build `site/` and deploy it as a GitHub Pages
+artifact when the repository's Pages source is set to GitHub Actions; no
+generated site files need to be committed. **Privacy warning:** GitHub Pages
+sites are publicly reachable on the internet even when the source repository is
+private (and private-repository Pages requires a paid plan such as GitHub Pro
+on personal accounts). The site exposes ride heatmap/route geometry near home
+and work. Do not enable Pages or push the workflow until that exposure is
+deliberately accepted; for private browsing use the local `rad map`/`rad site`
+server over LAN/Tailscale or an access-controlled host instead.
+
+### Leipzig heatmap video and 16K poster
+
+```sh
+# Default 3840x2160 HEVC NVENC video + 15360x8640 all-time poster
+.venv/bin/python ./rad video
+# Fast 1080p draft without rendering video frames
+.venv/bin/python ./rad video --width 1920 --height 1080 --poster-only \
+  --out reports/video/2025-2026-leipzig-heatmap-1080p.mp4
+# Render the 1080p draft video as well (also renders the 16K poster)
+.venv/bin/python ./rad video --width 1920 --height 1080 \
+  --out reports/video/2025-2026-leipzig-heatmap-1080p.mp4
+# Horizontal German DIN A poster (300 DPI landscape): A0, A1, A2, A3 or A4
+.venv/bin/python ./rad video --poster-only --poster-size A0
+.venv/bin/python ./rad video --year 2026  # single-year cut
+```
+
+The animated video is a 60-second chronological build-up of all archived
+activity years (currently April 2025 – December 2026). Repeatedly used paths
+get hotter; video heat fades exponentially with a 45-day half-life so early
+routes cool down and disappear if they are not used again. The default video
+is 3840×2160 at 30 fps; `--width`/`--height` select any even resolution (the
+resolution label in the default output filename follows, e.g. `1080p` or
+`4k`).
+
+Writes the video and a high-resolution poster under `reports/video/` (or
+`--out`). These outputs are generated locally and **gitignored**, never
+committed; re-run the commands above to regenerate them. The poster default filename is
+independent of the draft resolution:
+`<year-or-range>-leipzig-heatmap-poster.jpg` (i.e.
+`2025-2026-leipzig-heatmap-poster.jpg`; `--poster` overrides it). It defaults
+to a 15360×8640 JPEG (`--poster-width`/`--poster-height` allow other
+sizes/aspects), rendered independently at poster resolution with the same
+framing. `--poster-size A0|A1|A2|A3|A4` selects a horizontal German DIN A
+sheet at 300 DPI (A0 14043×9933, A1 9933×7016, A2 7016×4961, A3 4961×3508,
+A4 3508×2480) and adds the size to the filename, e.g.
+`2025-2026-leipzig-heatmap-poster-A0.jpg`; the 16K 16:9 poster remains the
+default. Local A0/A1/A2 renders are generated under `reports/video/`. Unlike the video, the poster is an **all-time cumulative** heatmap
+(no time fade), omits the recent-intensity legend, and has no bottom timeline
+rail (it is a still image). Poster text is German: title `Konrad Fahrrad
+Leipzig 2025–2026`, German attribution, and the date range `April 2025 –
+Dezember 2026` in the small bottom attribution line. Its top title and stats
+panels are compact, with no subtitle; the top-right panel shows only total
+distance and `Fahrten` (no end-date stamp). Notable rides leaving the viewport
+are tagged at the map edge with destinations from `map_annotations.yaml`
+(currently Halle, Machern and Beucha). Edge tags and poster framing are shared
+with the video.
+
+Default viewport: centre `51.292°N, 12.375°E`, height `12.5 km` (aspect follows
+width/height); override with `--center-lat`, `--center-lon`, `--height-km`.
+Basemap tiles are Esri World Imagery plus Esri Dark Gray Reference labels
+(with muted/desaturated imagery so the heatmap dominates), cached under
+`work/tiles/esri-satellite/`; route geometry is never uploaded. Encoding
+defaults to NVIDIA HEVC (`hevc_nvenc`, preset `p1`, CQ 23); `--encoder` also
+accepts `h264_nvenc`, `libx265` and `libx264`, with `--crf` and `--preset`.
+`--poster-only` skips video frames and ffmpeg, `--offline` forbids tile
+downloads. Rendering needs ffmpeg (with NVENC for the default encoder) plus
+numpy, Pillow and PyYAML in the gitignored `.venv`
+(`.venv/bin/pip install pyyaml numpy pillow`). On a fresh machine the Esri
+basemap tiles download on first render unless a local `work/tiles/` cache
+exists. Re-render the draft after framing/annotation changes.
+
+The May–December 2025 rides came from the same Google Timeline export:
+
+```sh
+./rad import-timeline imports/timeline.json --year 2025 \
+  --out imports/processed/timeline_candidates_2025.json
+./rad fill --year 2025 --candidates imports/processed/timeline_candidates_2025.json \
+  --report reports/reconciliation-2025.md
+./rad match-timeline --year 2025 --workers 8
+./rad validate --year 2025
+./rad stats --year 2025
+```
+
+### Cluster analysis and graphics
+
+Exploratory graphics and bike-separation analysis live under
+[`reports/clusters/`](reports/clusters/2026-bike-separation.md). They use
+optional analysis dependencies installed in a gitignored repo virtualenv:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install pyyaml numpy scikit-learn matplotlib
+.venv/bin/python ./rad clusters --year 2026
+.venv/bin/python ./rad clusters --year 2026 --from 2026-06-15 --to 2026-09-30 --k 3
+.venv/bin/python ./rad clusters --year 2026 --bike rose,rabeneick --reduction tsne
+# Cospudener See loops: ≥8 km within 2 km of the lake centre
+.venv/bin/python ./rad clusters --year 2026 --near 51.2669343,12.3338537,2000 --min-near-km 8
+# Purpose-oriented clusters (commute/utility vs. stop-heavy vs. longer loops)
+.venv/bin/python ./rad clusters --year 2026 --features purpose --out reports/clusters/2026-purpose
+# Compare between- and within-ride speed variability by bike
+.venv/bin/python ./rad variability --year 2026 --out reports/clusters/2026-variability
+# Heart-rate vs speed / bike-separation analysis for recorded rides
+.venv/bin/python ./rad heart-rate --year 2026 --out reports/clusters/2026-heart-rate
+```
+
+Filters: `--year`, `--from`/`--to`, `--bike`, `--near LAT,LON,RADIUS_M` and
+`--min-near-km`, `--features`, `--k` or `--k-min`/`--k-max` (default automatic
+silhouette choice), PCA/t-SNE, and `--out`. `--features` accepts comma-separated
+column names or a preset: `bike` (default) or `purpose`. Outputs per-ride
+features/cluster CSV, a Markdown summary and distance/speed, PCA/t-SNE and
+monthly-speed PNGs. Features include distance, distance/speed near a region
+centre (`near_km`, `near_speed_kmh`), duration, average/max/p95/median speed,
+time-weighted segment-speed variability (`speed_std_*`, `speed_cv`,
+`speed_cv_moving`, `slow_time_fraction`), moving fraction, start hour,
+weekday/weekend and straightness/loopiness.
+
+`variability` groups rides by bike (or `--group-by month`) and reports
+between-ride average-speed variance (IQR/std/CV) separately from within-ride
+speed coefficient of variation (`speed_cv`), plus CSV/Markdown and 3 PNGs.
+See [`reports/clusters/2026-purpose-and-variability.md`](reports/clusters/2026-purpose-and-variability.md)
+for the current provisional findings. Timeline speed statistics are
+interpolated between sparse anchors and are comparative only.
+
+`heart-rate` uses the 72 recorded Strava rides with GPX heart rate (2026-09-02–2026-12-20; archive: 530 Timeline + 182 recorded rides). See [`reports/clusters/2026-heart-rate/summary.md`](reports/clusters/2026-heart-rate/summary.md): heart rate correlates with speed (r = 0.70, R² ≈ 0.49) and confirms fast/long versus slow/short ride modes, but those modes occur across both bike-availability periods and the Strava extension export carries no trusted Rose/city gear labels, so it does not justify automatic bike assignment.
+
+### Overview plots
+
+```sh
+.venv/bin/python ./rad plots --year 2026 --out reports/plots/2026
+```
+
+Writes `monthly_km_weather.png` (monthly distance with Leipzig 2015–2024
+Open-Meteo ERA5 average temperature and precipitation, seasons shaded),
+`weekday_km_by_bike.png` (distance per assigned bike and weekday), and
+`monthly_summary.csv`. Uses the same optional matplotlib dependency as the
+cluster analysis; output lives in [`reports/plots/2026/`](reports/plots/2026/).
+
+### Cornering speed analysis
+
+`./rad corners --year 2026` detects corners from track geometry (defaults:
+5 m resampling, 15 m heading window, ≥25° heading change) and summarises
+cornering speed relative to whole-ride average speed and approach speed. It
+accepts the same `--year`, `--from`/`--to`, `--bike`, plus `--source` (e.g.
+`--source strava,intervals` to restrict to recorded tracks) and threshold
+options; it writes `reports/corners/<year>/corners.csv` and `summary.md`, and
+`--out` overrides the output directory. Strava and intervals.icu recorded GPX
+tracks are suitable for this analysis; `reports/corners/2026-recorded/` is the
+recorded-only run (182 Strava activities, 18,894 corners; BBF 5 rides and
+unknown 176) and `reports/corners/2026/` is the mixed archive run (both
+regenerated after the Strava import).
+
+**Caveat for Timeline-only data:** map-matched geometry gives plausible corner
+locations, but timestamps are interpolated between sparse anchors, so Timeline
+corner speeds mostly reflect the local anchor-segment speed rather than real
+braking. The report prints anchor-distance diagnostics and a data-quality
+warning; use `reports/corners/2026-recorded/` for trustworthy cornering-speed
+comparisons on recorded Strava GPX tracks.
+
+Manual bike corrections always win over rules and Strava gear:
+
+```sh
+./rad bike 2026-05-03T0912-strava-123456 city
+```
+
+## Current capabilities
+
+- Strava standard archive and Bulk GPX Export extension CSV import (cycling
+  activity types), GPX tracks, GPX heart-rate metrics, active movement-window
+  reconciliation with route-proximity duplicate detection, and Strava gear
+  labels mapped through `bikes.yaml` where present.
+- Google Timeline current phone exports (`semanticSegments`, object or array)
+  and legacy Takeout (`timelineObjects`) parsing.
+- Merging cycling segments across stops (default: ≤ 45 min and ≤ 150 m),
+  without merging across walking or other non-cycling activities. Bogus
+  Google activity start/end points no longer corrupt the actual path points.
+- Recorded/Timeline overlap detection (Strava and intervals.icu) using active
+  movement windows, gap filling, review report, duplicate-recorded-ride
+  deduplication, optional archiving of superseded Timeline/duplicate rides
+  under `work/superseded/`.
+- `./rad repair-gap` splices a Timeline track into a long GPS auto-pause gap
+  (e.g. the 2026-07-31 Zwenkauer See / Cospudener See ride) and records
+  `route.gap_repairs` metadata.
+- intervals.icu sync + FIT import (`sync-intervals`, `import-intervals`) with
+  a pure-stdlib FIT parser, archived heart-rate metrics and refresh of existing
+  activities; Strava-sourced intervals.icu stubs are skipped.
+- Local Valhalla/OSM bicycle map matching for Timeline rides (no location data
+  leaves the machine), with confidence and fallback to approximate tracks.
+- Timeline Edits raw-GPS enrichment (`./rad enrich-timeline`) that re-routes
+  only rides where accurate raw phone GPS materially improves the fit, while
+  preserving curated fields and remaining idempotent.
+- Local interactive ride heatmap (`./rad map`) with toggleable ride lines and
+  per-ride popups.
+- Animated Leipzig heatmap video (`./rad video`) over all archived years with
+  chronological build-up and exponential cooling, configurable resolution,
+  HEVC NVENC GPU drafts, satellite basemap, curated edge destination tags and a
+  separate 16K all-time cumulative poster plus horizontal German DIN A
+  landscape presets (`--poster-size A0`–`A4`, 300 DPI).
+- Monthly distance + Leipzig climate and weekday-by-bike overview plots
+  (`./rad plots`) plus a monthly CSV summary.
+- Declarative bike rules (source, weekdays, time/date window, distance, average
+  speed, start/end proximity), manual overrides.
+- Reusable cluster analysis with feature export, k-means, PCA/t-SNE and graphics
+  for arbitrary date ranges, bikes and feature sets, including a `purpose`
+  feature preset and between-/within-ride speed variability reports.
+- Heart-rate vs speed/bike-separation analysis (`./rad heart-rate`) with CSV,
+  report and plot for recorded rides with GPX/FIT heart rate.
+- Corner detection and cornering-speed ratios (`./rad corners`), with Timeline
+  timestamp-quality diagnostics.
+- GPX validation, consistent activity schema, Markdown/CSV statistics with an
+  all-activity overview and resolved per-bike totals.
+- Unit tests with synthetic exports.
+
+Not yet implemented:
+
+- Review UI or map preview; currently review is via the Markdown report and
+  editing/YAML commands.
+- FIT/TCX parsing for Strava exports (individually downloaded GPX files and extension zips are supported; intervals.icu FIT files are supported).
+
+## Development
+
+Core commands need Python 3.11+ and PyYAML; media/analysis commands use the
+gitignored `.venv` (numpy, Pillow, matplotlib, scipy, scikit-learn as needed):
+
+```sh
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+```
+
+See [docs/schema.md](docs/schema.md) for the record format and rule semantics,
+[docs/exporting.md](docs/exporting.md) for raw exports, and
+[docs/context.md](docs/context.md) for archive state and handover notes.

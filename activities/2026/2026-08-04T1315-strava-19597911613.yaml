@@ -1,0 +1,33 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-04T1315-strava-19597911613
+source: strava
+source_id: '19597911613'
+name: Seen
+activity_type: Ride
+start: '2026-08-04T12:09:00+02:00'
+end: '2026-08-04T15:44:57+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-04T1315-strava-19597911613.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-08-04T1208-timeline-b02f69290c
+    side: prefix
+    timeline_quality: current
+    extension_distance_km: 6.732
+    extension_duration_s: 3993
+    boundary_distance_m: 163.3
+    extension_avg_speed_kmh: 6.1
+    min_cycling_probability: 0.836
+metrics:
+  distance_km: 42.002
+  moving_time_s: 11158
+  elapsed_time_s: 12957
+  elevation_gain_m: 106.0
+  avg_speed_kmh: 13.55
+  speed_quality: measured

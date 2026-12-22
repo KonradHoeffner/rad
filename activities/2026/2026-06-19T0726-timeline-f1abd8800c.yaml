@@ -1,0 +1,55 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-19T0726-timeline-f1abd8800c
+source: timeline
+source_id: f1abd8800c
+name: null
+activity_type: Ride
+start: '2026-06-19T07:26:11+02:00'
+end: '2026-06-19T07:37:22+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-06-19T0726-timeline-f1abd8800c.gpx
+  quality: map_matched
+  confidence: high
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 5
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.274
+metrics:
+  distance_km: 2.16
+  moving_time_s: 671
+  elapsed_time_s: 671
+  elevation_gain_m: null
+  avg_speed_kmh: 11.59
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-06-19T07:26:11+02:00'
+    end: '2026-06-19T07:37:22+02:00'
+    reported_distance_km: 1.695
+    probability: 0.979330837726593
+  stop_gaps_s: []
+  reported_distance_km: 1.695
+  anchors:
+  - lat: 51.3305128
+    lon: 12.4086115
+    time: '2026-06-19T07:26:00+02:00'
+  - lat: 51.3295724
+    lon: 12.4042295
+    time: '2026-06-19T07:30:00+02:00'
+  - lat: 51.3299883
+    lon: 12.3985488
+    time: '2026-06-19T07:32:00+02:00'
+  - lat: 51.3235223
+    lon: 12.3967206
+    time: '2026-06-19T07:36:00+02:00'
+  - lat: 51.3244173
+    lon: 12.3934882
+    time: '2026-06-19T07:37:00+02:00'

@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-08-10T1349-strava-19681323348
+source: strava
+source_id: '19681323348'
+name: Cossi
+activity_type: Ride
+start: '2026-08-10T13:49:25+02:00'
+end: '2026-08-10T15:31:24+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-08-10T1349-strava-19681323348.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 27.36
+  moving_time_s: 4063
+  elapsed_time_s: 6119
+  elevation_gain_m: 32.0
+  avg_speed_kmh: 24.24
+  speed_quality: measured

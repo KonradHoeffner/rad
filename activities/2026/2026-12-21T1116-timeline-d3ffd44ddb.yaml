@@ -1,0 +1,55 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-12-21T1116-timeline-d3ffd44ddb
+source: timeline
+source_id: d3ffd44ddb
+name: null
+activity_type: Ride
+start: '2026-12-21T11:16:38+01:00'
+end: '2026-12-21T11:25:43+01:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-12-21T1116-timeline-d3ffd44ddb.gpx
+  quality: map_matched
+  confidence: medium
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 5
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.559
+metrics:
+  distance_km: 1.664
+  moving_time_s: 545
+  elapsed_time_s: 545
+  elevation_gain_m: null
+  avg_speed_kmh: 10.99
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-12-21T11:16:38+01:00'
+    end: '2026-12-21T11:25:43+01:00'
+    reported_distance_km: 1.067
+    probability: 0.8616143465042114
+  stop_gaps_s: []
+  reported_distance_km: 1.067
+  anchors:
+  - lat: 51.3313044
+    lon: 12.4079084
+    time: '2026-12-21T11:17:00+01:00'
+  - lat: 51.3332449
+    lon: 12.4068627
+    time: '2026-12-21T11:18:00+01:00'
+  - lat: 51.3343659
+    lon: 12.410435
+    time: '2026-12-21T11:22:00+01:00'
+  - lat: 51.331033
+    lon: 12.4111981
+    time: '2026-12-21T11:24:00+01:00'
+  - lat: 51.3304569
+    lon: 12.408659
+    time: '2026-12-21T11:26:00+01:00'

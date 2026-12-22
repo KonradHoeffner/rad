@@ -1,0 +1,27 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-09-07T0732-strava-20069477522
+source: strava
+source_id: '20069477522'
+name: Adrian Schule
+activity_type: Ride
+start: '2026-09-07T07:32:07+02:00'
+end: '2026-09-07T07:56:04+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-09-07T0732-strava-20069477522.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 4.35
+  moving_time_s: 1262
+  elapsed_time_s: 1437
+  elevation_gain_m: 25.0
+  avg_speed_kmh: 12.41
+  speed_quality: measured
+  avg_heart_rate_bpm: 84
+  max_heart_rate_bpm: 103
+  heart_rate_samples: 1438

@@ -1,0 +1,16 @@
+# Curated map annotations for the animated heatmap video and high-res poster.
+#
+# edge_exits: notable rides whose destination lies outside the default
+# viewport. The point of the ride route furthest from the map centre is
+# projected to the nearest viewport edge and tagged with `label`. Prefer the
+# canonical Strava activity id (Timeline rides are archived once covered).
+edge_exits:
+  - activity_id: 2026-08-11T1328-strava-19700304625
+    label: Halle
+    note: Long day ride west to Halle; furthest point is south-west of the viewport.
+  - activity_id: 2026-07-25T0945-strava-19457547511
+    label: Machern
+    note: Day ride east to Machern.
+  - activity_id: 2026-07-27T1546-strava-19487441755
+    label: Beucha
+    note: Day ride east/south-east to Beucha.

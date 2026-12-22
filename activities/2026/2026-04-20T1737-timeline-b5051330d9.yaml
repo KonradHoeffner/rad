@@ -1,0 +1,52 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-04-20T1737-timeline-b5051330d9
+source: timeline
+source_id: b5051330d9
+name: null
+activity_type: Ride
+start: '2026-04-20T17:37:41+02:00'
+end: '2026-04-20T17:51:54+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-04-20T1737-timeline-b5051330d9.gpx
+  quality: map_matched
+  confidence: medium
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 4
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.101
+metrics:
+  distance_km: 2.336
+  moving_time_s: 853
+  elapsed_time_s: 853
+  elevation_gain_m: null
+  avg_speed_kmh: 9.86
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-04-20T17:37:41+02:00'
+    end: '2026-04-20T17:51:54+02:00'
+    reported_distance_km: 2.181
+    probability: 0.5015005469322205
+  stop_gaps_s: []
+  reported_distance_km: 2.181
+  anchors:
+  - lat: 51.3389237
+    lon: 12.3811518
+    time: '2026-04-20T17:38:00+02:00'
+  - lat: 51.3341705
+    lon: 12.3977914
+    time: '2026-04-20T17:44:00+02:00'
+  - lat: 51.3322947
+    lon: 12.40612
+    time: '2026-04-20T17:46:00+02:00'
+  - lat: 51.3303645
+    lon: 12.4075128
+    time: '2026-04-20T17:52:00+02:00'

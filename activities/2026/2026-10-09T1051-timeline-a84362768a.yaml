@@ -1,0 +1,49 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-10-09T1051-timeline-a84362768a
+source: timeline
+source_id: a84362768a
+name: null
+activity_type: Ride
+start: '2026-10-09T10:51:16+02:00'
+end: '2026-10-09T11:01:24+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-10-09T1051-timeline-a84362768a.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 3
+    removed_anchors: 0
+    legs: 2
+    detour_ratio: 1.356
+metrics:
+  distance_km: 3.221
+  moving_time_s: 608
+  elapsed_time_s: 608
+  elevation_gain_m: null
+  avg_speed_kmh: 19.07
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-10-09T10:51:16+02:00'
+    end: '2026-10-09T11:01:24+02:00'
+    reported_distance_km: 2.42
+    probability: 0.9855591058731079
+  stop_gaps_s: []
+  reported_distance_km: 2.42
+  anchors:
+  - lat: 51.330587
+    lon: 12.4087742
+    time: '2026-10-09T10:51:00+02:00'
+  - lat: 51.3315323
+    lon: 12.3811014
+    time: '2026-10-09T10:59:00+02:00'
+  - lat: 51.3329972
+    lon: 12.3750671
+    time: '2026-10-09T11:01:00+02:00'

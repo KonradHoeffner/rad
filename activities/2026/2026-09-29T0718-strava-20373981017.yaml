@@ -1,0 +1,36 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-09-29T0718-strava-20373981017
+source: strava
+source_id: '20373981017'
+name: Erstes mal Cossi mit Wachs statt Öl, ist es schneller?
+activity_type: Ride
+start: '2026-09-29T07:15:00+02:00'
+end: '2026-09-29T08:56:22+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-09-29T0718-strava-20373981017.gpx
+  quality: recorded
+  confidence: high
+  extensions:
+  - timeline_id: 2026-09-29T0715-timeline-062dbe489a
+    side: prefix
+    timeline_quality: map_matched
+    extension_distance_km: 0.376
+    extension_duration_s: 224
+    boundary_distance_m: 168.7
+    extension_avg_speed_kmh: 6.0
+    min_cycling_probability: 0.967
+metrics:
+  distance_km: 31.696
+  moving_time_s: 5380
+  elapsed_time_s: 6082
+  elevation_gain_m: 67.0
+  avg_speed_kmh: 21.21
+  speed_quality: measured
+  avg_heart_rate_bpm: 117
+  max_heart_rate_bpm: 160
+  heart_rate_samples: 5859

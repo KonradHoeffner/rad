@@ -1,0 +1,84 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-05-06T1647-timeline-a21db5c272
+source: timeline
+source_id: a21db5c272
+name: null
+activity_type: Ride
+start: '2025-05-06T16:47:47+02:00'
+end: '2025-05-06T17:40:33+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-05-06T1647-timeline-a21db5c272.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 13
+    removed_anchors: 0
+    legs: 12
+    detour_ratio: 1.368
+metrics:
+  distance_km: 11.312
+  moving_time_s: 2318
+  elapsed_time_s: 3166
+  elevation_gain_m: null
+  avg_speed_kmh: 17.57
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-05-06T16:47:47+02:00'
+    end: '2025-05-06T17:25:43+02:00'
+    reported_distance_km: 8.103
+    probability: 0.9658336639404297
+  - start: '2025-05-06T17:39:51+02:00'
+    end: '2025-05-06T17:40:33+02:00'
+    reported_distance_km: 0.139
+    probability: 0.9048032164573669
+  stop_gaps_s:
+  - 848
+  reported_distance_km: 8.242
+  anchors:
+  - lat: 51.3767649
+    lon: 12.4902536
+    time: '2025-05-06T16:48:00+02:00'
+  - lat: 51.3768004
+    lon: 12.4864296
+    time: '2025-05-06T16:50:00+02:00'
+  - lat: 51.3661426
+    lon: 12.4586923
+    time: '2025-05-06T17:00:00+02:00'
+  - lat: 51.3595912
+    lon: 12.4430648
+    time: '2025-05-06T17:05:00+02:00'
+  - lat: 51.3522128
+    lon: 12.4250215
+    time: '2025-05-06T17:12:00+02:00'
+  - lat: 51.3452053
+    lon: 12.4147556
+    time: '2025-05-06T17:16:00+02:00'
+  - lat: 51.3414727
+    lon: 12.414466
+    time: '2025-05-06T17:18:00+02:00'
+  - lat: 51.3402213
+    lon: 12.4116058
+    time: '2025-05-06T17:20:00+02:00'
+  - lat: 51.3369285
+    lon: 12.4091403
+    time: '2025-05-06T17:22:00+02:00'
+  - lat: 51.3346694
+    lon: 12.4125043
+    time: '2025-05-06T17:24:00+02:00'
+  - lat: 51.3321086
+    lon: 12.4121193
+    time: '2025-05-06T17:26:00+02:00'
+  - lat: 51.3316781
+    lon: 12.4114105
+    time: '2025-05-06T17:40:00+02:00'
+  - lat: 51.3311982
+    lon: 12.4098583
+    time: '2025-05-06T17:41:00+02:00'

@@ -1,0 +1,76 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-08-13T1559-timeline-b9663ab21f
+source: timeline
+source_id: b9663ab21f
+name: null
+activity_type: Ride
+start: '2025-08-13T15:59:45+02:00'
+end: '2025-08-13T16:37:17+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-08-13T1559-timeline-b9663ab21f.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 12
+    removed_anchors: 0
+    legs: 11
+    detour_ratio: 1.32
+metrics:
+  distance_km: 12.446
+  moving_time_s: 2252
+  elapsed_time_s: 2252
+  elevation_gain_m: null
+  avg_speed_kmh: 19.9
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-08-13T15:59:45+02:00'
+    end: '2025-08-13T16:37:17+02:00'
+    reported_distance_km: 10.26
+    probability: 0.9909855723381042
+  stop_gaps_s: []
+  reported_distance_km: 10.26
+  anchors:
+  - lat: 51.3335046
+    lon: 12.3743847
+    time: '2025-08-13T16:00:00+02:00'
+  - lat: 51.3324953
+    lon: 12.3565726
+    time: '2025-08-13T16:06:00+02:00'
+  - lat: 51.3123852
+    lon: 12.3621013
+    time: '2025-08-13T16:14:00+02:00'
+  - lat: 51.3009512
+    lon: 12.3600472
+    time: '2025-08-13T16:18:00+02:00'
+  - lat: 51.3000159
+    lon: 12.370801
+    time: '2025-08-13T16:22:00+02:00'
+  - lat: 51.296893
+    lon: 12.370857
+    time: '2025-08-13T16:23:00+02:00'
+  - lat: 51.2952181
+    lon: 12.3737638
+    time: '2025-08-13T16:24:00+02:00'
+  - lat: 51.2845171
+    lon: 12.3801604
+    time: '2025-08-13T16:29:00+02:00'
+  - lat: 51.281543
+    lon: 12.3818957
+    time: '2025-08-13T16:31:00+02:00'
+  - lat: 51.27806
+    lon: 12.3819795
+    time: '2025-08-13T16:32:00+02:00'
+  - lat: 51.2769576
+    lon: 12.3885659
+    time: '2025-08-13T16:34:00+02:00'
+  - lat: 51.2714745
+    lon: 12.3955232
+    time: '2025-08-13T16:37:00+02:00'

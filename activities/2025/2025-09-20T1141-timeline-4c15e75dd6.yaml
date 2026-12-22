@@ -1,0 +1,85 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-09-20T1141-timeline-4c15e75dd6
+source: timeline
+source_id: 4c15e75dd6
+name: null
+activity_type: Ride
+start: '2025-09-20T11:41:44+02:00'
+end: '2025-09-20T12:43:22+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-09-20T1141-timeline-4c15e75dd6.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 15
+    removed_anchors: 0
+    legs: 14
+    detour_ratio: 1.301
+metrics:
+  distance_km: 13.999
+  moving_time_s: 3698
+  elapsed_time_s: 3698
+  elevation_gain_m: null
+  avg_speed_kmh: 13.63
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-09-20T11:41:44+02:00'
+    end: '2025-09-20T12:43:22+02:00'
+    reported_distance_km: 10.626
+    probability: 0.9554838538169861
+  stop_gaps_s: []
+  reported_distance_km: 10.626
+  anchors:
+  - lat: 51.3306097
+    lon: 12.4084732
+    time: '2025-09-20T11:42:00+02:00'
+  - lat: 51.3288288
+    lon: 12.4055212
+    time: '2025-09-20T11:46:00+02:00'
+  - lat: 51.3268667
+    lon: 12.3999482
+    time: '2025-09-20T11:55:00+02:00'
+  - lat: 51.3240333
+    lon: 12.3967323
+    time: '2025-09-20T11:57:00+02:00'
+  - lat: 51.3206268
+    lon: 12.3786411
+    time: '2025-09-20T12:03:00+02:00'
+  - lat: 51.321145
+    lon: 12.3592816
+    time: '2025-09-20T12:09:00+02:00'
+  - lat: 51.3188331
+    lon: 12.3519693
+    time: '2025-09-20T12:11:00+02:00'
+  - lat: 51.3025015
+    lon: 12.339474
+    time: '2025-09-20T12:17:00+02:00'
+  - lat: 51.3057619
+    lon: 12.3307164
+    time: '2025-09-20T12:23:00+02:00'
+  - lat: 51.2982795
+    lon: 12.3281136
+    time: '2025-09-20T12:27:00+02:00'
+  - lat: 51.2875971
+    lon: 12.315278
+    time: '2025-09-20T12:35:00+02:00'
+  - lat: 51.2845277
+    lon: 12.3112592
+    time: '2025-09-20T12:37:00+02:00'
+  - lat: 51.2806721
+    lon: 12.3102869
+    time: '2025-09-20T12:39:00+02:00'
+  - lat: 51.2791245
+    lon: 12.3087942
+    time: '2025-09-20T12:41:00+02:00'
+  - lat: 51.2776738
+    lon: 12.305558
+    time: '2025-09-20T12:43:00+02:00'

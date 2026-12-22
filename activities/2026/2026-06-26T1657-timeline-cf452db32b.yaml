@@ -1,0 +1,55 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-26T1657-timeline-cf452db32b
+source: timeline
+source_id: cf452db32b
+name: null
+activity_type: Ride
+start: '2026-06-26T16:57:03+02:00'
+end: '2026-06-26T17:07:07+02:00'
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-06-26T1657-timeline-cf452db32b.gpx
+  quality: map_matched
+  confidence: medium
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: trace_route
+    anchors: 5
+    removed_anchors: 0
+    legs: 1
+    detour_ratio: 1.49
+metrics:
+  distance_km: 3.663
+  moving_time_s: 604
+  elapsed_time_s: 604
+  elevation_gain_m: null
+  avg_speed_kmh: 21.83
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-06-26T16:57:03+02:00'
+    end: '2026-06-26T17:07:07+02:00'
+    reported_distance_km: 2.458
+    probability: 0.9913560152053833
+  stop_gaps_s: []
+  reported_distance_km: 2.458
+  anchors:
+  - lat: 51.3334737
+    lon: 12.3744116
+    time: '2026-06-26T16:57:00+02:00'
+  - lat: 51.3312933
+    lon: 12.3816253
+    time: '2026-06-26T17:01:00+02:00'
+  - lat: 51.3307949
+    lon: 12.3915875
+    time: '2026-06-26T17:03:00+02:00'
+  - lat: 51.3327816
+    lon: 12.4009197
+    time: '2026-06-26T17:05:00+02:00'
+  - lat: 51.3312785
+    lon: 12.4080414
+    time: '2026-06-26T17:07:00+02:00'

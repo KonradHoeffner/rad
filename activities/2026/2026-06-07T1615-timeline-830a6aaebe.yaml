@@ -1,0 +1,76 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-06-07T1615-timeline-830a6aaebe
+source: timeline
+source_id: 830a6aaebe
+name: null
+activity_type: Ride
+start: '2026-06-07T16:15:31+02:00'
+end: '2026-06-07T16:57:52+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2026-06-07T1615-timeline-830a6aaebe.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 12
+    removed_anchors: 0
+    legs: 11
+    detour_ratio: 1.407
+metrics:
+  distance_km: 11.594
+  moving_time_s: 2541
+  elapsed_time_s: 2541
+  elevation_gain_m: null
+  avg_speed_kmh: 16.43
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2026-06-07T16:15:31+02:00'
+    end: '2026-06-07T16:57:52+02:00'
+    reported_distance_km: 8.257
+    probability: 0.9887575507164001
+  stop_gaps_s: []
+  reported_distance_km: 8.257
+  anchors:
+  - lat: 51.2814999
+    lon: 12.349219
+    time: '2026-06-07T16:16:00+02:00'
+  - lat: 51.2846921
+    lon: 12.3566985
+    time: '2026-06-07T16:20:00+02:00'
+  - lat: 51.3061962
+    lon: 12.367114
+    time: '2026-06-07T16:30:00+02:00'
+  - lat: 51.3084042
+    lon: 12.3624002
+    time: '2026-06-07T16:32:00+02:00'
+  - lat: 51.3141432
+    lon: 12.3636346
+    time: '2026-06-07T16:36:00+02:00'
+  - lat: 51.3156967
+    lon: 12.3655165
+    time: '2026-06-07T16:38:00+02:00'
+  - lat: 51.3208389
+    lon: 12.3661813
+    time: '2026-06-07T16:42:00+02:00'
+  - lat: 51.3202345
+    lon: 12.3785797
+    time: '2026-06-07T16:48:00+02:00'
+  - lat: 51.3225584
+    lon: 12.3870108
+    time: '2026-06-07T16:50:00+02:00'
+  - lat: 51.3219377
+    lon: 12.3921448
+    time: '2026-06-07T16:52:00+02:00'
+  - lat: 51.3238743
+    lon: 12.4001426
+    time: '2026-06-07T16:54:00+02:00'
+  - lat: 51.3294823
+    lon: 12.407489
+    time: '2026-06-07T16:58:00+02:00'

@@ -1,0 +1,27 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-10-20T1337-strava-20661083260
+source: strava
+source_id: '20661083260'
+name: Cossi*2 Rose
+activity_type: Ride
+start: '2026-10-20T13:37:23+02:00'
+end: '2026-10-20T15:44:54+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-10-20T1337-strava-20661083260.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 41.82
+  moving_time_s: 6665
+  elapsed_time_s: 7651
+  elevation_gain_m: 47.0
+  avg_speed_kmh: 22.59
+  speed_quality: measured
+  avg_heart_rate_bpm: 129
+  max_heart_rate_bpm: 159
+  heart_rate_samples: 7652

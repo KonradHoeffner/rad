@@ -1,0 +1,90 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2025-09-12T1444-timeline-6a080389f4
+source: timeline
+source_id: 6a080389f4
+name: null
+activity_type: Ride
+start: '2025-09-12T14:44:31+02:00'
+end: '2025-09-12T15:51:49+02:00'
+bike: rabeneick
+bike_source: rule:before-rose-rabeneick
+route:
+  file: tracks/2025-09-12T1444-timeline-6a080389f4.gpx
+  quality: map_matched
+  confidence: low
+  routing:
+    engine: valhalla
+    costing: bicycle
+    method: ordered_route
+    anchors: 14
+    removed_anchors: 1
+    legs: 13
+    detour_ratio: 1.486
+metrics:
+  distance_km: 16.142
+  moving_time_s: 3077
+  elapsed_time_s: 4038
+  elevation_gain_m: null
+  avg_speed_kmh: 18.89
+  speed_quality: estimated
+timeline:
+  segments:
+  - start: '2025-09-12T14:44:31+02:00'
+    end: '2025-09-12T15:02:35+02:00'
+    reported_distance_km: 3.742
+    probability: 0.0
+  - start: '2025-09-12T15:18:36+02:00'
+    end: '2025-09-12T15:51:49+02:00'
+    reported_distance_km: 7.1
+    probability: 0.9403387308120728
+  stop_gaps_s:
+  - 961
+  reported_distance_km: 10.842
+  anchors:
+  - lat: 51.3305898
+    lon: 12.4086116
+    time: '2025-09-12T14:45:00+02:00'
+  - lat: 51.3195254
+    lon: 12.4062759
+    time: '2025-09-12T14:53:00+02:00'
+  - lat: 51.3137948
+    lon: 12.4052922
+    time: '2025-09-12T14:55:00+02:00'
+  - lat: 51.3112627
+    lon: 12.399943
+    time: '2025-09-12T14:57:00+02:00'
+  - lat: 51.2993473
+    lon: 12.3990657
+    time: '2025-09-12T15:03:00+02:00'
+  - lat: 51.2999929
+    lon: 12.3981864
+    time: '2025-09-12T15:19:00+02:00'
+  - lat: 51.2961252
+    lon: 12.3896667
+    time: '2025-09-12T15:23:00+02:00'
+  - lat: 51.2960795
+    lon: 12.3862626
+    time: '2025-09-12T15:27:00+02:00'
+  - lat: 51.2947596
+    lon: 12.383138
+    time: '2025-09-12T15:28:00+02:00'
+  - lat: 51.3021917
+    lon: 12.3703567
+    time: '2025-09-12T15:34:00+02:00'
+  - lat: 51.317805
+    lon: 12.3586248
+    time: '2025-09-12T15:40:00+02:00'
+  - lat: 51.3264632
+    lon: 12.3575443
+    time: '2025-09-12T15:44:00+02:00'
+  - lat: 51.3313627
+    lon: 12.362402
+    time: '2025-09-12T15:46:00+02:00'
+  - lat: 51.3328636
+    lon: 12.3730633
+    time: '2025-09-12T15:50:00+02:00'
+  - lat: 51.3320947
+    lon: 12.3781957
+    time: '2025-09-12T15:52:00+02:00'

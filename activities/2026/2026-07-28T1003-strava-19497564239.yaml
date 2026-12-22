@@ -1,0 +1,24 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-07-28T1003-strava-19497564239
+source: strava
+source_id: '19497564239'
+name: Decathlon, 1,5*Cossi,Garten
+activity_type: Ride
+start: '2026-07-28T10:03:52+02:00'
+end: '2026-07-28T12:25:49+02:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-07-28T1003-strava-19497564239.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 34.49
+  moving_time_s: 5980
+  elapsed_time_s: 8517
+  elevation_gain_m: 42.0
+  avg_speed_kmh: 20.76
+  speed_quality: measured

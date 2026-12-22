@@ -1,0 +1,27 @@
+# Curated activity record. Source fields are imported; bike and route
+# corrections may be edited by hand (set bike_source: manual after editing bike).
+schema: 1
+id: 2026-12-20T0905-strava-21412554016
+source: strava
+source_id: '21412554016'
+name: Cycling
+activity_type: Ride
+start: '2026-12-20T09:05:08+01:00'
+end: '2026-12-20T10:02:36+01:00'
+gear: null
+bike: unknown
+bike_source: unknown
+route:
+  file: tracks/2026-12-20T0905-strava-21412554016.gpx
+  quality: recorded
+  confidence: high
+metrics:
+  distance_km: 10.53
+  moving_time_s: 2264
+  elapsed_time_s: 3448
+  elevation_gain_m: 71.0
+  avg_speed_kmh: 16.74
+  speed_quality: measured
+  avg_heart_rate_bpm: 109
+  max_heart_rate_bpm: 157
+  heart_rate_samples: 2335
