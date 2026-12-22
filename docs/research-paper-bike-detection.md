@@ -71,7 +71,7 @@ All data are from one rider's personal archive (Leipzig, 2025–2026):
 
 | Source | Rides | Role in this study |
 |---|---:|---|
-| Google Maps Timeline | 530 in 2026 + 490 in 2025 | Sparse/reconstructed routes; fills gaps; not used as high-trust training ground truth |
+| Google Maps Timeline | 532 in 2026 + 541 in 2025 | Sparse/reconstructed routes; fills gaps; not used as high-trust training ground truth |
 | Strava GPX (Bulk GPX Export extension) | 190 imported from 2026-06-27..2026-12-22; 8 shorter duplicates archived → **182 kept** | Primary recorded tracks with timestamps; 72 rides have GPX heart rate |
 | intervals.icu / Polar FIT | 74 imported earlier in 2026 | All duplicate recordings covered by Strava; archived as duplicates, not counted twice |
 | Wahoo | no separate Wahoo export tracked | Recorded rides enter via Strava GPX / intervals.icu |

@@ -230,7 +230,7 @@ server over LAN/Tailscale or an access-controlled host instead.
 ```
 
 The animated video is a 60-second chronological build-up of all archived
-activity years (currently April 2025 – December 2026). Repeatedly used paths
+activity years (currently March 2025 – December 2026). Repeatedly used paths
 get hotter; video heat fades exponentially with a 45-day half-life so early
 routes cool down and disappear if they are not used again. The default video
 is 3840×2160 at 30 fps; `--width`/`--height` select any even resolution (the
@@ -252,7 +252,7 @@ A4 3508×2480) and adds the size to the filename, e.g.
 default. Local A0/A1/A2 renders are generated under `reports/video/`. Unlike the video, the poster is an **all-time cumulative** heatmap
 (no time fade), omits the recent-intensity legend, and has no bottom timeline
 rail (it is a still image). Poster text is German: title `Konrad Fahrrad
-Leipzig 2025–2026`, German attribution, and the date range `April 2025 –
+Leipzig 2025–2026`, German attribution, and the date range `März 2025 –
 Dezember 2026` in the small bottom attribution line. Its top title and stats
 panels are compact, with no subtitle; the top-right panel shows only total
 distance and `Fahrten` (no end-date stamp). Notable rides leaving the viewport
@@ -326,7 +326,7 @@ See [`reports/clusters/2026-purpose-and-variability.md`](reports/clusters/2026-p
 for the current provisional findings. Timeline speed statistics are
 interpolated between sparse anchors and are comparative only.
 
-`heart-rate` uses the 72 recorded Strava rides with GPX heart rate (2026-09-02–2026-12-20; archive: 530 Timeline + 182 recorded rides). See [`reports/clusters/2026-heart-rate/summary.md`](reports/clusters/2026-heart-rate/summary.md): heart rate correlates with speed (r = 0.70, R² ≈ 0.49) and confirms fast/long versus slow/short ride modes, but those modes occur across both bike-availability periods and the Strava extension export carries no trusted Rose/city gear labels, so it does not justify automatic bike assignment.
+`heart-rate` uses the 72 recorded Strava rides with GPX heart rate (2026-09-02–2026-12-20; archive: 532 Timeline + 182 recorded rides). See [`reports/clusters/2026-heart-rate/summary.md`](reports/clusters/2026-heart-rate/summary.md): heart rate correlates with speed (r = 0.70, R² ≈ 0.49) and confirms fast/long versus slow/short ride modes, but those modes occur across both bike-availability periods and the Strava extension export carries no trusted Rose/city gear labels, so it does not justify automatic bike assignment.
 
 ### Overview plots
 

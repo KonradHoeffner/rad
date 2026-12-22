@@ -27,7 +27,7 @@ Read `README.md`, `docs/context.md`, `docs/schema.md`, `docs/routing.md` and
   defaults to 16K JPEG all-time cumulative heat without the recent-intensity
   legend, timeline rail, or top subtitle; it has compact top panels, a
   resolution-free filename (`<range>-leipzig-heatmap-poster.jpg`), and the
-  date range `April 2025 – Dezember 2026` in the bottom attribution line.
+  date range `März 2025 – Dezember 2026` in the bottom attribution line.
   Poster/overlay text is German (title `Konrad Fahrrad Leipzig 2025–2026`).
   Landscape German DIN A presets at 300 DPI use `--poster-size A0|A1|A2|A3|A4`
   (filenames add `-A0` etc.; A0 14043×9933, A1 9933×7016, A2 7016×4961),

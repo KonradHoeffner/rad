@@ -1,8 +1,9 @@
 # Archive context and handover
 
-State as of 2026-12-22 (after Strava Bulk GPX Export integration). This file
-preserves the human/agent context that is not obvious from the data itself.
-Keep it current when plans or ownership facts change.
+State as of 2026-12-22 (after Strava Bulk GPX export integration and Timeline
+backup restore). This file preserves the human/agent context that is not
+obvious from the data itself. Keep it current when plans or ownership facts
+change.
 
 ## What is in the archive
 
@@ -10,18 +11,19 @@ Keep it current when plans or ownership facts change.
   truth: one YAML + GPX per ride. `data/<year>.csv`, `reports/<year>.md`,
   `reports/plots/`, `reports/clusters/`, `reports/corners/` are reproducible
   outputs.
-- **2025:** 490 rides, 4,823.7 km, all Google Timeline (`map_matched`, bike
-  Rabeneick). Earliest retained raw Timeline point is 2025-04-02; first ride is
-  2025-04-03.
-- **2026:** **712 activities, 7,784.6 km overall**: 530 Timeline (527
-  `map_matched` / 4,285.5 km, 3 `approximate` / 11.5 km) and 182 recorded
-  Strava GPX rides (3,487.6 km; heart-rate metrics from GPX extensions on 72
+- **2025:** 541 rides, 5,301.8 km, all Google Timeline (`map_matched`, bike
+  Rabeneick). Earliest retained Timeline data starts 2025-03-08; first ride is
+  2025-03-09.
+- **2026:** **714 activities, 7,792.4 km overall**: 532 Timeline (529
+  `map_matched` / 4,293.0 km, 3 `approximate` / 11.5 km) and 182 recorded
+  Strava GPX rides (3,487.9 km; heart-rate metrics from GPX extensions on 72
   rides). Resolved bikes: 377 rides / 2,997.8 km — Rabeneick 336 rides /
-  2,852.4 km, BBF Vaasa 41 rides / 145.4 km, Rose 0 rides; 335 rides /
-  4,785.2 km have no resolved bike yet.
-- **Combined:** 1,202 rides, 12,608.3 km (generated poster locally in
-  `reports/video/`, gitignored). Current generated posters show
-  `12.607 km · 1.202 Fahrten`.
+  2,852.4 km, BBF Vaasa 41 rides / 145.4 km, Rose 0 rides; 337 rides /
+  4,794.6 km have no resolved bike yet.
+- **Combined:** 1,255 rides, 13,094.2 km (generated poster locally in
+  `reports/video/`, gitignored). Existing local posters show the older
+  `12.607 km · 1.202 Fahrten` until rerendered; current archive totals are
+  `13.094 km · 1.255 Fahrten`.
 - **Strava integration (2026-12-22):** imported 190 cycling rides from the
   Bulk GPX Export Chromium extension zip
   (`imports/strava_gpx_2026-12-22.zip`; 200 activities including 10
@@ -36,18 +38,24 @@ Keep it current when plans or ownership facts change.
   covered Timeline rides, archived 82 recorded duplicates (all 74 intervals.icu
   Polar FIT rides plus 8 shorter Strava duplicate recordings), and applied 28
   Timeline prefix/suffix extensions (24 prefix, 4 suffix) to recorded rides.
-  Remaining recorded rides are 182 Strava; remaining Timeline rides 530.
-  New Timeline rides `2026-09-29T1600-timeline-343a102d42` (0.365 km, 2:06)
-  and `2026-10-11T1614-timeline-0ce57f1f97` (8.954 km, 28:14) were
-  map-matched; 3 old Timeline rides remain approximate
+  The post-restore Timeline export added two 2026-12-22 Timeline rides
+  (`16:43` 3.769 km, `19:11` 3.774 km) and one prefix extension (+0.277 km /
+  3:31) to Strava ride `2026-12-22T1049-strava-21429657443` from candidate
+  `2026-12-22T1046-timeline-1853af36eb`. Remaining recorded rides are 182
+  Strava; remaining Timeline rides 532. Earlier new Timeline rides
+  `2026-09-29T1600-timeline-343a102d42` (0.365 km, 2:06) and
+  `2026-10-11T1614-timeline-0ce57f1f97` (8.954 km, 28:14) were map-matched;
+  3 old Timeline rides remain approximate
   (`2026-02-09T1432-timeline-87e6cde2fc`,
   `2026-02-11T1009-timeline-e37ddf027f`,
   `2026-03-03T1556-timeline-b7fabfd050`).
-- **History limit:** Timeline history before 2024-12-23 was deleted on the
-  device, and no pre-2025 rides are recoverable from the available Takeout
-  archive (the 2026-12-22 Takeout only contained settings/backups plus
-  `Timeline Edits.json` for 2026-06-01..2026-09-06). Existing 2025 Timeline
-  data is the full retained history.
+- **History limit / restore note (2026-12-22):** Google moved Timeline history
+  to the old Galaxy S9+ (`SM-G965F`) on 2024-12-23, then its March 2025
+  deletion bug wiped most pre-2025 history; importing that phone's encrypted
+  Timeline backup (last backup 2025-04-11) on the Poco F7 Pro restored only
+  2025-03-08..2025-04-02 (51 rides, March 9–April 2), not 2024. The valid
+  export was `timeline2(1).json` — the first `timeline2.json` download was
+  0 bytes — now kept as `imports/timeline-2026-12-22-post-restore.json`.
 - **Recorded vs Timeline policy:** complete Strava GPX rides win over Google
   Timeline; when Timeline has extra start/end coverage it extends the Strava
   ride (subject to continuity/speed plausibility checks). Overlap matching
@@ -80,9 +88,10 @@ Keep it current when plans or ownership facts change.
   longer rides in the window were often Rose but remain heuristic pending
   better labels. After the 2026-12-09 evening wheel swap BBF is not drivable
   and never used again (`active_until: 2026-12-09`).
-- **Timeline device/history:** retained Timeline starts 2025-04-02 (older
-  history deleted 2024-12-23). 2025 has Timeline-only data; 2026 also has
-  recorded Strava GPX (182 kept) and earlier intervals.icu/Polar FIT rides
+- **Timeline device/history:** retained Timeline starts 2025-03-08 (first
+  ride 2025-03-09; restored from the old S9+ backup on 2026-12-22); older
+  history was lost after 2024-12-23. 2025 has Timeline-only data; 2026 also
+  has recorded Strava GPX (182 kept) and earlier intervals.icu/Polar FIT rides
   (74 imported; all archived as duplicates of Strava rides).
 - **Wahoo:** no separate Wahoo export is tracked in this archive; recorded
   rides come in via Strava GPX or intervals.icu/Polar FIT. If a Wahoo device
@@ -151,9 +160,9 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   Halle/Machern/Beucha edge labels are visible. `--poster-width/--poster-height`
   cannot be combined with `--poster-size`.
 - Poster and overlay text are German: title `Konrad Fahrrad Leipzig
-  2025–2026`, date range `April 2025 – Dezember 2026` in the small bottom
+  2025–2026`, date range `März 2025 – Dezember 2026` in the small bottom
   attribution line (not as a top subtitle), German months, stats
-  `12.607 km · 1.202 Fahrten`; poster top-right has no end-date stamp.
+  `13.094 km · 1.255 Fahrten`; poster top-right has no end-date stamp.
   `--poster-only` skips the video; `--poster-width/--poster-height` override
   size and `--poster` overrides path (`.jpg`/`.png`/`.webp`).
 - **Generated media (gitignored):** `reports/video/*` (MP4/WebM videos,
@@ -184,7 +193,7 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
 `docs/research-paper-bike-detection.md` is a short draft stub on automatic
 bicycle detection from GPX routes. It documents motivation, related work,
 semi-trusted label methodology (default-bike prior), sample sizes (Timeline
-530 in 2026 / 490 in 2025; Strava 190 imported / 182 after dedupe;
+532 in 2026 / 541 in 2025; Strava 190 imported / 182 after dedupe;
 intervals.icu/Polar 74 superseded; no separate Wahoo export), the three bike
 models (Rose Backroad gravel, Rabeneick city, BBF Vaasa city), and preliminary
 feature findings. It is intentionally provisional and not a peer-reviewed
@@ -195,7 +204,9 @@ result.
 - `imports/strava_gpx_2026-12-22.zip` (Bulk GPX Export Chromium extension;
   200 activities / 190 cycling; 44 further downloads failed with `Strava has
   no GPX` and remain a retry item).
-- `imports/timeline.json` (2026 phone export), `imports/processed/timeline_candidates.json`
+- `imports/timeline.json` (pre-restore 2026 phone export),
+  `imports/timeline-2026-12-22-post-restore.json` (valid post-restore export
+  from `~/Downloads/timeline2(1).json`), `imports/processed/timeline_candidates.json`
   and `..._2025.json`, `imports/intervals/` (metadata + FIT files),
   `imports/timeline-edits-20261222.json` (copied from the 2026-12-22 Takeout).
 - Re-download/export steps are in [exporting.md](exporting.md). Put new raw
@@ -237,7 +248,7 @@ result.
       `Strava has no GPX` (exactly 200 were exported; maybe another page/API
       limit or transient failure).
 - [ ] Replace provisional bike rules with manual labels or real gear labels
-      from a complete Strava archive/export; review the 335 unresolved-bike
+      from a complete Strava archive/export; review the 337 unresolved-bike
       rides (especially 2026-10-20..2026-12-09 long rides and post-2026-12-10
       rides).
 - [ ] Update/refresh stale exploratory cluster summaries (several still quote
