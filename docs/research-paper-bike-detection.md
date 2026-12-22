@@ -142,6 +142,7 @@ not yet establish a supervised classifier.
 | Acceleration after stops | Yes (30 Strava rides; 710 stop events) | Not cleanly | Time from standstill to 10 km/h median 6 s gravel vs 5 s city; peak acceleration 2.9 vs 3.6 km/h/s. No evidence that city hub gears accelerate slower; city initial acceleration is if anything slightly quicker, likely trip-purpose/load/traffic-phase confounding. Same-location stop clusters are sparse and mixed (27 shared locations, only 22 comparable). Stops per km is a strong ride-purpose proxy. |
 | Pedal-pause / gear-shift signature | Partial | Not observable yet | GPX has no cadence channel; all 75 Polar FIT files also carry null cadence/power fields. Position-speed dips before 10 km/h after starts occur in 21% of gravel vs 17% of city starts (plateau ≥2 s: 16% vs 8%), not diagnostic; traffic, obstacles and GPS noise produce similar traces in both classes. |
 | Route geometry / lake loops / time-of-day | Partly | Weak-to-moderate context cue | Lake-loop and weekday patterns reflect purpose and schedule; useful as features, but easily confounded with which bike was available. |
+| School-run corridor & time context | Partly (65 morning Strava rides near school) | Confounder control, not a bike signal | Weekday 06:30–08:30 rides within 120 m of Werner-Vogel-Schule: 65 total — 41 via Holsteinstraße, 9 via Oststraße/Mühlstraße, 10 outside the classification band, 5 other. 7 are labeled (5 Rose, 1 Rabeneick, 1 BBF); 6 of those 7 took the Holsteinstraße corridor before first passing the school. Corridor choice reflects schedule/child logistics (Holstein often with child, Oststraße when child takes the bus), and long rides continue toward Cossi after passing the school. Mask corridor/time segments or stratify/evaluate separately; deleting whole rides would discard too many labels and still confound load with bike. |
 | Terrain/surface (elevation/slope variation) | Planned | Likely useful for gravel vs city | Not yet extracted; related GPS-only surface work suggests slope/direction variation carries surface signal. |
 
 **Supervised check (30 Strava labels, exploratory):** a standardized
@@ -172,6 +173,10 @@ specific bike was used on every ride is not solved by simple speed thresholds.
 ## 5. Limitations
 
 - Small, single-rider archive with seasonal and fitness confounding.
+- School-run context is a strong route/time confounder: weekday morning rides
+  via Holsteinstraße (often with child) and Oststraße/Mühlstraße (child on
+  bus) differ in load and routine while representing the same city-bike era;
+  route/time features can learn logistics instead of bike identity.
 - Semi-trusted labels and default-bike bias; no large manually verified set.
 - Strava extension has no gear field; intervals.icu gear was not reliable.
 - No cadence or power channel is available in the Strava GPX or the imported
@@ -189,7 +194,10 @@ specific bike was used on every ride is not solved by simple speed thresholds.
   sample counts per bike and source.
 - Expand manual labels (especially city rides with Polar FIT/HR), add
   route-context and elevation/slope features, and compare models/ablations;
-  collect a cadence/power channel if available to test gear-shift signatures.
+  explicitly mask/stratify school-run corridors and time windows (especially
+  Holsteinstraße vs Oststraße/Mühlstraße 06:30–08:30) so load/logistics does
+  not masquerade as bike identity.
+- Collect a cadence/power channel if available to test gear-shift signatures.
 - Rewrite the results as a proper supervised evaluation with uncertainty
   intervals and explicit failure cases.
 - Add citations in a consistent bibliography style and consider whether this
