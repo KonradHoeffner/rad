@@ -44,6 +44,12 @@ bikes:
       - Rose Backroad GRX RX820 1x12
     active_from: 2026-06-15
     active_until: null
+    # From the "Protokoll" tab of the private bike spreadsheet.
+    maintenance:
+      last_waxed: 2026-12-11
+      # 2026-11-29 "Neue Kette shimano m6100" row has no bike label, but only
+      # Rose uses the Shimano M6100 chain.
+      chain_installed: 2026-11-29
   rabeneick:
     name: Rabeneick
     type: city
@@ -53,6 +59,9 @@ bikes:
       - abeneick
     active_from: null
     active_until: null
+    maintenance:
+      last_waxed: 2026-12-11
+      chain_installed: 2026-10-15
   bbf:
     name: BBF Vaasa
     type: city
@@ -64,6 +73,8 @@ bikes:
     # Wheels were swapped with Rabeneick on 2026-12-09 (evening). From
     # 2026-12-10 BBF is no longer drivable and never used again.
     active_until: 2026-12-09
+    maintenance:
+      last_waxed: 2026-11-07
 
 # Strava's default bike was not known without the archive; set this once the
 # real gear labels have been reviewed. It is informational only and does not

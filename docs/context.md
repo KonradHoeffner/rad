@@ -239,17 +239,22 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
 ## Static site / GitHub Pages
 
 - `./rad site` (default output `site/`, gitignored) builds a reproducible static
-  site: overview/years, interactive `map.html` + `data/map-data.json`, Markdown
-  report viewer (`report.html` loading `reports/**/*.md` with marked from CDN
-  and rewriting relative report images), and copied report assets/gallery.
+  site: overview/years, active-bike dashboard (total km, chain km since last
+  waxing and chain replacement, last waxing date from `bikes.yaml`
+  `maintenance` fields sourced from the bike spreadsheet's "Protokoll" tab),
+  interactive `map.html` + `data/map-data.json`, Markdown report viewer
+  (`report.html` loading `reports/**/*.md` with marked from CDN and rewriting
+  relative report images), and copied report assets/gallery.
 - `.github/workflows/pages.yml` builds and deploys `site/` as a Pages artifact
   on pushes to `master` or manual dispatch. No generated site output is in Git.
-- **Not yet pushed/enabled.** GitHub Pages sites are public even from a private
-  repo (private-repo Pages needs GitHub Pro or higher; access-controlled Pages
-  needs GitHub Enterprise Cloud org). Publishing the full site exposes ride
-  geometry near home/work. Decide whether public exposure is acceptable before
-  enabling Pages; alternatives are local/LAN/Tailscale serving or an
-  authenticated host (e.g. Cloudflare Access).
+- **Not enabled.** GitHub Pages sites are public even from a private repo
+  (private-repo Pages needs GitHub Pro or higher; access-controlled Pages needs
+  GitHub Enterprise Cloud org). Publishing the full site exposes ride geometry
+  near home/work. The workflow is tracked, but repository Pages is disabled
+  (`has_pages=false`; recent workflow runs fail at `configure-pages`) and
+  `https://konradhoeffner.github.io/rad/` returns 404. Decide whether public
+  exposure is acceptable before enabling Pages; alternatives are local/LAN/
+  Tailscale serving or an authenticated host (e.g. Cloudflare Access).
 
 ## Research paper
 

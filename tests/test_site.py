@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -13,10 +13,20 @@ from rad.site import build_site
 from support import make_repo
 
 
-def _write_ride(root: Path, year: int, aid: str, points: list[TrackPoint]) -> None:
+def _write_ride(
+    root: Path,
+    year: int,
+    aid: str,
+    points: list[TrackPoint],
+    *,
+    bike: str = "rose",
+    start_day: str | None = None,
+    distance_km: float = 1.2,
+) -> None:
     year_dir = root / "activities" / str(year)
     track = year_dir / "tracks" / f"{aid}.gpx"
     write_gpx(track, points, name=aid)
+    day = start_day or f"{year}-05-02"
     activity = {
         "schema": 1,
         "id": aid,
@@ -24,13 +34,13 @@ def _write_ride(root: Path, year: int, aid: str, points: list[TrackPoint]) -> No
         "source_id": aid,
         "name": None,
         "activity_type": "Ride",
-        "start": f"{year}-05-02T10:00:00+02:00",
-        "end": f"{year}-05-02T11:00:00+02:00",
-        "bike": "rose",
+        "start": f"{day}T10:00:00+02:00",
+        "end": f"{day}T11:00:00+02:00",
+        "bike": bike,
         "bike_source": "manual",
         "route": {"file": f"tracks/{aid}.gpx", "quality": "recorded", "confidence": "high"},
         "metrics": {
-            "distance_km": 1.2,
+            "distance_km": distance_km,
             "moving_time_s": 300,
             "elapsed_time_s": 300,
             "elevation_gain_m": None,
@@ -94,6 +104,67 @@ class SiteTests(unittest.TestCase):
             self.assertTrue((out / ".nojekyll").is_file())
             self.assertEqual(result["rides"], 1)
             self.assertEqual(result["reports"], 2)
+
+    def test_build_site_dashboard_shows_active_bikes_maintenance_and_chain_km(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bikes = {
+                "bikes": {
+                    "active": {
+                        "name": "Active Bike",
+                        "type": "gravel",
+                        "active_from": "2026-01-01",
+                        "active_until": None,
+                        "maintenance": {
+                            "last_waxed": "2026-05-01",
+                            "chain_installed": "2026-04-01",
+                        },
+                    },
+                    "retired": {
+                        "name": "Retired Bike",
+                        "active_until": "2026-04-30",
+                    },
+                    "future": {
+                        "name": "Future Bike",
+                        "active_from": "2026-06-01",
+                    },
+                },
+                "rules": [],
+            }
+            root = make_repo(Path(tmp) / "repo", bikes)
+            points = [TrackPoint(51.340, 12.370), TrackPoint(51.341, 12.375)]
+            _write_ride(
+                root, 2026, "2026-03-01T1000-strava-1", points,
+                bike="active", start_day="2026-03-01", distance_km=8.0,
+            )
+            _write_ride(
+                root, 2026, "2026-04-15T1000-strava-2", points,
+                bike="active", start_day="2026-04-15", distance_km=3.0,
+            )
+            _write_ride(
+                root, 2026, "2026-05-02T1000-strava-3", points,
+                bike="active", start_day="2026-05-02", distance_km=1.2,
+            )
+            _write_ride(
+                root, 2026, "2026-01-01T1000-strava-4", points,
+                bike="retired", start_day="2026-01-01", distance_km=5.0,
+            )
+            _write_ride(
+                root, 2026, "2026-06-01T1000-strava-5", points,
+                bike="future", start_day="2026-06-01", distance_km=7.0,
+            )
+            out = Path(tmp) / "site"
+            result = build_site(root, out, as_of=date(2026, 5, 2))
+            index = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Active Bike", index)
+            self.assertNotIn("Retired Bike", index)
+            self.assertNotIn("Future Bike", index)
+            self.assertIn("12,2 km", index)
+            self.assertIn("4,2 km", index)
+            self.assertIn("1,2 km", index)
+            self.assertIn("01.05.2026", index)
+            self.assertIn("01.04.2026", index)
+            self.assertIn("02.05.2026", index)
+            self.assertEqual(result["active_bikes"], 1)
 
     def test_build_site_refuses_repository_root_as_output(self):
         with tempfile.TemporaryDirectory() as tmp:

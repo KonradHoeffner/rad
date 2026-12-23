@@ -3,13 +3,15 @@ from __future__ import annotations
 import html
 import json
 import shutil
-from collections import Counter
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+from .bikes import load_bikes
 from .mapapp import _map_html, build_map_data
-from .model import load_activities
+from .model import load_activities, local_start
+from .util import LOCAL_TZ, parse_date
 
 
 def _fmt_de(value: float, decimals: int = 1) -> str:
@@ -21,7 +23,12 @@ def _fmt_int_de(value: int) -> str:
     return f"{value:,}".replace(",", ".")
 
 
-def _collect_stats(root: Path) -> dict:
+def _fmt_date_de(value: str) -> str:
+    return parse_date(value).strftime("%d.%m.%Y")
+
+
+def _collect_stats(root: Path, as_of: date | None = None) -> dict:
+    config = load_bikes(root)
     activities_root = root / "activities"
     years = sorted(
         int(path.name)
@@ -31,6 +38,9 @@ def _collect_stats(root: Path) -> dict:
     per_year = []
     total_rides = 0
     total_km = 0.0
+    bike_rides: Counter[str] = Counter()
+    bike_km: dict[str, float] = defaultdict(float)
+    bike_dated_km: dict[str, list[tuple[date, float]]] = defaultdict(list)
     for year in years:
         activities = load_activities(root, year)
         rides = len(activities)
@@ -54,6 +64,12 @@ def _collect_stats(root: Path) -> dict:
             1,
         )
         bikes = Counter(str(activity.get("bike")) for activity in resolved)
+        for activity in resolved:
+            bike = str(activity.get("bike"))
+            km = float((activity.get("metrics") or {}).get("distance_km") or 0.0)
+            bike_rides[bike] += 1
+            bike_km[bike] += km
+            bike_dated_km[bike].append((local_start(activity).date(), km))
         per_year.append(
             {
                 "year": year,
@@ -66,10 +82,50 @@ def _collect_stats(root: Path) -> dict:
         )
         total_rides += rides
         total_km += distance
+
+    today = as_of or datetime.now(LOCAL_TZ).date()
+    active_bikes = []
+    for key, cfg in config.bikes.items():
+        active_from = cfg.get("active_from")
+        active_until = cfg.get("active_until")
+        if active_from and today < parse_date(active_from):
+            continue
+        if active_until and today > parse_date(active_until):
+            continue
+        maintenance = cfg.get("maintenance") or {}
+        if not isinstance(maintenance, dict):
+            maintenance = {}
+        last_waxed = maintenance.get("last_waxed")
+        chain_installed = maintenance.get("chain_installed")
+
+        def km_since(value: object) -> float | None:
+            if not value:
+                return None
+            cutoff = parse_date(value)
+            return round(
+                sum(km for day, km in bike_dated_km.get(key, []) if day >= cutoff),
+                1,
+            )
+
+        active_bikes.append(
+            {
+                "key": key,
+                "name": config.bike_name(key),
+                "type": cfg.get("type") or "",
+                "rides": bike_rides.get(key, 0),
+                "distance_km": round(bike_km.get(key, 0.0), 1),
+                "last_waxed": str(last_waxed) if last_waxed else None,
+                "km_since_wax": km_since(last_waxed),
+                "chain_installed": str(chain_installed) if chain_installed else None,
+                "chain_km": km_since(chain_installed),
+            }
+        )
     return {
         "years": per_year,
         "rides": total_rides,
         "distance_km": round(total_km, 1),
+        "as_of": today.isoformat(),
+        "active_bikes": active_bikes,
     }
 
 
@@ -123,6 +179,51 @@ def _index_html(
             f"<span>{_fmt_de(item['distance_km'])} km</span>"
             f"{bike_line}</article>"
         )
+    bike_cards = []
+    for bike in stats.get("active_bikes", []):
+        last_waxed = bike.get("last_waxed")
+        km_since_wax = bike.get("km_since_wax")
+        if last_waxed and km_since_wax is not None:
+            chain_value = f"{_fmt_de(km_since_wax)} km"
+            chain_note = "seit letzter Wachsung"
+            wax_value = _fmt_date_de(last_waxed)
+            wax_note = "aus dem Fahrradprotokoll"
+        else:
+            chain_value = "—"
+            chain_note = "kein Wachsdatum hinterlegt"
+            wax_value = "—"
+            wax_note = "noch nicht erfasst"
+        chain_installed = bike.get("chain_installed")
+        chain_km = bike.get("chain_km")
+        if chain_installed and chain_km is not None:
+            chain_note += (
+                f" · Wechsel: {_fmt_de(chain_km)} km seit "
+                f"{_fmt_date_de(chain_installed)}"
+            )
+        bike_type = str(bike.get("type") or "")
+        type_tag = (
+            f"<span class=\"tag\">{html.escape(bike_type)}</span>"
+            if bike_type
+            else ""
+        )
+        bike_cards.append(
+            "<article class=\"bike-card\">"
+            f"<div class=\"bike-head\"><h3>{html.escape(str(bike.get('name') or bike.get('key')))}</h3>{type_tag}</div>"
+            "<div class=\"bike-metrics\">"
+            "<div><span class=\"label\">Gesamt</span>"
+            f"<strong>{_fmt_de(float(bike.get('distance_km') or 0.0))} km</strong>"
+            f"<small>{_fmt_int_de(int(bike.get('rides') or 0))} Fahrten</small></div>"
+            "<div><span class=\"label\">Kette</span>"
+            f"<strong>{chain_value}</strong><small>{html.escape(chain_note)}</small></div>"
+            "<div><span class=\"label\">Letzte Wachsung</span>"
+            f"<strong>{wax_value}</strong><small>{html.escape(wax_note)}</small></div>"
+            "</div></article>"
+        )
+    bike_cards_html = (
+        "".join(bike_cards)
+        if bike_cards
+        else "<p class=\"muted\">Keine aktiven Fahrräder für dieses Datum hinterlegt.</p>"
+    )
     top_reports = [path for path in report_paths if path.count("/") == 1]
     other_reports = [path for path in report_paths if path not in top_reports]
 
@@ -172,7 +273,15 @@ h1 { margin:0 0 8px; font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; }
 section { margin-top:36px; }
 h2 { font-size:1.35rem; margin:0 0 12px; }
 h3 { margin:0 0 8px; }
-.year-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.year-card, .bike-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.bike-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.bike-head h3 { color:var(--accent); margin:0; }
+.tag { border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; }
+.bike-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px; }
+.bike-metrics .label { display:block; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; }
+.bike-metrics strong { display:block; font-size:1.25rem; line-height:1.25; margin:2px 0; }
+.bike-metrics small { display:block; color:var(--muted); font-size:.82rem; }
+.section-note { color:var(--muted); font-size:.82rem; font-weight:500; margin-left:6px; }
 .year-card h3 { color:var(--accent); }
 .year-card strong { display:block; font-size:1.15rem; }
 .year-card span { display:block; margin:2px 0 6px; }
@@ -181,7 +290,7 @@ h3 { margin:0 0 8px; }
 .report-list li { margin:4px 0; break-inside:avoid; }
 a { color:var(--accent); }
 footer { margin-top:42px; color:var(--muted); font-size:.8rem; }
-@media (max-width: 620px) { .report-list { columns:1; } }
+@media (max-width: 620px) { .report-list { columns:1; } .bike-metrics { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -194,6 +303,11 @@ footer { margin-top:42px; color:var(--muted); font-size:.8rem; }
     __GALLERY_LINK__
     __REPORT_CARD__
   </nav>
+  <section id="dashboard">
+    <h2>Aktive Fahrräder <span class="section-note">Stand __AS_OF__</span></h2>
+    <div class="grid">__BIKE_CARDS__</div>
+    <p class="muted">Kilometer aus zugeordneten Fahrten; unbekannte Zuordnungen sind nicht enthalten.</p>
+  </section>
   <section>
     <h2>Jahre</h2>
     <div class="grid">__YEAR_CARDS__</div>
@@ -221,6 +335,8 @@ footer { margin-top:42px; color:var(--muted); font-size:.8rem; }
         )
         .replace("__GALLERY_LINK__", gallery_link)
         .replace("__REPORT_CARD__", report_card)
+        .replace("__BIKE_CARDS__", bike_cards_html)
+        .replace("__AS_OF__", _fmt_date_de(stats["as_of"]))
         .replace("__YEAR_CARDS__", "".join(year_cards))
         .replace("__TOP_REPORTS__", top_report_html)
         .replace("__ANALYSES_BLOCK__", analyses_block)
@@ -311,8 +427,10 @@ if (!safePath.startsWith('reports/') || safePath.includes('..')) {
     return template.replace("__DEFAULT_PATH__", json.dumps(default_path or "reports/2026.md"))
 
 
-def build_site(root: str | Path, out_dir: str | Path) -> dict:
-    """Build a static, self-contained site (interactive map + rendered reports)."""
+def build_site(
+    root: str | Path, out_dir: str | Path, as_of: date | None = None
+) -> dict:
+    """Build a static, self-contained site (dashboard, interactive map + reports)."""
     root = Path(root).resolve()
     out = Path(out_dir).resolve()
     if out == root or out in root.parents:
@@ -345,7 +463,7 @@ def build_site(root: str | Path, out_dir: str | Path) -> dict:
         encoding="utf-8",
     )
 
-    stats = _collect_stats(root)
+    stats = _collect_stats(root, as_of=as_of)
     report_paths = _report_files(root)
     generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     gallery_exists = (out / "reports" / "clusters" / "gallery.html").is_file()
@@ -363,4 +481,5 @@ def build_site(root: str | Path, out_dir: str | Path) -> dict:
         "reports": len(report_paths),
         "report_files": copied_reports,
         "map_bytes": map_path.stat().st_size,
+        "active_bikes": len(stats["active_bikes"]),
     }

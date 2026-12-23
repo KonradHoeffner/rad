@@ -93,6 +93,19 @@ def validate_bikes_config(config: BikeConfig) -> list[str]:
         active_until = cfg.get("active_until")
         if active_from and active_until and parse_date(active_from) > parse_date(active_until):
             issues.append(f"bike {key!r}: active_from is after active_until")
+        maintenance = cfg.get("maintenance")
+        if maintenance is not None:
+            if not isinstance(maintenance, dict):
+                issues.append(f"bike {key!r}: maintenance must be a mapping")
+            else:
+                for field in ("last_waxed", "chain_installed"):
+                    if maintenance.get(field):
+                        try:
+                            parse_date(maintenance[field])
+                        except (TypeError, ValueError):
+                            issues.append(
+                                f"bike {key!r}: maintenance.{field} is not a valid date"
+                            )
     for index, rule in enumerate(config.rules):
         name = rule.get("id") or f"rules[{index}]"
         if name in seen:

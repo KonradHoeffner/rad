@@ -6,6 +6,9 @@ bikes:
     aliases: ["City bike", "Stadtrad"]
     active_from: 2026-01-01
     active_until: null
+    maintenance:
+      last_waxed: 2026-12-01
+      chain_installed: 2026-10-15
   road:
     name: Road bike
     type: road

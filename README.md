@@ -206,10 +206,15 @@ python3 -m http.server 8000 -d site  # preview at http://127.0.0.1:8000/
 ```
 
 `rad site` builds a static site from the tracked archive without committing
-generated output: an overview with ride/km totals and year cards, an
-interactive Leaflet heatmap (`map.html`) using prebuilt map data, and all
-`reports/**/*.md` reports rendered client-side (plus links to the existing
-cluster gallery and plots). The generated `site/` directory is gitignored.
+generated output: an overview with ride/km totals, a dashboard of active bikes
+(total km, chain km since last waxing/replacement and last waxing date), year
+cards, an interactive Leaflet heatmap (`map.html`) using prebuilt map data, and
+all `reports/**/*.md` reports rendered client-side (plus links to the existing
+cluster gallery and plots). The dashboard reads per-bike `maintenance`
+(`last_waxed`, `chain_installed`) from `bikes.yaml`; those dates come from the
+private bike spreadsheet's "Protokoll" tab, copied into the tracked config so
+CI builds do not depend on the local spreadsheet. The generated `site/`
+directory is gitignored.
 
 `.github/workflows/pages.yml` can build `site/` and deploy it as a GitHub Pages
 artifact when the repository's Pages source is set to GitHub Actions; no
