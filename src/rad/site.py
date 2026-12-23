@@ -8,9 +8,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+from .bike_estimation import effective_bike_map
 from .bikes import load_bikes
 from .mapapp import _map_html, build_map_data
 from .model import load_activities, local_start
+from .speed import write_speed_page
 from .util import LOCAL_TZ, parse_date
 
 
@@ -38,6 +40,7 @@ def _collect_stats(root: Path, as_of: date | None = None) -> dict:
     per_year = []
     total_rides = 0
     total_km = 0.0
+    total_estimated_rides = 0
     bike_rides: Counter[str] = Counter()
     bike_km: dict[str, float] = defaultdict(float)
     bike_dated_km: dict[str, list[tuple[date, float]]] = defaultdict(list)
@@ -51,11 +54,17 @@ def _collect_stats(root: Path, as_of: date | None = None) -> dict:
             ),
             1,
         )
-        resolved = [
-            activity
-            for activity in activities
-            if activity.get("bike") and activity.get("bike") != "unknown"
-        ]
+        effective = effective_bike_map(root, year)
+        resolved = []
+        estimated_rides = 0
+        for activity in activities:
+            assignment = effective.get(str(activity.get("id"))) or {}
+            bike = str(assignment.get("bike") or activity.get("bike") or "unknown")
+            if bike not in config.bikes:
+                continue
+            resolved.append({**activity, "bike": bike})
+            if assignment.get("estimated"):
+                estimated_rides += 1
         resolved_km = round(
             sum(
                 float((activity.get("metrics") or {}).get("distance_km") or 0.0)
@@ -77,11 +86,13 @@ def _collect_stats(root: Path, as_of: date | None = None) -> dict:
                 "distance_km": distance,
                 "resolved_rides": len(resolved),
                 "resolved_km": resolved_km,
+                "estimated_rides": estimated_rides,
                 "bikes": bikes.most_common(),
             }
         )
         total_rides += rides
         total_km += distance
+        total_estimated_rides += estimated_rides
 
     today = as_of or datetime.now(LOCAL_TZ).date()
     active_bikes = []
@@ -124,6 +135,7 @@ def _collect_stats(root: Path, as_of: date | None = None) -> dict:
         "years": per_year,
         "rides": total_rides,
         "distance_km": round(total_km, 1),
+        "estimated_rides": total_estimated_rides,
         "as_of": today.isoformat(),
         "active_bikes": active_bikes,
     }
@@ -304,13 +316,14 @@ footer { margin-top:42px; color:var(--muted); font-size:.8rem; }
   <p class="lead">__LEAD__</p>
   <nav class="grid">
     <a class="card" href="map.html"><strong>Interaktive Heatmap</strong><span>Alle aufgezeichneten Fahrten als Häufigkeitskarte; Fahrten anklicken für Details.</span></a>
+    <a class="card" href="speed.html"><strong>Tempo &amp; Übersetzung</strong><span>Geschwindigkeitshistogramm und Abdeckung durch Nexus 8 bzw. GRX 820.</span></a>
     __GALLERY_LINK__
     __REPORT_CARD__
   </nav>
   <section id="dashboard">
     <h2>Aktive Fahrräder <span class="section-note">Stand __AS_OF__</span></h2>
     <div class="grid">__BIKE_CARDS__</div>
-    <p class="muted">Kilometer aus zugeordneten Fahrten; unbekannte Zuordnungen sind nicht enthalten.</p>
+    <p class="muted">Kilometer aus allen Fahrten: bekannte Zuordnungen plus Schätzung unbekannter Fahrten (Strava-Standardrad bzw. Klassifikator; Details in den Jahresberichten).</p>
   </section>
   <section>
     <h2>Jahre</h2>
@@ -381,6 +394,7 @@ main { max-width: 1000px; margin:0 auto; padding: 24px 20px 70px; }
   <nav class="topbar">
     <a href="index.html">← Übersicht &amp; Berichte</a>
     <a href="map.html">Heatmap</a>
+    <a href="speed.html">Tempo &amp; Übersetzung</a>
     <a href="reports/clusters/gallery.html">Cluster-Galerie</a>
   </nav>
   <div id="content">Bericht wird geladen…</div>
@@ -466,6 +480,7 @@ def build_site(
         _map_html(data_url="data/map-data.json", home_url="index.html"),
         encoding="utf-8",
     )
+    speed_result = write_speed_page(root, out / "speed.html")
 
     stats = _collect_stats(root, as_of=as_of)
     report_paths = _report_files(root)
@@ -485,5 +500,7 @@ def build_site(
         "reports": len(report_paths),
         "report_files": copied_reports,
         "map_bytes": map_path.stat().st_size,
+        "speed_rides": speed_result["rides"],
+        "speed_bytes": speed_result["bytes"],
         "active_bikes": len(stats["active_bikes"]),
     }

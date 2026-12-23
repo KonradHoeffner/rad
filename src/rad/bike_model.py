@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import csv
-import inspect
 import math
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -39,21 +38,134 @@ BIKE_MODEL_CSV_COLUMNS = [
 ]
 
 
-def _require_model_dependencies():
-    try:
-        from sklearn.linear_model import LogisticRegression
-        from sklearn.preprocessing import StandardScaler
-    except ImportError as exc:
-        raise RuntimeError(
-            "probabilistic bike attribution needs scikit-learn. Install the "
-            "analysis extras: .venv/bin/pip install pyyaml numpy scikit-learn matplotlib"
-        ) from exc
-    return StandardScaler, LogisticRegression
+def _sigmoid(value: float) -> float:
+    if value >= 0:
+        z = math.exp(-value)
+        return 1.0 / (1.0 + z)
+    z = math.exp(value)
+    return z / (1.0 + z)
+
+
+class _StandardScaler:
+    """Small pure-Python population standard scaler used by the model."""
+
+    def __init__(self, mean: list[float], scale: list[float]):
+        self.mean = mean
+        self.scale = scale
+
+    def transform(self, matrix: list[list[float]]) -> list[list[float]]:
+        return [
+            [
+                (float(value) - mean) / scale
+                for value, mean, scale in zip(row, self.mean, self.scale)
+            ]
+            for row in matrix
+        ]
+
+    def fit_transform(self, matrix: list[list[float]]) -> list[list[float]]:
+        count = len(matrix) or 1
+        width = len(matrix[0]) if matrix else 0
+        self.mean = [
+            sum(float(row[col]) for row in matrix) / count
+            for col in range(width)
+        ]
+        self.scale = []
+        for col in range(width):
+            variance = sum(
+                (float(row[col]) - self.mean[col]) ** 2 for row in matrix
+            ) / count
+            self.scale.append(math.sqrt(variance) if variance > 0 else 1.0)
+        return self.transform(matrix)
+
+
+def _solve_linear(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    n = len(vector)
+    a = [list(row) + [float(vector[i])] for i, row in enumerate(matrix)]
+    for col in range(n):
+        pivot = max(range(col, n), key=lambda row: abs(a[row][col]))
+        if abs(a[pivot][col]) < 1e-15:
+            continue
+        a[col], a[pivot] = a[pivot], a[col]
+        divisor = a[col][col]
+        for j in range(col, n + 1):
+            a[col][j] /= divisor
+        for row in range(n):
+            if row == col:
+                continue
+            factor = a[row][col]
+            if factor:
+                for j in range(col, n + 1):
+                    a[row][j] -= factor * a[col][j]
+    return [a[i][n] for i in range(n)]
+
+
+class _LogisticModel:
+    """L2-regularized logistic regression fitted by Newton/IRLS (stdlib only).
+
+    The objective is 0.5 * ||w||^2 + C * sum(log(1 + exp(z)) - y*z), with the
+    intercept unregularized, matching the model previously fitted with
+    scikit-learn.
+    """
+
+    def __init__(
+        self,
+        coef: list[float],
+        intercept: float,
+        regularization_c: float,
+    ):
+        self.coef_ = [list(coef)]
+        self.intercept_ = [float(intercept)]
+        self.regularization_c = regularization_c
+
+    def predict_proba(self, matrix: list[list[float]]) -> list[list[float]]:
+        result = []
+        coef = self.coef_[0]
+        intercept = self.intercept_[0]
+        for row in matrix:
+            probability = _sigmoid(
+                intercept + sum(c * float(v) for c, v in zip(coef, row))
+            )
+            result.append([1.0 - probability, probability])
+        return result
+
+
+def _fit_logistic_irls(
+    scaled: list[list[float]],
+    labels: list[int],
+    regularization_c: float,
+    max_iter: int = 100,
+) -> _LogisticModel:
+    width = len(scaled[0]) if scaled else 0
+    weights = [0.0] * (width + 1)
+    c = regularization_c
+    for _ in range(max_iter):
+        gradient = list(weights)
+        hessian = [[0.0] * (width + 1) for _ in range(width + 1)]
+        for i in range(1, width + 1):
+            gradient[i] = weights[i]
+            hessian[i][i] = 1.0
+        gradient[0] = 0.0
+        for row, label in zip(scaled, labels):
+            design = [1.0] + [float(value) for value in row]
+            z = sum(w * x for w, x in zip(weights, design))
+            p = _sigmoid(z)
+            diff = p - float(label)
+            weight = c * p * (1.0 - p)
+            for j in range(width + 1):
+                gradient[j] += c * diff * design[j]
+                for k in range(width + 1):
+                    hessian[j][k] += weight * design[j] * design[k]
+        delta = _solve_linear(hessian, gradient)
+        for j in range(width + 1):
+            weights[j] -= delta[j]
+        if max(abs(value) for value in delta) < 1e-10:
+            break
+    return _LogisticModel(weights[1:], weights[0], regularization_c)
 
 
 def _rose_start(config: BikeConfig) -> date | None:
     for key, cfg in config.bikes.items():
-        if key == "rose" or cfg.get("type") == "gravel":
+        if _bike_class(config, key) == "rose":
             active_from = cfg.get("active_from")
             if active_from:
                 return parse_date(active_from)
@@ -63,20 +175,27 @@ def _rose_start(config: BikeConfig) -> date | None:
 def _bike_class(config: BikeConfig, bike: str) -> str | None:
     cfg = config.bikes.get(bike) or {}
     bike_type = str(cfg.get("type") or "").strip().lower()
-    if bike_type == "gravel" or (not bike_type and bike == "rose"):
+    if (
+        bike_type in {"gravel", "road", "race", "racing"}
+        or (not bike_type and bike == "rose")
+    ):
         return "rose"
     if bike_type == "city" or (not bike_type and bike in {"rabeneick", "bbf"}):
         return "city"
+    if config.default_bike == bike and bike in config.bikes:
+        return "rose"
     return None
 
 
 def _rose_key(config: BikeConfig) -> str:
     if "rose" in config.bikes:
         return "rose"
-    for key, cfg in config.bikes.items():
+    for key in config.bikes:
         if _bike_class(config, key) == "rose":
             return key
-    raise ValueError("bikes.yaml has no Rose/gravel bike for the binary classifier")
+    if config.default_bike in config.bikes:
+        return str(config.default_bike)
+    raise ValueError("bikes.yaml has no Rose/road/default bike for the binary classifier")
 
 
 def _is_active(config: BikeConfig, bike: str, day: date) -> bool:
@@ -136,27 +255,16 @@ def _city_bike_for_day(
     return city_bikes[0]
 
 
-def _make_logistic(LogisticRegression, regularization_c: float):
-    params = {"max_iter": 1000}
-    if "alpha" in inspect.signature(LogisticRegression).parameters:
-        params["alpha"] = 1.0 / regularization_c
-    else:
-        params["C"] = regularization_c
-    return LogisticRegression(**params)
-
-
 def _fit_logistic(
     rows: list[dict],
     labels: list[int],
     feature_names: list[str],
     regularization_c: float,
 ):
-    StandardScaler, LogisticRegression = _require_model_dependencies()
     matrix = [[float(row[name]) for name in feature_names] for row in rows]
-    scaler = StandardScaler()
+    scaler = _StandardScaler([], [])
     scaled = scaler.fit_transform(matrix)
-    model = _make_logistic(LogisticRegression, regularization_c)
-    model.fit(scaled, labels)
+    model = _fit_logistic_irls(scaled, labels, regularization_c)
     return scaler, model
 
 
@@ -169,7 +277,7 @@ def _predict_proba(
     scaler, model = _fit_logistic(rows, labels, feature_names, regularization_c)
     matrix = [[float(row[name]) for name in feature_names] for row in rows]
     scaled = scaler.transform(matrix)
-    return [float(value) for value in model.predict_proba(scaled)[:, 1]]
+    return [float(row[1]) for row in model.predict_proba(scaled)]
 
 
 def _binary_metrics(labels: list[int], probabilities: list[float]) -> dict:
@@ -234,7 +342,7 @@ def _validate_model(
         )
         matrix = [[float(rows[index][name]) for name in feature_names]]
         loo_probabilities.append(
-            float(model.predict_proba(scaled.transform(matrix))[0, 1])
+            float(model.predict_proba(scaled.transform(matrix))[0][1])
         )
 
     month_groups: dict[str, list[int]] = {}
@@ -259,7 +367,7 @@ def _validate_model(
         test_rows = [rows[index] for index in test_indices]
         matrix = [[float(row[name]) for name in feature_names] for row in test_rows]
         month_probabilities.extend(
-            float(value) for value in model.predict_proba(scaled.transform(matrix))[:, 1]
+            float(row[1]) for row in model.predict_proba(scaled.transform(matrix))
         )
         month_labels.extend(labels[index] for index in test_indices)
 
@@ -335,8 +443,8 @@ def _soft_rows(
     if model_rows:
         matrix = [[float(row[name]) for name in MODEL_FEATURES] for row in model_rows]
         model_probabilities = [
-            float(value)
-            for value in classifier.predict_proba(scaler.transform(matrix))[:, 1]
+            float(row[1])
+            for row in classifier.predict_proba(scaler.transform(matrix))
         ]
     model_probability_by_id = {
         str(row.get("id")): probability

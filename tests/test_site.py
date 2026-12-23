@@ -20,6 +20,7 @@ def _write_ride(
     points: list[TrackPoint],
     *,
     bike: str = "rose",
+    bike_source: str | None = None,
     start_day: str | None = None,
     distance_km: float = 1.2,
 ) -> None:
@@ -37,7 +38,7 @@ def _write_ride(
         "start": f"{day}T10:00:00+02:00",
         "end": f"{day}T11:00:00+02:00",
         "bike": bike,
-        "bike_source": "manual",
+        "bike_source": bike_source or ("manual" if bike != "unknown" else "unknown"),
         "route": {"file": f"tracks/{aid}.gpx", "quality": "recorded", "confidence": "high"},
         "metrics": {
             "distance_km": distance_km,
@@ -87,6 +88,14 @@ class SiteTests(unittest.TestCase):
             self.assertIn("report.html?path=reports/2026.md", index)
             self.assertIn("reports/clusters/gallery.html", index)
             self.assertIn("report.html?path=reports/clusters/2026-all/summary.md", index)
+            self.assertIn('href="speed.html"', index)
+            self.assertIn("Tempo &amp; Übersetzung", index)
+            self.assertTrue((out / "speed.html").is_file())
+            speed_html = (out / "speed.html").read_text(encoding="utf-8")
+            self.assertIn("Tempo-Histogramm", speed_html)
+            self.assertIn("Shimano Nexus 8", speed_html)
+            self.assertIn("Shimano GRX 820", speed_html)
+            self.assertEqual(result["speed_rides"], 1)
 
             map_html = (out / "map.html").read_text(encoding="utf-8")
             self.assertIn('fetch("data/map-data.json")', map_html)
@@ -165,6 +174,59 @@ class SiteTests(unittest.TestCase):
             self.assertIn("01.04.2026", index)
             self.assertIn("02.05.2026", index)
             self.assertEqual(result["active_bikes"], 1)
+
+    def test_build_site_counts_estimated_unknown_bikes_in_dashboard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bikes = {
+                "bikes": {
+                    "active": {
+                        "name": "Active Bike",
+                        "type": "gravel",
+                        "active_from": "2026-01-01",
+                        "active_until": None,
+                        "maintenance": {
+                            "last_waxed": "2026-04-15",
+                        },
+                    },
+                    "city": {"name": "City Bike", "type": "city"},
+                },
+                "default_bike": "active",
+                "rules": [],
+            }
+            root = make_repo(Path(tmp) / "repo", bikes)
+            points = [TrackPoint(51.340, 12.370), TrackPoint(51.341, 12.375)]
+            _write_ride(
+                root, 2026, "2026-04-01T1000-strava-1", points,
+                bike="active", start_day="2026-04-01", distance_km=10.0,
+            )
+            _write_ride(
+                root, 2026, "2026-04-20T1000-strava-2", points,
+                bike="active", start_day="2026-04-20", distance_km=2.0,
+            )
+            _write_ride(
+                root, 2026, "2026-04-21T1000-strava-3", points,
+                bike="unknown", bike_source="unknown",
+                start_day="2026-04-21", distance_km=3.0,
+            )
+            _write_ride(
+                root, 2026, "2026-04-22T1000-timeline-4", points,
+                bike="unknown", bike_source="unknown",
+                start_day="2026-04-22", distance_km=1.0,
+            )
+            # Make timeline ride identifiable as Google Timeline.
+            path = root / "activities" / "2026" / "2026-04-22T1000-timeline-4.yaml"
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data["source"] = "timeline"
+            path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+            out = Path(tmp) / "site"
+            build_site(root, out, as_of=date(2026, 5, 2))
+            index = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Active Bike", index)
+            self.assertIn("15,0 km", index)
+            self.assertIn("3 Fahrten", index)
+            self.assertIn("5,0 km", index)
+            self.assertIn("Schätzung", index)
 
     def test_build_site_refuses_repository_root_as_output(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -4,6 +4,7 @@ import csv
 from datetime import date
 from pathlib import Path
 
+from .bike_estimation import effective_bike_map
 from .bikes import load_bikes
 from .climate import (
     CLIMATE_LOCATION,
@@ -153,6 +154,18 @@ def generate_overview_plots(
     root = Path(root)
     activities = load_activities(root, year)
     config = load_bikes(root)
+    effective = effective_bike_map(root, year)
+    activities = [
+        {
+            **activity,
+            "bike": str(
+                (effective.get(str(activity.get("id"))) or {}).get("bike")
+                or activity.get("bike")
+                or "unknown"
+            ),
+        }
+        for activity in activities
+    ]
     bike_order = list(config.bikes)
     if "unknown" not in bike_order:
         bike_order.append("unknown")

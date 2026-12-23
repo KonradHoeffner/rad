@@ -13,10 +13,19 @@ from rad.heatmap_video import (
     DEFAULT_HEIGHT_KM,
     MapViewport,
     _day_coordinate,
+    _speed_grids_for_poster,
+    _speed_lut,
+    _speed_rgba_from_grid,
     build_ffmpeg_command,
+    cluster_stop_episodes,
     default_poster_dimensions,
     default_poster_path,
+    default_speed_poster_path,
+    default_stop_report_path,
     default_video_path,
+    detect_stop_episodes,
+    speed_samples_from_points,
+    write_stop_report,
     edge_anchor,
     load_edge_destinations,
     format_day,
@@ -276,6 +285,149 @@ class HeatmapVideoHelperTests(unittest.TestCase):
                 resolve_year_selection(root, start_year=2025)
             with self.assertRaises(ValueError):
                 resolve_year_selection(root, start_year=2026, end_year=2025)
+
+
+    def test_speed_poster_names_and_traffic_stop_report(self):
+        out = Path("/tmp/reports/video/2025-2026-leipzig-heatmap-4k.mp4")
+        self.assertEqual(
+            default_speed_poster_path(out, "2025–2026", "landscape"),
+            Path("/tmp/reports/video/2025-2026-leipzig-speed-poster.jpg"),
+        )
+        self.assertEqual(
+            default_speed_poster_path(out, "2025–2026", "portrait"),
+            Path("/tmp/reports/video/2025-2026-leipzig-speed-poster-portrait.jpg"),
+        )
+        self.assertEqual(
+            default_stop_report_path(out, "2025–2026"),
+            Path("/tmp/reports/video/2025-2026-traffic-stops.csv"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = write_stop_report(
+                Path(tmp) / "stops.csv",
+                [
+                    {
+                        "lat": 51.3,
+                        "lon": 12.4,
+                        "crossings": 4,
+                        "unique_activities": 3,
+                        "avg_wait_s": 25.0,
+                        "median_wait_s": 20.0,
+                        "max_wait_s": 40.0,
+                        "total_wait_s": 100.0,
+                    },
+                    {
+                        "lat": 51.31,
+                        "lon": 12.41,
+                        "crossings": 1,
+                        "unique_activities": 1,
+                        "avg_wait_s": 80.0,
+                        "median_wait_s": 80.0,
+                        "max_wait_s": 80.0,
+                        "total_wait_s": 80.0,
+                    },
+                ],
+                label_min_s=20.0,
+                min_crossings=3,
+            )
+            lines = path.read_text(encoding="utf-8").strip().splitlines()
+            self.assertEqual(len(lines), 2)
+            self.assertIn("above_threshold", lines[0])
+            self.assertTrue(lines[1].endswith(",1"))
+
+    def test_speed_samples_and_traffic_wait_detection(self):
+        t0 = datetime(2026, 6, 1, 8, 0, tzinfo=timezone.utc)
+        points = []
+        # 10 one-second moving edges (~7 m each, ~25 km/h), then a 40 s stop
+        # with identical GPS positions (equivalent to a short auto-pause), then
+        # 10 more moving edges.
+        for index in range(11):
+            points.append(
+                _Point(
+                    51.30,
+                    12.0 + index * 0.0001,
+                    t0 + timedelta(seconds=index),
+                )
+            )
+        for index in range(40):
+            points.append(
+                _Point(
+                    51.30,
+                    12.001,
+                    t0 + timedelta(seconds=11 + index),
+                )
+            )
+        last = points[-1]
+        for index in range(1, 11):
+            points.append(
+                _Point(
+                    last.lat,
+                    last.lon + index * 0.0001,
+                    last.time + timedelta(seconds=index),
+                )
+            )
+        stops = detect_stop_episodes(points, activity_id="ride-1")
+        self.assertEqual(len(stops), 1)
+        self.assertAlmostEqual(stops[0]["duration_s"], 40.0, delta=1.0)
+        self.assertEqual(stops[0]["activity_id"], "ride-1")
+        self.assertAlmostEqual(stops[0]["lat"], 51.30, places=6)
+        self.assertAlmostEqual(stops[0]["lon"], 12.001, places=5)
+        samples = speed_samples_from_points(points, step_m=10.0)
+        self.assertGreater(len(samples), 10)
+        total_dist = sum(item[2] for item in samples)
+        total_time = sum(item[3] for item in samples)
+        self.assertAlmostEqual(total_dist, 140.0, delta=2.0)
+        self.assertAlmostEqual(total_time, 20.0, delta=0.2)
+        # A stop at the start of a ride is not treated as a traffic crossing.
+        start_stop = [
+            _Point(51.30, 12.0, t0 + timedelta(seconds=i)) for i in range(30)
+        ] + [
+            _Point(51.30, 12.001, t0 + timedelta(seconds=30 + i))
+            for i in range(4)
+        ]
+        self.assertEqual(detect_stop_episodes(start_stop), [])
+
+    def test_stop_clustering_and_speed_grid_includes_wait(self):
+        episodes = [
+            {"lat": 51.30000, "lon": 12.40000, "duration_s": 30.0, "activity_id": "a"},
+            {"lat": 51.30005, "lon": 12.40000, "duration_s": 40.0, "activity_id": "b"},
+            {"lat": 51.31000, "lon": 12.40000, "duration_s": 60.0, "activity_id": "b"},
+        ]
+        clusters = cluster_stop_episodes(
+            episodes, radius_m=25.0, label_min_avg_s=20.0, label_min_crossings=2
+        )
+        self.assertEqual(len(clusters), 2)
+        near = next(item for item in clusters if item["crossings"] == 2)
+        self.assertAlmostEqual(near["avg_wait_s"], 35.0)
+        self.assertEqual(near["unique_activities"], 2)
+        self.assertTrue(near["above_threshold"])
+        self.assertFalse(
+            next(item for item in clusters if item["crossings"] == 1)["above_threshold"]
+        )
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("numpy not installed")
+        viewport = MapViewport(center_lat=51.30, center_lon=12.40, height_km=10.0, aspect=1.0)
+        offsets_x, offsets_y, kernel = (
+            np.array([0]),
+            np.array([0]),
+            np.array([1.0], dtype=np.float32),
+        )
+        samples = [(51.30, 12.40, 100.0, 10.0)]
+        stops = [{"lat": 51.30, "lon": 12.40, "duration_s": 10.0}]
+        speed_no_wait, support = _speed_grids_for_poster(
+            np, viewport, samples, [], 20, 20, offsets_x, offsets_y, kernel
+        )
+        speed_wait, _ = _speed_grids_for_poster(
+            np, viewport, samples, stops, 20, 20, offsets_x, offsets_y, kernel
+        )
+        self.assertEqual(int(support.max()), 1)
+        self.assertAlmostEqual(float(speed_no_wait.max()), 36.0, places=2)
+        self.assertAlmostEqual(float(speed_wait.max()), 18.0, places=2)
+        lut = _speed_lut(np)
+        rgba = _speed_rgba_from_grid(np, speed_wait, support, lut)
+        self.assertEqual(int(rgba[0, 0, 3]), 0)
+        self.assertGreater(int(rgba[10, 10, 3]), 0)
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ reports/<year>.md                    generated statistics
 reports/reconciliation-<year>.md     Strava/Timeline overlap and bike review
 reports/plots/                       overview plots and monthly summary CSV
 reports/bike-model/                  probabilistic bike attribution report + CSV
-reports/video/                       generated Leipzig video + landscape/portrait 16K posters (gitignored)
+reports/video/                       generated Leipzig video, heat/speed 16K posters + traffic-stop CSV (gitignored)
 reports/clusters/                    exploratory cluster graphics and summaries
 reports/commute/                     early-morning commute length/detour report, CSV and plots
 reports/weather/                     historical Leipzig weather vs daily ride length/speed report, CSV and plots
@@ -174,8 +174,12 @@ is needed when PyYAML is installed system-wide).
 
    Outputs `reports/<year>.md` and `data/<year>.csv`. Average speed is total
    distance divided by total moving time, not the mean of ride averages.
-   Activities whose bike is still `unknown` are excluded from per-bike and total
-   figures and listed separately instead.
+   Unknown bike assignments are included via transparent estimates without
+   modifying curated activity files: unlabeled Strava rides use Strava's
+   reported default gear (`default_bike: rose`) unless the Rose-vs-city
+   classifier is strongly confident about a city bike; Google Timeline rides
+   use the classifier's estimate. Estimated rows are marked with `estimate:`
+   sources and summarized separately in the report.
 
 ### Ride heatmap
 
@@ -207,24 +211,48 @@ python3 -m http.server 8000 -d site  # preview at http://127.0.0.1:8000/
 
 `rad site` builds a static site from the tracked archive without committing
 generated output: an overview with ride/km totals, a dashboard of active bikes
-(total km, chain km since last waxing/replacement and last waxing date), year
-cards, an interactive Leaflet heatmap (`map.html`) using prebuilt map data, and
-all `reports/**/*.md` reports rendered client-side (plus links to the existing
-cluster gallery and plots). The dashboard reads per-bike `maintenance`
-(`last_waxed`, `chain_installed`) from `bikes.yaml`; those dates come from the
-private bike spreadsheet's "Protokoll" tab, copied into the tracked config so
-CI builds do not depend on the local spreadsheet. The generated `site/`
-directory is gitignored.
+(total km including estimated bike assignments, chain km since last
+waxing/replacement and last waxing date), year cards, an interactive Leaflet
+heatmap (`map.html`) using prebuilt map data, a speed histogram and gearing
+coverage page (`speed.html`), and all `reports/**/*.md` reports rendered
+client-side (plus links to the existing cluster gallery and plots). The
+dashboard reads per-bike `maintenance` (`last_waxed`, `chain_installed`) from
+`bikes.yaml`; those dates come from the private bike spreadsheet's "Protokoll"
+tab, copied into the tracked config so CI builds do not depend on the local
+spreadsheet. The speed page histogram shows moving time in hours per 1 km/h
+speed bin (stacked by effective bike); coverage tables count rides. It uses
+per-ride average speeds, pure-Python
+estimated bikes and gearing assumptions documented on the page (confirmed
+38T chainrings on the city bikes, assumed 2.15 m wheels: Rabeneick Shimano
+Nexus 8 with 16T or 18T cog, BBF Vaasa Shimano Nexus 3 with 18T cog; Rose GRX
+820 40T with assumed 2.20 m wheels and 10–45, 11–30 or 11–34 cassettes;
+80–90 rpm comfort cadence; direct 1:1 gear highlighted),
+and reports coverage and between-gears shares. Very slow raw recordings
+(< 5 km/h average, typically multi-day or stand-time outliers) are corrected to
+pure riding time from GPX edges at 3–80 km/h when the filtered track covers at
+least 75 % of the reported distance; all other rides keep their archive
+metrics. The whole histogram/gearing
+section is repeated below for full Cospudener See laps extracted from GPX
+between consecutive closest passages of the public Strava segment
+`Cossi gegen Uhrzeiger proper` (segment 13701058) start/end at the
+Buszubringer (9.5–12 km counterclockwise loops, lap average ≥ 20 km/h;
+warm-up, cool-down and stops outside the lap excluded; timing comes from the
+activity GPX, not Strava segment efforts). An interactive Leaflet map above the
+lap section (from tracked `data/cospudener-segment.json`, playback data in
+`site/data/speed-map.json`) shows the segment and detected laps, lets you pick
+a past ride by date/bike, play back the track with speed, and shows live gear
+and 80–90 rpm comfort status. The generated `site/` directory
+is gitignored.
 
-`.github/workflows/pages.yml` can build `site/` and deploy it as a GitHub Pages
-artifact when the repository's Pages source is set to GitHub Actions; no
-generated site files need to be committed. **Privacy warning:** GitHub Pages
-sites are publicly reachable on the internet even when the source repository is
-private (and private-repository Pages requires a paid plan such as GitHub Pro
-on personal accounts). The site exposes ride heatmap/route geometry near home
-and work. Do not enable Pages or push the workflow until that exposure is
-deliberately accepted; for private browsing use the local `rad map`/`rad site`
-server over LAN/Tailscale or an access-controlled host instead.
+`.github/workflows/pages.yml` builds `site/` and deploys it as a GitHub Pages
+artifact on pushes to `master` or manual dispatch; no generated site files need
+to be committed. The repository was made public and Pages enabled, so the site
+is live at [konradhoeffner.github.io/rad](https://konradhoeffner.github.io/rad/).
+**Privacy warning:** GitHub Pages sites are publicly reachable and expose ride
+heatmap/route geometry near home and work; the raw exports and scratch data
+under `imports/` and `work/` remain gitignored. For private browsing use the
+local `rad map`/`rad site` server over LAN/Tailscale or an access-controlled
+host instead.
 
 ### Leipzig heatmap video and 16K posters
 
@@ -275,6 +303,47 @@ with no subtitle; the top-right panel shows only total distance and `Fahrten`
 (no end-date stamp). Notable rides leaving the viewport are tagged at the map
 edge with destinations from `map_annotations.yaml` (currently Halle, Machern
 and Beucha). Edge tags and poster framing are shared with the video.
+
+### Average-speed poster and traffic stops
+
+The same `./rad video` command also renders an analogous all-time poster showing
+**average speed per road section including waiting time** (default both
+orientations alongside the heat posters):
+
+```sh
+# Render only the two 16K speed posters + traffic-stop CSV
+.venv/bin/python ./rad video --poster-only --speed-poster-only
+# One orientation / custom output
+.venv/bin/python ./rad video --poster-only --speed-poster-only \
+  --poster-orientation landscape --speed-poster /tmp/speed-poster.jpg
+.venv/bin/python ./rad video --poster-only --speed-poster-only --offline
+```
+
+Outputs are gitignored under `reports/video/`:
+`<year-or-range>-leipzig-speed-poster.jpg` (15360×10861),
+`<year-or-range>-leipzig-speed-poster-portrait.jpg` (10861×15360), and
+`<year-or-range>-traffic-stops.csv`. Colors run from red/orange at stops
+(0 km/h) through yellow/green/cyan to white at ≥30 km/h. Moving time comes
+from GPX timestamps: continuous edges outside 2–80 km/h and gaps >15 min are
+skipped, routes are resampled every 10 m, and detected stop time is added to
+the denominator at the stop location. Stops are interior low-speed episodes
+(≤2 km/h, 10–180 s); because Strava auto-pause removes stopped time from
+moving metrics but GPX timestamps still span the pause, auto-pause/time gaps
+up to 180 s count as waiting, while longer pauses (>180 s) are treated as
+non-traffic stops and ignored. Stops within the home geofence from
+`commute.yaml` (plus 50 m buffer) are excluded. Stop episodes within 25 m are
+clustered; the poster marks all recurrent clusters above threshold and draws
+non-overlapping numeric labels `Ø N s · N×` for up to 35 clusters with average
+wait ≥20 s and ≥3 crossings (`--stop-label-min-s`, `--stop-min-crossings`,
+`--stop-label-limit`, `--stop-max-wait-s`). Red-outlined labels highlight
+clusters averaging at least twice the threshold. The CSV lists every cluster
+with ≥2 crossings with latitude/longitude, crossings, unique activities,
+average/median/max/total wait seconds and `above_threshold`. `--speed-poster`
+overrides the base path (portrait gets a `-portrait` suffix when both
+orientations are rendered); `--speed-poster-only` skips the video and heat
+posters. With no flags, `./rad video` renders the heat video, heat posters and
+speed posters. The speed legend and CSV make the auto-pause/time-gap handling
+explicit.
 
 Default viewport: centre `51.292°N, 12.375°E`, height `12.5 km` (aspect follows
 width/height); override with `--center-lat`, `--center-lon`, `--height-km`.
@@ -400,14 +469,15 @@ modified.
 
 Writes `monthly_km_weather.png` (monthly distance with Leipzig 2015–2024
 Open-Meteo ERA5 average temperature and precipitation, seasons shaded),
-`weekday_km_by_bike.png` (distance per hard-assigned bike and weekday),
-`weekday_km_by_bike_probabilistic.png` (expected fractional km per bike using
-soft probabilities), `weekday_km_by_bike_very_sure.png` (only very-sure Rose /
-city-bike rides versus unknown), and `monthly_summary.csv`. Uses the same
-optional matplotlib/scikit-learn dependencies as the analysis commands; output
+`weekday_km_by_bike.png` (distance per effective bike and weekday, including
+estimated assignments), `weekday_km_by_bike_probabilistic.png` (expected
+fractional km per bike using soft probabilities), `weekday_km_by_bike_very_sure.png`
+(only very-sure Rose / city-bike rides versus unknown), and
+`monthly_summary.csv`. The hard-assignment chart and monthly CSV include the
+same transparent estimates as `./rad stats`; probabilistic plots use the
+pure-Python logistic model. Matplotlib is only needed for the plot files; output
 lives in [`reports/plots/2026/`](reports/plots/2026/). Probabilistic plots are
-skipped with a warning if there are too few trusted labels or scikit-learn is
-unavailable.
+skipped with a warning if there are too few trusted labels.
 
 ## Probabilistic bike attribution
 
@@ -420,8 +490,14 @@ Keeps the curated YAML bike fields unchanged and computes fractional expected
 shares instead of overwriting labels. Manual and Strava-gear labels are
 certain; rides before Rose availability are deterministically the city bike;
 all other post-availability rides (currently 305 unknown plus 41 provisional
-BBF-rule rides) are scored by a simple standardized logistic regression (Rose
-vs city) on log distance, log duration, average speed and straightness.
+BBF-rule rides) are scored by a pure-Python standardized logistic regression
+(Rose vs city) on log distance, log duration, average speed and straightness.
+The same model supplies the effective-bike estimates used by statistics,
+overview plots, the site dashboard and the speed page. As extra validation,
+same-day rides chained by endpoint proximity (≤ 500 m or both at home within
+the commute geofence, gap ≤ 6 h) inherit a full Cospudener lap's bike when the
+chain has unambiguous lap/curated evidence; curated manual/rule/Strava-gear
+assignments are never overwritten and conflicting evidence skips the chain.
 City probability is allocated to the city bike active that day (BBF during
 the outage window, otherwise Rabeneick). This writes
 `reports/bike-model/2026.md` and `reports/bike-model/2026.csv` with training
@@ -532,7 +608,9 @@ Manual bike corrections always win over rules and Strava gear:
 - OSM surface enrichment through local Valhalla (`./rad surfaces`) with cached
   per-ride edge exposures, frequent-way surface mix and CSV/report outputs.
 - GPX validation, consistent activity schema, Markdown/CSV statistics with an
-  all-activity overview and resolved per-bike totals.
+  all-activity overview and per-bike totals including estimated unknown bikes.
+- Speed histogram and gearing coverage page (`speed.html`) integrated in the
+  static site, including Nexus 8 16T/18T and GRX 820 cassette comparisons.
 - Unit tests with synthetic exports.
 
 Not yet implemented:

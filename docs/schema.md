@@ -196,7 +196,10 @@ Assignment priority:
 2. First matching rule in `rules` — can correct a Strava recording that used the
    default bike.
 3. Strava gear label resolved via bike key, name or alias.
-4. `unknown` — shown separately in reports and excluded from per-bike totals.
+4. `unknown` — stored in curated YAML, but statistics/site/plots fill it via
+   transparent estimates (`estimate:` sources) without modifying activity files:
+   unlabeled Strava rides default to `default_bike` unless the classifier is
+   strongly confident about a city bike; Timeline rides use the classifier.
 
 Supported `when` keys: `source`, `activity_type`, `weekdays`, `time_from`,
 `time_to`, `date_from`, `date_to`, `min_distance_km`, `max_distance_km`,

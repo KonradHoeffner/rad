@@ -301,9 +301,10 @@ def _cmd_stats(args: argparse.Namespace) -> int:
     result = write_stats(_repo(args), year=args.year, write=not args.no_write)
     totals = result["totals"]
     print(f"{args.year}: {totals['all_activities']} activities, "
-          f"{totals['all_distance_km']:.1f} km overall (incl. unresolved bikes)")
-    print(f"  resolved: {totals['rides']} rides, {totals['distance_km']:.1f} km; "
-          f"{totals['unknown_rides']} without resolved bike")
+          f"{totals['all_distance_km']:.1f} km overall")
+    print(f"  assigned: {totals['rides']} rides, {totals['distance_km']:.1f} km "
+          f"({totals['estimated_rides']} estimated, "
+          f"{totals['unknown_rides']} unresolved)")
     if totals["avg_speed_kmh"] is not None:
         print(f"  average speed (distance / moving time): {totals['avg_speed_kmh']:.1f} km/h")
     for bike, bucket in result["per_bike"].items():
@@ -338,6 +339,7 @@ def _cmd_site(args: argparse.Namespace) -> int:
     print(f"  rides: {result['rides']} ({result['distance_km']:.1f} km)")
     print(f"  reports: {result['reports']} markdown files ({result['report_files']} files copied)")
     print(f"  map data: {result['map_bytes'] / 1e6:.1f} MB")
+    print(f"  speed page: {result['speed_rides']} rides ({result['speed_bytes'] / 1e3:.0f} KB)")
     print("Generated site is gitignored; serve it locally or deploy via the GitHub Pages workflow.")
     return 0
 
@@ -644,9 +646,19 @@ def _cmd_video(args: argparse.Namespace) -> int:
         poster_height=args.poster_height,
         poster_orientation=args.poster_orientation,
         poster_only=args.poster_only,
+        speed_poster_path=args.speed_poster,
+        speed_poster_only=args.speed_poster_only,
+        stop_label_min_s=args.stop_label_min_s,
+        stop_min_crossings=args.stop_min_crossings,
+        stop_label_limit=args.stop_label_limit,
+        stop_max_wait_s=args.stop_max_wait_s,
         progress_callback=lambda message: print(message, file=sys.stderr),
     )
-    if result.get("poster_only"):
+    if result.get("speed_poster_only"):
+        print(
+            f"Speed poster ({result['label']}, {result['start_date']} to {result['end_date']}):"
+        )
+    elif result.get("poster_only"):
         print(
             f"Heatmap posters ({result['label']}, {result['start_date']} to {result['end_date']}):"
         )
@@ -665,6 +677,17 @@ def _cmd_video(args: argparse.Namespace) -> int:
         print(
             f"  poster ({poster['orientation']}): {poster['path']} "
             f"({poster['width']}x{poster['height']}, zoom {poster['zoom']})"
+        )
+    for poster in result.get("speed_posters", []):
+        print(
+            f"  speed poster ({poster['orientation']}): {poster['path']} "
+            f"({poster['width']}x{poster['height']}, zoom {poster['zoom']}, "
+            f"{poster['stop_labels']}/{result['stop_clusters']} Stopp-Labels)"
+        )
+    if result.get("stop_report"):
+        print(
+            f"  traffic-stop report: {result['stop_report']} "
+            f"({result['stop_clusters']} Stopp-Gruppen, {result['stop_episodes']} Wartezeiten)"
         )
     return 0
 
@@ -1041,7 +1064,31 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--poster-only", action="store_true",
-        help="Render only the high-resolution poster; skip video frames and ffmpeg.",
+        help="Render only the high-resolution posters; skip video frames and ffmpeg.",
+    )
+    p.add_argument(
+        "--speed-poster",
+        help="Speed poster path (default: reports/video/<year-or-range>-leipzig-speed-poster[-portrait].jpg).",
+    )
+    p.add_argument(
+        "--speed-poster-only", action="store_true",
+        help="Render only the average-speed poster and traffic-stop report; skip video and heat posters.",
+    )
+    p.add_argument(
+        "--stop-label-min-s", type=float, default=20.0,
+        help="Average wait threshold in seconds for labelled stops (default: 20).",
+    )
+    p.add_argument(
+        "--stop-min-crossings", type=int, default=3,
+        help="Minimum stop crossings for labelled stops (default: 3).",
+    )
+    p.add_argument(
+        "--stop-label-limit", type=int, default=35,
+        help="Maximum number of wait-time labels per speed poster (default: 35).",
+    )
+    p.add_argument(
+        "--stop-max-wait-s", type=float, default=180.0,
+        help="Maximum single waiting episode in seconds counted as a traffic stop (default: 180).",
     )
     p.set_defaults(func=_cmd_video)
 

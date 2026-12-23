@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .bike_estimation import effective_bike_map
 from .bikes import load_bikes
 from .model import load_activities, local_start
 from .reconcile import markdown_table
@@ -51,15 +52,24 @@ def compute_stats(root: str | Path, year: int = 2026) -> dict:
         lambda: {"rides": 0, "distance_km": 0.0}
     )
     unknown: list[dict] = []
+    estimated: list[dict] = []
     warnings: list[str] = []
     all_distance_km = 0.0
     all_moving_time_s = 0
+    effective = effective_bike_map(root, year)
 
     for activity in activities:
         start = local_start(activity)
         metrics = activity.get("metrics") or {}
         route = activity.get("route") or {}
-        bike = activity.get("bike") or "unknown"
+        original_bike = activity.get("bike") or "unknown"
+        resolved_assignment = effective.get(str(activity.get("id"))) or {}
+        bike = str(resolved_assignment.get("bike") or original_bike)
+        bike_source = str(
+            resolved_assignment.get("bike_source")
+            or activity.get("bike_source")
+            or ""
+        )
         distance = float(metrics.get("distance_km") or 0.0)
         moving = int(metrics.get("moving_time_s") or 0)
         elapsed = int(metrics.get("elapsed_time_s") or 0)
@@ -68,9 +78,22 @@ def compute_stats(root: str | Path, year: int = 2026) -> dict:
         all_distance_km += distance
         all_moving_time_s += moving
         resolved = bike in config.bikes
-        if not resolved and bike != "unknown":
+        is_estimated = bool(resolved_assignment.get("estimated"))
+        if original_bike not in {"unknown", *config.bikes}:
             warnings.append(
-                f"{activity.get('id')}: bike {bike!r} is not registered; excluded from per-bike totals"
+                f"{activity.get('id')}: bike {original_bike!r} is not registered; "
+                "effective assignment used for statistics"
+            )
+        if is_estimated:
+            estimated.append(
+                {
+                    "id": activity.get("id"),
+                    "date": start.date().isoformat(),
+                    "distance_km": distance,
+                    "curated_bike": original_bike,
+                    "bike": bike,
+                    "bike_source": bike_source,
+                }
             )
         rows.append(
             {
@@ -85,7 +108,11 @@ def compute_stats(root: str | Path, year: int = 2026) -> dict:
                 "local_month": start.strftime("%Y-%m"),
                 "bike": bike,
                 "bike_name": config.bike_name(bike) if resolved else "",
-                "bike_source": activity.get("bike_source") or "",
+                "bike_source": bike_source,
+                "curated_bike": original_bike,
+                "curated_bike_source": activity.get("bike_source") or "",
+                "bike_estimated": is_estimated,
+                "bike_estimate_method": resolved_assignment.get("estimate_method") or "",
                 "distance_km": round(distance, 3),
                 "moving_time_s": moving,
                 "elapsed_time_s": elapsed,
@@ -114,7 +141,7 @@ def compute_stats(root: str | Path, year: int = 2026) -> dict:
                     "id": activity.get("id"),
                     "date": start.date().isoformat(),
                     "distance_km": distance,
-                    "reason": f"bike={bike!r}",
+                    "reason": f"bike={original_bike!r}",
                 }
             )
             continue
@@ -135,11 +162,18 @@ def compute_stats(root: str | Path, year: int = 2026) -> dict:
         "distance_km": sum(b["distance_km"] for b in per_bike.values()),
         "moving_time_s": sum(b["moving_time_s"] for b in per_bike.values()),
         "unknown_rides": len(unknown),
+        "estimated_rides": len(estimated),
+        "estimated_distance_km": sum(item["distance_km"] for item in estimated),
         "all_activities": len(activities),
         "all_distance_km": all_distance_km,
         "all_moving_time_s": all_moving_time_s,
-        "unknown_distance_km": all_distance_km - sum(
-            b["distance_km"] for b in per_bike.values()
+        "unknown_distance_km": max(
+            0.0,
+            round(
+                all_distance_km
+                - sum(b["distance_km"] for b in per_bike.values()),
+                3,
+            ),
         ),
     }
     totals["avg_speed_kmh"] = _speed(totals["distance_km"], totals["moving_time_s"])
@@ -153,6 +187,7 @@ def compute_stats(root: str | Path, year: int = 2026) -> dict:
         "per_quality": dict(sorted(per_quality.items())),
         "totals": totals,
         "unknown": unknown,
+        "estimated": estimated,
         "warnings": warnings,
         "bike_config": config,
     }
@@ -179,26 +214,30 @@ def render_markdown(result: dict) -> str:
         f"Generated: {now}",
         "",
         "Average speed is distance divided by moving time across the group (not a mean of "
-        "per-ride averages). Rides with an unresolved bike are excluded from per-bike and "
-        "resolved totals below and listed separately; the all-activity overview includes "
-        "them.",
+        "per-ride averages). Previously unknown bike assignments are included using "
+        "estimates: unknown Strava rides default to Strava's reported default gear unless "
+        "the Rose-vs-city classifier is strongly confident about a city bike; unknown "
+        "Google Timeline rides use the classifier estimate. Curated activity YAML bike "
+        "fields remain unchanged, and estimates are marked with `estimate:` sources.",
         "",
         "## All activities",
         "",
         f"- Activities: **{totals['all_activities']}** "
-        f"({totals['unknown_rides']} without a resolved bike, "
+        f"({totals['unknown_rides']} still without a bike, "
         f"{totals['unknown_distance_km']:.1f} km)",
+        f"- Estimated bike assignments: **{totals['estimated_rides']}** "
+        f"({_km(totals['estimated_distance_km'])} km)",
         f"- Distance: **{_km(totals['all_distance_km'])} km**",
         f"- Moving time: **{_duration(totals['all_moving_time_s'])}**",
         f"- Average speed: **{_num(totals['all_avg_speed_kmh'])} km/h**",
         "",
-        "## Totals (resolved bikes)",
+        "## Totals (including estimated bikes)",
         "",
         f"- Rides: **{totals['rides']}**",
         f"- Distance: **{_km(totals['distance_km'])} km**",
         f"- Moving time: **{_duration(totals['moving_time_s'])}**",
         f"- Average speed: **{_num(totals['avg_speed_kmh'])} km/h**",
-        f"- Unresolved-bike rides excluded: **{totals['unknown_rides']}** "
+        f"- Still unresolved-bike rides: **{totals['unknown_rides']}** "
         f"(of {totals['all_activities']} activities in {year})",
         "",
         "## Per bike",
@@ -285,6 +324,20 @@ def render_markdown(result: dict) -> str:
         )
     )
 
+    lines += ["", "## Estimated bike assignments", ""]
+    by_method: dict[tuple[str, str], dict] = defaultdict(
+        lambda: {"rides": 0, "distance_km": 0.0}
+    )
+    for item in result.get("estimated", []):
+        key = (item["bike"], item["bike_source"])
+        by_method[key]["rides"] += 1
+        by_method[key]["distance_km"] += item["distance_km"]
+    rows = [
+        [config.bike_name(bike), source, str(bucket["rides"]), _km(bucket["distance_km"])]
+        for (bike, source), bucket in sorted(by_method.items())
+    ]
+    lines.append(markdown_table(["Bike", "Estimate source", "Rides", "km"], rows))
+
     lines += ["", "## Unresolved bikes", ""]
     rows = [
         [item["date"], item["id"], _km(item["distance_km"]), item["reason"]]
@@ -312,6 +365,10 @@ CSV_COLUMNS = [
     "bike",
     "bike_name",
     "bike_source",
+    "curated_bike",
+    "curated_bike_source",
+    "bike_estimated",
+    "bike_estimate_method",
     "distance_km",
     "moving_time_s",
     "elapsed_time_s",

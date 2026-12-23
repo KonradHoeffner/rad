@@ -76,10 +76,11 @@ bikes:
     maintenance:
       last_waxed: 2026-11-07
 
-# Strava's default bike was not known without the archive; set this once the
-# real gear labels have been reviewed. It is informational only and does not
-# assign rides: rules and aliases do that.
-default_bike: null
+# Strava's reported default gear (the bike selected when a ride is uploaded).
+# It is used for statistics estimates of unlabeled Strava rides unless the
+# classifier is strongly confident about a city bike. Curated activity files
+# are not modified; rules and aliases still assign explicit labels first.
+default_bike: rose
 
 # First-match rules, ordered from specific to general.
 rules:

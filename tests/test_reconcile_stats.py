@@ -140,24 +140,33 @@ class ReconcileStatsTests(unittest.TestCase):
             self.assertEqual(validate(repo, year=2026), [])
 
             stats = compute_stats(repo, 2026)
-            self.assertEqual(stats["totals"]["rides"], 2)
-            self.assertEqual(stats["totals"]["unknown_rides"], 1)
+            self.assertEqual(stats["totals"]["rides"], 3)
+            self.assertEqual(stats["totals"]["unknown_rides"], 0)
+            self.assertEqual(stats["totals"]["estimated_rides"], 1)
             self.assertEqual(stats["per_bike"]["road"]["rides"], 1)
-            self.assertEqual(stats["per_bike"]["city"]["rides"], 1)
+            self.assertEqual(stats["per_bike"]["city"]["rides"], 2)
             city_km = stats["per_bike"]["city"]["distance_km"]
             self.assertGreater(city_km, 1.3)
-            self.assertLess(city_km, 1.5)
-            expected_speed = (30.0 + city_km) / (1 + 1200 / 3600)
+            total_km = sum(bucket["distance_km"] for bucket in stats["per_bike"].values())
+            total_moving = sum(
+                bucket["moving_time_s"] for bucket in stats["per_bike"].values()
+            )
+            expected_speed = total_km / (total_moving / 3600)
             self.assertAlmostEqual(stats["totals"]["avg_speed_kmh"], expected_speed, places=6)
 
             out = write_stats(repo, 2026)
             report = Path(out["report_path"]).read_text(encoding="utf-8")
             self.assertIn("City bike", report)
+            self.assertIn("Estimated bike assignments", report)
             self.assertIn("Unresolved bikes", report)
             with open(out["csv_path"], encoding="utf-8") as fh:
                 rows = list(csv.DictReader(fh))
             self.assertEqual(len(rows), 3)
             self.assertEqual({row["source"] for row in rows}, {"strava", "timeline"})
+            estimated_rows = [row for row in rows if row["bike_estimated"] == "True"]
+            self.assertEqual(len(estimated_rows), 1)
+            self.assertEqual(estimated_rows[0]["bike"], "city")
+            self.assertEqual(estimated_rows[0]["curated_bike"], "unknown")
 
     def test_timeline_first_then_strava_can_archive_superseded_rides(self):
         with tempfile.TemporaryDirectory() as tmp:

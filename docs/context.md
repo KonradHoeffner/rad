@@ -28,10 +28,11 @@ change.
   `[Abeneick]`/`abeneick` supporting city-bike interpretation. The 41 BBF
   Vaasa rides remain provisional outage-rule assignments (not manually
   verified).
-- **Combined:** 1,255 rides, 13,094.2 km (generated poster locally in
-  `reports/video/`, gitignored). Current archive totals are
-  `13.094 km · 1.255 Fahrten`; render both landscape and portrait posters
-  with the current code after label/geometry changes.
+- **Combined:** 1,255 rides, 13,094.2 km (generated heat posters + average-speed
+  posters and `2025-2026-traffic-stops.csv` locally in `reports/video/`,
+  gitignored). Current archive totals are `13.094 km · 1.255 Fahrten`; render
+  both landscape and portrait heat and speed posters with the current code
+  after label/geometry changes.
 - **Strava integration (2026-12-22):** imported 190 cycling rides from the
   Bulk GPX Export Chromium extension zip
   (`imports/strava_gpx_2026-12-22.zip`; 200 activities including 10
@@ -131,7 +132,17 @@ change.
   export is added later, it should enter as recorded GPX and be reconciled
   with the same duplicate rules.
 - **Bike assignment policy:** manual > rules > Strava gear alias > `unknown`.
-  Never auto-assign from unreliable intervals.icu gear intervals.
+  Never auto-assign from unreliable intervals.icu gear intervals. Statistics,
+  the site dashboard, overview plots and the speed page additionally fill
+  unknown bikes without changing activity YAML: unlabeled Strava rides use
+  `default_bike: rose` (reported Strava default gear) unless the classifier
+  gives a city bike probability ≥ 0.9; Timeline rides use the classifier's
+  estimate. Estimated assignments are marked `estimate:` and summarized as such.
+  Same-day rides linked by route endpoint proximity (≤ 500 m or both at home,
+  gap ≤ 6 h) are additionally validated against detected full Cospudener laps:
+  a chain with unambiguous curated/lap bike evidence propagates that bike to
+  uncertain estimates (`estimate:lap_chain_validation`) without overwriting
+  curated/rule assignments.
 
 ## Timeline Edits enrichment and gap repair
 
@@ -196,11 +207,43 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   `13.094 km · 1.255 Fahrten`; poster top-right has no end-date stamp.
   `--poster-only` skips the video; `--poster-width/--poster-height` override
   size for one orientation and `--poster` overrides path
-  (`.jpg`/`.png`/`.webp`). Re-render both posters locally and inspect layout
-  after changes; old local A0/A1/A2 preview files should not be kept.
+  (`.jpg`/`.png`/`.webp`). Re-render both heat posters locally and inspect
+  layout after changes; old local A0/A1/A2 preview files should not be kept.
+- Average-speed poster counterpart (same orientations, dimensions and
+  viewport): `reports/video/<year-or-range>-leipzig-speed-poster.jpg` and
+  `...-portrait.jpg`, plus `reports/video/<year-or-range>-traffic-stops.csv`.
+  `speed_samples_from_points` resamples continuous GPX edges at 10 m using
+  timestamps, skipping stationary edges (≤2 km/h, counted as stops), speeds
+  outside 2–80 km/h and gaps >900 s; activities without usable timestamps fall
+  back to metrics average speed. Distance/time grids are stamped at poster
+  resolution; stop episode durations are added to time at their location, so
+  average speed = distance / (moving time + detected wait time), colored
+  0 km/h red/orange through yellow/green/cyan to ≥30 km/h white. Strava
+  auto-pause caveat: moving_time excludes paused waits, but GPX timestamps
+  still span them; `detect_stop_episodes` treats interior low-speed episodes
+  (≤2 km/h, 10–180 s, adjacent episodes within 60 s/50 m merged and dropped if
+  >`stop_max_wait_s`), so auto-pause/time gaps up to 180 s count as wait time
+  and longer pauses (>180 s, e.g. errands) are ignored. Stops within the home
+  geofence from `commute.yaml` +50 m are excluded. Episodes are clustered
+  greedily within 25 m (`cluster_stop_episodes`); recurrent clusters with ≥3
+  crossings and average wait ≥20 s are marked, and up to 35 non-overlapping
+  pill labels `Ø N s · N×` are placed per poster (red outline at ≥2× threshold,
+  amber otherwise). CLI flags: `--speed-poster`, `--speed-poster-only`,
+  `--stop-label-min-s` (20), `--stop-min-crossings` (3), `--stop-label-limit`
+  (35), `--stop-max-wait-s` (180). Default `./rad video` renders heat video,
+  heat posters and speed posters; `--speed-poster-only` skips video and heat
+  posters. CSV contains all clusters with ≥2 crossings (`lat, lon, crossings,
+  unique_activities, avg_wait_s, median_wait_s, max_wait_s, total_wait_s,
+  above_threshold`). Real archive data: 1,254 speed-sampled rides, ~1.3M
+  samples, 1,913 daytime stop episodes after filtering, 775 clusters, 249
+  clusters with ≥2 crossings, 133 above the 20 s / 3-crossing label threshold.
+  Top clusters (excluding home): 51.2997, 12.39915 (77 crossings / 66
+  activities, Ø 78.9 s), 51.33337, 12.37460 (48 / 8, Ø 83.2 s), 51.30095,
+  12.35941 (39 / 32, Ø 78.9 s). Preview `/tmp/opencode/speed-preview2.jpg`
+  inspected: legend,German text, stop pills and map colors look good.
 - **Generated media (gitignored):** `reports/video/*` (MP4/WebM videos,
-  poster JPEG/PNG/WebP) is reproducible with `./rad video` and intentionally
-  not tracked in Git or pushed. Local copies may exist from previews but are
+  heat/speed poster JPEG/PNG/WebP, traffic-stop CSV) is reproducible with
+  `./rad video` and intentionally not tracked in Git or pushed. Local copies may exist from previews but are
   disposable; re-render with `--poster-only` or a video run as needed. On a
   fresh PC, tiles re-download under `work/tiles/esri-satellite/` unless the
   cache was copied locally. Local `2025-2026-leipzig-heatmap-1080p.mp4` is an
@@ -208,10 +251,9 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
 
 ## Probabilistic bike attribution
 
-- `./rad bike-model --year 2026` (run with `.venv/bin/python`; scikit-learn is
-  optional and only required for this command/plots) writes
-  `reports/bike-model/2026.md` and `2026.csv` without changing activity YAML
-  bike fields. `./rad plots` writes
+- `./rad bike-model --year 2026` (pure-Python logistic IRLS; runs without
+  scikit-learn/numpy) writes `reports/bike-model/2026.md` and `2026.csv`
+  without changing activity YAML bike fields. `./rad plots` writes
   `weekday_km_by_bike_probabilistic.png` (expected fractional km per exact
   bike) and `weekday_km_by_bike_very_sure.png` (very-sure Rose / city bike
   versus unknown) alongside the existing hard-assignment chart.
@@ -239,22 +281,34 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
 ## Static site / GitHub Pages
 
 - `./rad site` (default output `site/`, gitignored) builds a reproducible static
-  site: overview/years, active-bike dashboard (total km, chain km since last
-  waxing and chain replacement, last waxing date from `bikes.yaml`
-  `maintenance` fields sourced from the bike spreadsheet's "Protokoll" tab),
-  interactive `map.html` + `data/map-data.json`, Markdown report viewer
+  site: overview/years, active-bike dashboard (total km including estimated
+  bike assignments, chain km since last waxing and chain replacement, last
+  waxing date from `bikes.yaml` `maintenance` fields sourced from the bike
+  spreadsheet's "Protokoll" tab), interactive `map.html` +
+  `data/map-data.json`, speed histogram and gearing coverage page (`speed.html`:
+  Nexus 8 16T/18T with confirmed 38T city chainrings, BBF Vaasa Nexus 3 with
+  assumed 18T cog, GRX 820 40T with 10–45/11–30/11–34, assumed wheel
+  circumferences, comfortable cadence 80–90 rpm, direct 1:1 gear highlighted,
+  covered/between-gears/outside shares; histogram y-axis is moving time in
+  hours per 1 km/h bin while coverage tables count rides; very slow raw rides
+  (< 5 km/h) use pure GPX riding time from 3–80 km/h edges when the filtered
+  track covers ≥ 75 % of reported distance; interactive Leaflet map of the
+  segment and detected laps with ride selector, playback, live speed/gear/80–90
+  rpm comfort (geometry in tracked `data/cospudener-segment.json`, sidecar
+  `site/data/speed-map.json`); repeated below for
+  full Cospudener See laps extracted from GPX between consecutive closest
+  passages of the Strava segment `Cossi gegen Uhrzeiger proper` (13701058)
+  start/end at the Buszubringer (9.5–12 km counterclockwise loops, lap average
+  ≥ 20 km/h, warm-up/cool-down excluded; activity-GPX timing rather than direct
+  Strava segment effort), Markdown report viewer
   (`report.html` loading `reports/**/*.md` with marked from CDN and rewriting
   relative report images), and copied report assets/gallery.
 - `.github/workflows/pages.yml` builds and deploys `site/` as a Pages artifact
   on pushes to `master` or manual dispatch. No generated site output is in Git.
-- **Not enabled.** GitHub Pages sites are public even from a private repo
-  (private-repo Pages needs GitHub Pro or higher; access-controlled Pages needs
-  GitHub Enterprise Cloud org). Publishing the full site exposes ride geometry
-  near home/work. The workflow is tracked, but repository Pages is disabled
-  (`has_pages=false`; recent workflow runs fail at `configure-pages`) and
-  `https://konradhoeffner.github.io/rad/` returns 404. Decide whether public
-  exposure is acceptable before enabling Pages; alternatives are local/LAN/
-  Tailscale serving or an authenticated host (e.g. Cloudflare Access).
+- **Enabled and live** at https://konradhoeffner.github.io/rad/ after the
+  repository was made public and Pages enabled (workflow runs succeeded through
+  commute report embedding). The site exposes ride geometry near home/work;
+  keep `imports/` and `work/` ignored and use local serving if privacy is needed.
 
 ## Research paper
 
@@ -334,8 +388,8 @@ result.
       soft-attribution results are documented but remain exploratory.
 - [ ] Regenerate gitignored `reports/video/` outputs locally when needed; do
       not add them to Git.
-- [ ] Decide on public GitHub Pages exposure vs private hosting; site builder +
-      workflow are ready but Pages is not enabled and nothing was pushed.
+- [x] Public GitHub Pages enabled at https://konradhoeffner.github.io/rad/
+      (repository made public); keep raw exports/scratch ignored.
 
 ## Repository hygiene
 
