@@ -1,0 +1,102 @@
+date,weekday,start_time,end_time,duration_min,moving_min,n_rides,category,school_visited,ride_ids,names,sources,route_qualities,recorded,actual_km,baseline_km,extra_km,extra_pct,extra_min,avg_speed_kmh,baseline_via
+2025-03-10,Mon,07:07,08:49,101.7,87.5,1,imise_via_school,true,2025-03-10T0707-timeline-8864ee84be,,timeline,map_matched,false,25.715,9.313,16.402,176.1,55.8,17.62,home > school > imise
+2025-03-11,Tue,07:45,08:27,41.4,41.4,1,imise_direct,false,2025-03-11T0745-timeline-a4a541c332,,timeline,map_matched,false,14.782,3.004,11.778,392.1,33.0,21.44,home > imise
+2025-03-12,Wed,07:39,08:31,51.9,51.9,1,imise_direct,false,2025-03-12T0739-timeline-4f5ca6e4e7,,timeline,map_matched,false,15.052,3.004,12.048,401.1,41.6,17.4,home > imise
+2025-03-17,Mon,07:11,08:29,78.2,54.2,1,school_loop,true,2025-03-17T0711-timeline-89c62dea44,,timeline,map_matched,false,12.294,9.046,3.248,35.9,14.3,13.61,home > school > home
+2025-03-21,Fri,07:24,08:24,60.4,60.4,1,imise_direct,false,2025-03-21T0724-timeline-0e98caae2c,,timeline,map_matched,false,14.087,3.004,11.083,368.9,47.5,13.99,home > imise
+2025-03-26,Wed,07:11,09:45,153.7,143.7,1,imise_via_school,true,2025-03-26T0711-timeline-c21fef0d7f,,timeline,map_matched,false,15.194,9.313,5.881,63.1,55.6,6.35,home > school > imise
+2025-03-27,Thu,07:12,08:10,58.1,56.1,1,school_loop,true,2025-03-27T0712-timeline-645e6d2eff,,timeline,map_matched,false,10.064,9.046,1.018,11.3,5.7,10.77,home > school > home
+2025-04-09,Wed,07:09,08:29,79.6,65.5,1,imise_via_school,true,2025-04-09T0709-timeline-d2d16cd4ec,,timeline,map_matched,false,15.736,9.313,6.423,69.0,26.7,14.41,home > school > imise
+2025-04-15,Tue,07:15,08:29,74.7,70.7,1,school_loop,true,2025-04-15T0715-timeline-82b3b08c36,,timeline,map_matched,false,15.812,9.046,6.766,74.8,30.2,13.42,home > school > home
+2025-04-29,Tue,07:20,08:27,66.6,61.2,1,imise_via_school,true,2025-04-29T0720-timeline-2d7fbcb9c7,,timeline,map_matched,false,13.927,9.313,4.614,49.5,20.3,13.66,home > school > imise
+2025-05-08,Thu,07:32,08:47,74.5,74.5,1,imise_via_school,true,2025-05-08T0732-timeline-9b0d3cb632,,timeline,map_matched,false,14.852,9.313,5.539,59.5,27.8,11.97,home > school > imise
+2025-05-21,Wed,07:23,08:25,62.8,59.8,1,imise_direct,false,2025-05-21T0723-timeline-3c69e78234,,timeline,map_matched,false,15.364,3.004,12.36,411.5,48.1,15.42,home > imise
+2025-05-27,Tue,07:14,08:16,61.1,61.1,1,imise_direct,false,2025-05-27T0714-timeline-b328e2c509,,timeline,map_matched,false,14.718,3.004,11.714,389.9,48.7,14.44,home > imise
+2025-07-16,Wed,07:52,08:03,11.4,11.4,1,imise_direct,false,2025-07-16T0752-timeline-a784735293,,timeline,map_matched,false,2.841,3.004,-0.163,-5.4,-0.7,14.95,home > imise
+2025-08-13,Wed,07:28,08:36,67.5,67.5,1,imise_via_school,true,2025-08-13T0728-timeline-99a05a5467,,timeline,map_matched,false,19.638,9.313,10.325,110.9,35.5,17.46,home > school > imise
+2025-08-14,Thu,07:33,08:33,59.9,55.9,1,imise_via_school,true,2025-08-14T0733-timeline-0a464b50ed,,timeline,map_matched,false,14.421,9.313,5.108,54.8,19.8,15.48,home > school > imise
+2025-08-19,Tue,07:25,08:29,64.0,64.0,1,imise_direct,false,2025-08-19T0725-timeline-147afbea1a,,timeline,map_matched,false,16.038,3.004,13.034,433.9,52.0,15.04,home > imise
+2025-08-20,Wed,07:30,08:42,71.4,71.4,1,imise_via_school,true,2025-08-20T0730-timeline-d47ea95efd,,timeline,map_matched,false,14.49,9.313,5.177,55.6,25.5,12.17,home > school > imise
+2025-08-25,Mon,07:33,08:37,63.9,63.9,1,imise_via_school,true,2025-08-25T0733-timeline-0c4b3f2fcc,,timeline,map_matched,false,16.218,9.313,6.905,74.1,27.2,15.23,home > school > imise
+2025-08-27,Wed,07:33,08:29,55.8,55.8,1,imise_via_school,true,2025-08-27T0733-timeline-6c93d78864,,timeline,map_matched,false,14.2,9.313,4.887,52.5,19.2,15.26,home > school > imise
+2025-08-28,Thu,07:32,09:40,128.5,77.9,1,school_loop,true,2025-08-28T0732-timeline-b083b0043b,,timeline,map_matched,false,17.164,9.046,8.118,89.7,36.8,13.22,home > school > home
+2025-09-03,Wed,07:35,08:38,63.8,59.8,1,imise_via_school,true,2025-09-03T0735-timeline-2724800fa3,,timeline,map_matched,false,13.078,9.313,3.765,40.4,17.2,13.12,home > school > imise
+2025-09-17,Wed,08:59,09:11,12.1,12.1,1,imise_direct,false,2025-09-17T0859-timeline-9f9d621a54,,timeline,map_matched,false,3.004,3.004,0.0,0.0,0.0,14.85,home > imise
+2025-09-18,Thu,07:33,08:31,57.4,57.4,1,imise_via_school,true,2025-09-18T0733-timeline-29ff9c3ee2,,timeline,map_matched,false,16.348,9.313,7.035,75.5,24.7,17.1,home > school > imise
+2025-10-20,Mon,07:38,08:39,61.0,59.0,1,imise_via_school,true,2025-10-20T0738-timeline-62b895a1ea,,timeline,map_matched,false,15.088,9.313,5.775,62.0,22.6,15.35,home > school > imise
+2025-10-29,Wed,07:32,08:35,62.9,62.9,1,imise_via_school,true,2025-10-29T0732-timeline-b4203bebfa,,timeline,map_matched,false,15.444,9.313,6.131,65.8,25.0,14.74,home > school > imise
+2025-11-04,Tue,07:34,07:47,12.1,12.1,1,imise_direct,false,2025-11-04T0734-timeline-684a7a2ff3,,timeline,map_matched,false,2.883,3.004,-0.121,-4.0,-0.5,14.26,home > imise
+2025-11-05,Wed,08:15,08:27,11.6,11.6,1,imise_direct,false,2025-11-05T0815-timeline-10ea33fab8,,timeline,map_matched,false,2.87,3.004,-0.134,-4.5,-0.5,14.89,home > imise
+2025-11-10,Mon,07:35,08:33,58.5,58.5,1,imise_via_school,true,2025-11-10T0735-timeline-840e43cd16,,timeline,map_matched,false,14.037,9.313,4.724,50.7,19.7,14.39,home > school > imise
+2025-11-24,Mon,08:56,09:06,10.1,10.1,1,imise_direct,false,2025-11-24T0856-timeline-aa296e4baf,,timeline,map_matched,false,3.118,3.004,0.114,3.8,0.4,18.58,home > imise
+2025-11-27,Thu,08:28,08:40,11.7,11.7,1,imise_direct,false,2025-11-27T0828-timeline-c6837c8520,,timeline,map_matched,false,2.737,3.004,-0.267,-8.9,-1.1,14.0,home > imise
+2025-12-18,Thu,07:26,09:18,111.7,86.6,1,imise_via_school,true,2025-12-18T0726-timeline-108e616b61,,timeline,map_matched,false,16.092,9.313,6.779,72.8,36.5,11.14,home > school > imise
+2026-01-14,Wed,07:28,08:16,47.7,47.7,1,imise_via_school,true,2026-01-14T0728-timeline-d61a161b93,,timeline,map_matched,false,9.654,9.313,0.341,3.7,1.7,12.14,home > school > imise
+2026-01-15,Thu,07:24,08:37,72.7,72.7,1,imise_via_school,true,2026-01-15T0724-timeline-49445eb2ba,,timeline,map_matched,false,13.669,9.313,4.356,46.8,23.2,11.28,home > school > imise
+2026-01-19,Mon,07:36,08:36,60.0,60.0,1,imise_via_school,true,2026-01-19T0736-timeline-d32ff94a76,,timeline,map_matched,false,14.484,9.313,5.171,55.5,21.4,14.49,home > school > imise
+2026-01-20,Tue,07:35,08:35,60.1,56.3,1,imise_via_school,true,2026-01-20T0735-timeline-286a068160,,timeline,map_matched,false,16.003,9.313,6.69,71.8,23.5,17.05,home > school > imise
+2026-01-21,Wed,07:40,09:23,102.5,63.5,1,imise_direct,false,2026-01-21T0740-timeline-36d6c639a7,,timeline,map_matched,false,22.526,3.004,19.522,649.9,55.0,21.28,home > imise
+2026-02-16,Mon,08:34,09:07,33.0,21.6,1,imise_direct,false,2026-02-16T0834-timeline-8892bb05e9,,timeline,map_matched,false,4.035,3.004,1.031,34.3,5.5,11.23,home > imise
+2026-02-21,Sat,06:12,06:24,12.6,12.6,1,imise_direct,false,2026-02-21T0612-timeline-edd91c4540,,timeline,map_matched,false,3.168,3.004,0.164,5.5,0.7,15.13,home > imise
+2026-03-02,Mon,07:31,08:42,71.5,58.0,1,school_loop,true,2026-03-02T0731-timeline-882759d9eb,,timeline,map_matched,false,14.791,9.046,5.745,63.5,22.5,15.29,home > school > home
+2026-03-11,Wed,07:32,08:56,83.9,57.9,1,imise_via_school,true,2026-03-11T0732-timeline-df0fb731d1,,timeline,map_matched,false,17.354,9.313,8.041,86.3,26.8,17.99,home > school > imise
+2026-03-13,Fri,07:29,08:21,52.8,52.8,1,imise_direct,false,2026-03-13T0729-timeline-2e0c938d9e,,timeline,map_matched,false,16.108,3.004,13.104,436.2,42.9,18.32,home > imise
+2026-03-20,Fri,08:20,08:33,13.2,13.2,1,imise_direct,false,2026-03-20T0820-timeline-604b27d2b4,,timeline,map_matched,false,2.893,3.004,-0.111,-3.7,-0.5,13.12,home > imise
+2026-03-25,Wed,08:46,08:57,11.0,11.0,1,imise_direct,false,2026-03-25T0846-timeline-7f3f186127,,timeline,map_matched,false,3.329,3.004,0.325,10.8,1.1,18.16,home > imise
+2026-03-26,Thu,07:39,08:29,49.9,49.9,1,imise_direct,false,2026-03-26T0739-timeline-2bf1fb4c36,,timeline,map_matched,false,14.902,3.004,11.898,396.1,39.8,17.92,home > imise
+2026-04-01,Wed,08:49,09:04,14.6,14.6,1,imise_direct,false,2026-04-01T0849-timeline-acdf416bfc,,timeline,map_matched,false,3.303,3.004,0.299,10.0,1.3,13.61,home > imise
+2026-04-15,Wed,07:33,08:32,59.5,59.5,1,imise_via_school,true,2026-04-15T0733-timeline-59657de1d7,,timeline,map_matched,false,14.073,9.313,4.76,51.1,20.1,14.19,home > school > imise
+2026-05-04,Mon,07:20,08:37,76.8,67.3,1,school_loop,true,2026-05-04T0720-timeline-7e514d9833,,timeline,map_matched,false,17.569,9.046,8.523,94.2,32.6,15.67,home > school > home
+2026-05-05,Tue,07:38,08:22,43.7,43.7,1,school_loop,true,2026-05-05T0738-timeline-18fb6d03ef,,timeline,map_matched,false,9.506,9.046,0.46,5.1,2.1,13.05,home > school > home
+2026-05-11,Mon,07:21,10:09,167.8,127.8,1,school_loop,true,2026-05-11T0721-timeline-de9a2afc76,,timeline,map_matched,false,43.532,9.046,34.486,381.2,101.3,20.43,home > school > home
+2026-05-20,Wed,07:33,08:41,67.7,66.3,1,imise_via_school,true,2026-05-20T0733-timeline-11b76ec75b,,timeline,map_matched,false,13.538,9.313,4.225,45.4,20.7,12.25,home > school > imise
+2026-05-27,Wed,08:56,09:08,11.2,11.2,1,imise_direct,false,2026-05-27T0856-timeline-168f3378b9,,timeline,map_matched,false,2.773,3.004,-0.231,-7.7,-0.9,14.88,home > imise
+2026-06-03,Wed,07:32,08:30,58.0,58.0,1,imise_via_school,true,2026-06-03T0732-timeline-1e9b18c081,,timeline,map_matched,false,12.939,9.313,3.626,38.9,16.3,13.39,home > school > imise
+2026-06-17,Wed,07:21,08:16,54.8,48.9,1,imise_direct,false,2026-06-17T0721-timeline-8a0c127a35,,timeline,map_matched,false,14.535,3.004,11.531,383.9,38.8,17.85,home > imise
+2026-06-24,Wed,07:21,08:26,65.3,58.8,1,school_loop,true,2026-06-24T0721-timeline-0c3bc85b89,,timeline,map_matched,false,17.06,9.046,8.014,88.6,27.6,17.41,home > school > home
+2026-06-26,Fri,07:24,08:12,48.3,43.9,1,imise_direct,false,2026-06-26T0724-timeline-1e97cd214b,,timeline,map_matched,false,15.03,3.004,12.026,400.3,35.1,20.56,home > imise
+2026-08-19,Wed,07:44,08:35,50.9,50.9,1,imise_direct,false,2026-08-19T0744-timeline-965528c242,,timeline,map_matched,false,15.185,3.004,12.181,405.5,40.8,17.89,home > imise
+2026-08-21,Fri,07:34,08:51,76.5,44.9,1,school_loop,true,2026-08-21T0734-timeline-898ea01574,,timeline,map_matched,false,10.305,9.046,1.259,13.9,5.5,13.79,home > school > home
+2026-08-24,Mon,07:30,12:22,292.9,158.8,2,school_loop,true,2026-08-24T0737-strava-19873704648;2026-08-24T0811-strava-19875705989,Adrian Schule hib | Schule Homeoffice,strava,recorded,true,17.267,9.046,8.221,90.9,75.6,6.52,home > school > home
+2026-08-27,Thu,07:39,09:30,111.0,90.4,2,school_loop,true,2026-08-27T0739-strava-19918110819;2026-08-27T0810-strava-19918739038,Schule | Donnerstag morgen,strava,recorded,true,32.42,9.046,23.374,258.4,65.2,21.51,home > school > home
+2026-09-02,Wed,07:42,09:28,105.9,102.3,1,imise_via_school,true,2026-09-02T0742-strava-20002990674,Schule und Cossi max Herzfrequenz Messung,strava,recorded,true,26.98,9.313,17.667,189.7,67.0,15.83,home > school > imise
+2026-09-04,Fri,07:36,08:18,42.0,34.6,2,school_loop,true,2026-09-04T0736-strava-20029253906;2026-09-04T0800-strava-20029395330,Schule mit Adrian | Schule -> Arzt,strava,recorded,true,8.77,9.046,-0.276,-3.1,-1.1,15.19,home > school > home
+2026-09-07,Mon,07:32,11:01,209.2,127.4,3,school_loop,true,2026-09-07T0732-strava-20069477522;2026-09-07T0756-strava-20070048758;2026-09-07T1055-timeline-7cfd825c73,Adrian Schule | Cossi schnell,strava+timeline,map_matched+recorded,true,35.874,9.046,26.828,296.6,95.2,16.9,home > school > home
+2026-09-09,Wed,07:29,08:37,67.8,55.3,2,imise_via_school,true,2026-09-09T0729-strava-20098204466;2026-09-09T0759-strava-20098501816,Morning Ride | Morning Ride,strava,recorded,true,13.95,9.313,4.637,49.8,18.4,15.14,home > school > imise
+2026-09-11,Fri,07:43,08:38,55.1,45.6,2,imise_via_school,true,2026-09-11T0743-strava-20125973005;2026-09-11T0803-strava-20126233047,Adrian Schule | Morning Ride,strava,recorded,true,13.37,9.313,4.057,43.6,13.8,17.59,home > school > imise
+2026-09-14,Mon,07:29,08:13,44.8,36.7,1,school_loop,true,2026-09-14T0729-strava-20166554577,Morning Ride,strava,recorded,true,9.14,9.046,0.094,1.0,0.4,14.94,home > school > home
+2026-09-16,Wed,07:40,08:26,46.9,43.5,1,imise_via_school,true,2026-09-16T0740-strava-20195562244,Morning Ride,strava,recorded,true,12.28,9.313,2.967,31.9,10.5,16.95,home > school > imise
+2026-09-23,Wed,07:37,08:37,59.8,57.4,1,imise_via_school,true,2026-09-23T0737-strava-20319623526,Morning Ride,strava,recorded,true,13.12,9.313,3.807,40.9,16.7,13.71,home > school > imise
+2026-09-29,Tue,07:15,08:56,101.4,89.7,1,school_loop,true,2026-09-29T0718-strava-20373981017,"Erstes mal Cossi mit Wachs statt Öl, ist es schneller?",strava,recorded,true,31.696,9.046,22.65,250.4,64.1,21.21,home > school > home
+2026-09-30,Wed,07:13,08:05,52.3,47.2,1,school_loop,true,2026-09-30T0713-strava-20388431323,Morning Ride,strava,recorded,true,10.03,9.046,0.984,10.9,4.6,12.76,home > school > home
+2026-10-01,Thu,07:13,09:00,107.1,90.1,1,school_loop,true,2026-10-01T0713-strava-20402846569,Schule Cossi zuhause,strava,recorded,true,31.91,9.046,22.864,252.8,64.6,21.24,home > school > home
+2026-10-05,Mon,07:23,08:36,72.0,66.4,1,imise_via_school,true,2026-10-05T0723-strava-20456314461,Morning Ride,strava,recorded,true,14.193,9.313,4.88,52.4,22.8,12.82,home > school > imise
+2026-10-07,Wed,07:29,08:25,56.2,52.9,1,imise_via_school,true,2026-10-07T0729-strava-20484601360,Morning Ride,strava,recorded,true,12.82,9.313,3.507,37.7,14.5,14.54,home > school > imise
+2026-10-26,Mon,07:33,10:00,147.1,135.8,1,imise_via_school,true,2026-10-26T0804-strava-20734567958,Morning Ride,strava,recorded,true,44.646,9.313,35.333,379.4,107.4,19.73,home > school > imise
+2026-11-02,Mon,07:17,10:11,174.1,152.2,1,school_loop,true,2026-11-02T0725-strava-20826311632,Morning Ride,strava,recorded,true,43.592,9.046,34.546,381.9,120.6,17.18,home > school > home
+2026-11-03,Tue,07:25,08:37,72.3,59.1,1,school_loop,true,2026-11-03T0725-strava-20838938477,Morning Ride,strava,recorded,true,13.8,9.046,4.754,52.6,20.4,14.01,home > school > home
+2026-11-04,Wed,07:33,08:45,72.0,67.3,1,imise_via_school,true,2026-11-04T0733-timeline-811a186660,,timeline,map_matched,false,17.827,9.313,8.514,91.4,32.1,15.9,home > school > imise
+2026-11-05,Thu,07:39,09:41,121.7,104.0,1,school_loop,true,2026-11-05T0739-strava-20866730103,Morning Ride,strava,recorded,true,32.54,9.046,23.494,259.7,75.1,18.77,home > school > home
+2026-11-06,Fri,07:21,08:53,92.3,80.6,1,school_loop,true,2026-11-06T0742-strava-20879325330,Morning Ride,strava,recorded,true,21.741,9.046,12.695,140.3,47.1,16.18,home > school > home
+2026-11-09,Mon,07:19,09:16,117.4,100.1,1,school_loop,true,2026-11-09T0719-strava-20917148143,Morning Ride,strava,recorded,true,32.14,9.046,23.094,255.3,71.9,19.26,home > school > home
+2026-11-10,Tue,07:35,09:15,99.2,91.2,1,imise_via_school,true,2026-11-10T0735-strava-20929860710,Morning Ride,strava,recorded,true,30.79,9.313,21.477,230.6,63.6,20.25,home > school > imise
+2026-11-11,Wed,07:36,08:23,47.0,47.0,1,imise_direct,false,2026-11-11T0736-timeline-a2aecf4eee,,timeline,map_matched,false,10.666,3.004,7.662,255.1,33.8,13.61,home > imise
+2026-11-12,Thu,07:27,09:40,133.3,122.9,1,imise_via_school,true,2026-11-12T0756-strava-20956843669,Morning Ride,strava,recorded,true,31.602,9.313,22.289,239.3,86.7,15.43,home > school > imise
+2026-11-13,Fri,07:14,08:06,51.6,37.8,1,school_loop,true,2026-11-13T0714-strava-20968490390,"Achtung Eis, kein gutes Fahrradwetter",strava,recorded,true,8.47,9.046,-0.576,-6.4,-2.6,13.46,home > school > home
+2026-11-16,Mon,07:27,09:32,124.5,102.2,2,imise_via_school,true,2026-11-16T0727-strava-21005424747;2026-11-16T0832-strava-21005824705,Morning Ride | Morning Ride,strava,recorded,true,32.6,9.313,23.287,250.0,73.0,19.13,home > school > imise
+2026-11-17,Tue,07:36,08:21,45.6,40.4,1,school_loop,true,2026-11-17T0756-strava-21017885950,Morning Ride,strava,recorded,true,9.326,9.046,0.28,3.1,1.2,13.86,home > school > home
+2026-11-19,Thu,07:30,09:42,132.2,117.8,1,school_loop,true,2026-11-19T0730-strava-21043999184,Morning Ride,strava,recorded,true,42.97,9.046,33.924,375.0,93.0,21.89,home > school > home
+2026-11-23,Mon,07:39,08:32,53.6,44.5,1,imise_via_school,true,2026-11-23T0739-strava-21091553873,Morning Ride,strava,recorded,true,12.17,9.313,2.857,30.7,10.5,16.4,home > school > imise
+2026-11-24,Tue,07:42,09:21,99.2,59.4,1,imise_via_school,true,2026-11-24T0742-strava-21104196002,Morning Ride,strava,recorded,true,13.79,9.313,4.477,48.1,19.3,13.93,home > school > imise
+2026-11-25,Wed,07:21,08:39,77.8,60.7,1,school_loop,true,2026-11-25T0721-strava-21116514973,Morning Ride,strava,recorded,true,15.17,9.046,6.124,67.7,24.5,15.0,home > school > home
+2026-11-30,Mon,07:31,08:32,60.7,52.2,1,imise_direct,false,2026-11-30T0731-timeline-5b67ae23ff,,timeline,map_matched,false,15.936,3.004,12.932,430.5,42.3,18.33,home > imise
+2026-12-01,Tue,07:22,08:29,67.1,58.3,1,imise_via_school,true,2026-12-01T0722-timeline-d26cb4fd35,,timeline,map_matched,false,14.777,9.313,5.464,58.7,21.6,15.2,home > school > imise
+2026-12-02,Wed,07:14,08:07,53.0,48.9,1,imise_via_school,true,2026-12-02T0714-timeline-f5b58b24ed,,timeline,map_matched,false,12.082,9.313,2.769,29.7,11.2,14.81,home > school > imise
+2026-12-03,Thu,07:12,09:55,162.6,136.2,1,school_loop,true,2026-12-03T0712-strava-21211561614,Morning Ride,strava,recorded,true,45.38,9.046,36.334,401.7,109.0,19.99,home > school > home
+2026-12-04,Fri,07:03,10:40,216.8,135.2,2,school_loop,true,2026-12-04T0703-timeline-2dfd3fe40a;2026-12-04T1012-timeline-1d6d9a0eb8,,timeline,map_matched,false,15.095,9.046,6.049,66.9,54.2,6.7,home > school > home
+2026-12-08,Tue,07:19,08:16,57.2,45.1,1,imise_via_school,true,2026-12-08T0719-timeline-b15ab52db4,,timeline,map_matched,false,11.055,9.313,1.742,18.7,7.1,14.7,home > school > imise
+2026-12-09,Wed,07:02,07:46,44.4,44.4,1,imise_via_school,true,2026-12-09T0702-timeline-a6d555afd4,,timeline,map_matched,false,9.683,9.313,0.37,4.0,1.7,13.08,home > school > imise
+2026-12-10,Thu,07:22,08:48,85.8,64.7,1,school_loop,true,2026-12-10T0722-strava-21296198363,Cycling,strava,recorded,true,16.46,9.046,7.414,82.0,29.1,15.27,home > school > home
+2026-12-11,Fri,07:14,08:38,83.8,56.9,1,school_loop,true,2026-12-11T0714-strava-21343654631,Cycling,strava,recorded,true,15.9,9.046,6.854,75.8,24.5,16.78,home > school > home
+2026-12-14,Mon,07:17,08:18,61.4,28.2,1,school_loop,true,2026-12-14T0721-strava-21343663562,Cycling,strava,recorded,true,6.849,9.046,-2.197,-24.3,-9.1,14.55,home > school > home
+2026-12-17,Thu,07:22,09:05,103.7,81.1,1,school_loop,true,2026-12-17T0722-strava-21374534951,Cycling,strava,recorded,true,23.27,9.046,14.224,157.2,49.6,17.22,home > school > home

@@ -16,6 +16,7 @@ from .clusters import (
     analyze_speed_variability,
     run_cluster_analysis,
 )
+from .commute import generate_commute_report
 from .corners import analyze_corners
 from .heatmap_video import (
     DEFAULT_CENTER_LAT,
@@ -40,6 +41,7 @@ from .stats import write_stats
 from .strava import import_strava
 from .surfaces import analyze_surfaces
 from .timeline import import_timeline
+from .weather import generate_weather_report
 from .timeline_edits import enrich_timeline_from_edits
 from .util import default_root
 from .validate import validate
@@ -469,6 +471,83 @@ def _cmd_surfaces(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_commute(args: argparse.Namespace) -> int:
+    result = generate_commute_report(
+        _repo(args),
+        out_dir=args.out,
+        valhalla_url=args.valhalla_url,
+        refresh_baseline=args.refresh_baseline,
+        offline=args.offline,
+        config_path=args.config,
+    )
+    summary = result["summary"]
+    print(f"Early-morning commute chains: {summary['n']} (from {result['rides_loaded']} candidate rides)")
+    for category in ("imise_direct", "imise_via_school", "school_loop"):
+        count = summary["categories"].get(category, 0)
+        print(f"  {category}: {count}")
+    overall = summary["groups"].get("all")
+    if overall:
+        print(
+            f"  median actual {overall['median_actual_km']:.2f} km, "
+            f"median extra {overall['median_extra_km']:.2f} km"
+        )
+        actual = overall["actual_trend"]
+        extra = overall["extra_trend"]
+        if actual:
+            print(
+                f"  actual trend {actual['slope_per_180d']:+.2f} km/6 mo "
+                f"(95% CI {actual['ci_low_per_180d']:+.2f} to {actual['ci_high_per_180d']:+.2f})"
+            )
+        if extra:
+            print(
+                f"  extra trend {extra['slope_per_180d']:+.2f} km/6 mo "
+                f"(95% CI {extra['ci_low_per_180d']:+.2f} to {extra['ci_high_per_180d']:+.2f})"
+            )
+    print(f"Output: {result['out_dir']}")
+    for path in result["generated"]:
+        print(f"  {path}")
+    for warning in result.get("warnings", []):
+        print(f"  warning: {warning}", file=sys.stderr)
+    return 0
+
+
+def _cmd_weather(args: argparse.Namespace) -> int:
+    result = generate_weather_report(
+        _repo(args),
+        out_dir=args.out,
+        start=args.start,
+        end=args.end,
+        cache_path=args.cache,
+        refresh=args.refresh,
+        offline=args.offline,
+    )
+    analysis = result["analysis"]
+    meta = analysis["metadata"]
+    print(
+        f"Historical weather and rides: {analysis['start'].isoformat()}..{analysis['end'].isoformat()} "
+        f"({analysis['days']} days, {analysis['active_days']} active, "
+        f"{analysis['rides']} rides, {analysis['total_km']:.1f} km)"
+    )
+    print(
+        f"  weather: {meta['source']} {meta['location']} "
+        f"(grid {meta['grid_latitude']}, {meta['grid_longitude']}; "
+        f"{meta['timezone']})"
+    )
+    for item in analysis["weather_classes"]:
+        print(
+            f"  {item['label']}: {item['n']} days, median "
+            f"{item['median_daily_km']:.1f} km/day"
+            if item["median_daily_km"] is not None
+            else f"  {item['label']}: {item['n']} days"
+        )
+    print(f"Output: {result['out_dir']}")
+    for path in result["generated"]:
+        print(f"  {path}")
+    for warning in result.get("warnings", []):
+        print(f"  warning: {warning}", file=sys.stderr)
+    return 0
+
+
 def _cmd_plots(args: argparse.Namespace) -> int:
     result = generate_overview_plots(_repo(args), year=args.year, out_dir=args.out)
     print(f"Overview plots for {result['year']}:")
@@ -857,6 +936,35 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Valhalla request timeout in seconds (default: 90).")
     p.add_argument("--out", help="Output directory (default: reports/surfaces/<year>-recorded).")
     p.set_defaults(func=_cmd_surfaces)
+
+    p = sub.add_parser(
+        "commute",
+        help="Analyse early-morning home→IMISE and home→school→home commute length and nature detours.",
+    )
+    p.add_argument("--out", help="Output directory (default: reports/commute).")
+    p.add_argument("--valhalla-url", default="http://127.0.0.1:8002",
+                   help="Valhalla base URL for shortest bicycle baselines (default: http://127.0.0.1:8002).")
+    p.add_argument("--refresh-baseline", action="store_true",
+                   help="Ignore cached Valhalla baselines and query them again.")
+    p.add_argument("--offline", action="store_true",
+                   help="Use cached Esri map tiles only; do not download missing tiles.")
+    p.add_argument("--config", help="Path to commute YAML config (default: commute.yaml).")
+    p.set_defaults(func=_cmd_commute)
+
+    p = sub.add_parser(
+        "weather",
+        help="Analyse daily ride distance and speed against historical Leipzig weather (Open-Meteo ERA5).",
+    )
+    p.add_argument("--out", help="Output directory (default: reports/weather).")
+    p.add_argument("--start", help="First local date YYYY-MM-DD (default: first archived ride date).")
+    p.add_argument("--end", help="Last local date YYYY-MM-DD (default: last archived ride end date).")
+    p.add_argument(
+        "--cache",
+        help="Cached Open-Meteo JSON (default: work/weather/leipzig-open-meteo.json).",
+    )
+    p.add_argument("--refresh", action="store_true", help="Download fresh weather data from Open-Meteo.")
+    p.add_argument("--offline", action="store_true", help="Use cached weather JSON only; do not use the network.")
+    p.set_defaults(func=_cmd_weather)
 
     p = sub.add_parser(
         "plots",

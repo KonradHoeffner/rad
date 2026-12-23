@@ -1,0 +1,29 @@
+# Locations and selection rules for `./rad commute`.
+#
+# A commute chain starts at home between 06:00 and 09:00 local time and ends
+# at IMISE, or back at home after a stop at school. Consecutive rides/legs are
+# joined when the next one starts near the previous end within the max gap.
+places:
+  home:
+    label: Home
+    lat: 51.33065
+    lon: 12.40855
+    radius_m: 150
+  imise:
+    label: IMISE (Härtelstraße 16-18)
+    lat: 51.3332
+    lon: 12.3744
+    radius_m: 180
+  school:
+    label: Werner-Vogel-Schulzentrum
+    lat: 51.2997
+    lon: 12.3992
+    radius_m: 150
+
+window:
+  start: "06:00"
+  end: "09:00"
+  finish_by: "13:00"
+  max_stop_gap_min: 120
+  stop_radius_m: 150
+  school_dwell_s: 60

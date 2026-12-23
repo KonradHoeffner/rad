@@ -11,8 +11,8 @@ change.
 - `activities/` and `activities/<year>/tracks/` are the curated source of
   truth: one YAML + GPX per ride. `data/<year>.csv`, `reports/<year>.md`,
   `reports/plots/`, `reports/bike-model/`, `reports/clusters/`,
-  `reports/corners/`, `reports/surfaces/` are reproducible
-  outputs.
+  `reports/corners/`, `reports/surfaces/`, `reports/commute/` and
+  `reports/weather/` are reproducible outputs.
 - **2025:** 541 rides, 5,301.8 km, all Google Timeline (`map_matched`, bike
   Rabeneick). Earliest retained Timeline data starts 2025-03-08; first ride is
   2025-03-09.
@@ -64,6 +64,15 @@ change.
   2025-03-08..2025-04-02 (51 rides, March 9–April 2), not 2024. The valid
   export was `timeline2(1).json` — the first `timeline2.json` download was
   0 bytes — now kept as `imports/timeline-2026-12-22-post-restore.json`.
+- **Weather snapshot (2026-12-23):** `./rad weather` fetches cached
+  Open-Meteo ERA5 daily/hourly records for Leipzig (2025-03-09..2026-12-22;
+  raw cache under gitignored `work/weather/`) and writes `reports/weather/`.
+  Across 654 calendar days (529 active, 1,255 rides), warm/dry/sunny days
+  have longer daily distances; rain/snow days are shorter and wet rides are
+  ~1–1.4 km/h slower. Adjusted within-month models show +4.8 km/day per 10 °C
+  and −3.6 km on rain days, while temperature has no clear adjusted speed
+  effect; seasonality, missing days, source mix and small snow/ice samples
+  are documented caveats.
 - **Recorded vs Timeline policy:** complete Strava GPX rides win over Google
   Timeline; when Timeline has extra start/end coverage it extends the Strava
   ride (subject to continuity/speed plausibility checks). Overlap matching

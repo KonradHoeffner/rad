@@ -23,6 +23,7 @@ activities/<year>/<id>.yaml          curated activity records (source of truth)
 activities/<year>/tracks/<id>.gpx    routes (recorded or reconstructed)
 bikes.yaml                           bikes, aliases, default, assignment rules
 map_annotations.yaml                 curated edge destination labels for map/video/poster
+commute.yaml                         home/IMISE/school geofences and morning-commute window rules
 imports/                             raw Strava/intervals/Google exports (ignored)
 reports/<year>.md                    generated statistics
 reports/reconciliation-<year>.md     Strava/Timeline overlap and bike review
@@ -30,6 +31,8 @@ reports/plots/                       overview plots and monthly summary CSV
 reports/bike-model/                  probabilistic bike attribution report + CSV
 reports/video/                       generated Leipzig video + landscape/portrait 16K posters (gitignored)
 reports/clusters/                    exploratory cluster graphics and summaries
+reports/commute/                     early-morning commute length/detour report, CSV and plots
+reports/weather/                     historical Leipzig weather vs daily ride length/speed report, CSV and plots
 data/<year>.csv                      generated flat dataset
 src/rad/                             importer, reconciliation, validation, stats, site builder
 docs/research-paper-bike-detection.md provisional research-paper draft stub
@@ -336,6 +339,54 @@ interpolated between sparse anchors and are comparative only.
 
 `heart-rate` uses the 72 recorded Strava rides with GPX heart rate (2026-09-02–2026-12-20; archive: 532 Timeline + 182 recorded rides). See [`reports/clusters/2026-heart-rate/summary.md`](reports/clusters/2026-heart-rate/summary.md): heart rate correlates with speed (r = 0.70, R² ≈ 0.49) and confirms fast/long versus slow/short ride modes, but those modes occur across both bike-availability periods and the Strava extension export carries no trusted Rose/city gear labels, so it does not justify automatic bike assignment.
 
+### Historical weather and ride length/speed
+
+```sh
+.venv/bin/python ./rad weather
+# writes reports/weather/{summary.md,weather_daily.csv,weather_rides.csv,
+#   daily_distance_by_weather.png,speed_by_weather.png}
+# --offline reuses the cached Open-Meteo JSON (default cache:
+#   work/weather/leipzig-open-meteo.json); --refresh downloads it again;
+#   --start/--end restrict the local-date range.
+```
+
+Fetches daily and hourly Open-Meteo ERA5 historical weather for Leipzig (city
+centre coordinates, Europe/Berlin; source: Open-Meteo archive API) and joins
+it to the curated archive without modifying any activity YAML/GPX. Daily
+analyses cover every calendar day in the archive range (including zero-ride
+days): daily distance, ride count, moving time and speed against temperature,
+precipitation/rain, sunshine/solar radiation, snow, freezing/ice-risk and
+wind. Ride-level speed uses hourly weather weighted over each ride's local
+start/end window. The report includes descriptive bins, Spearman correlations,
+month-year fixed-effect models, and honest caveats about seasonality, missing
+days, source changes (Timeline map-matched vs recorded Strava) and the small
+snow/ice sample. Current snapshot:
+[`reports/weather/summary.md`](reports/weather/summary.md): warmer days and dry
+sunny days have longer daily distances; rain/snow days are shorter and wet
+rides slower by about 1–1.4 km/h, while temperature has no clear adjusted
+speed effect.
+
+### Early-morning commute detours
+
+```sh
+.venv/bin/python ./rad commute
+# writes reports/commute/{summary.md,commute_episodes.csv,commute_length_over_time.png,commute_detour_heatmap.jpg}
+```
+
+Uses editable `commute.yaml` geofences (home, IMISE Härtelstraße 16–18,
+Werner-Vogel-Schulzentrum) and chains multiple rides on the same day when the
+next ride starts near the previous endpoint. Included chains start at home
+06:00–09:00 local time, finish by 13:00, and end at IMISE (direct or via a
+real school stop) or back home after a school stop; return trips and generic
+home→home leisure loops are excluded. Shortest Valhalla bicycle baselines are
+cached under gitignored `work/commute/baselines.json`; extra km is actual ride
+distance minus the mandatory-stop baseline (a detour proxy, not a land-cover
+classification). The summary includes Theil–Sen trends with bootstrap CIs,
+same-month 2025-vs-2026 checks and source/seasonality caveats; the heatmap
+shows all routes and off-baseline excursions (>300 m) on cached satellite
+tiles (`--offline` uses cached tiles only). No activity YAML/GPX data is
+modified.
+
 ### Overview plots
 
 ```sh
@@ -454,6 +505,12 @@ Manual bike corrections always win over rules and Strava gear:
 - Monthly distance + Leipzig climate and weekday-by-bike overview plots
   (`./rad plots`) plus a monthly CSV summary, including probabilistic expected
   bike shares and a very-sure-versus-unknown diagram.
+- Early-morning commute length and detour analysis (`./rad commute`) with
+  split-ride chaining, Valhalla shortest-route baselines, robust trends, CSV,
+  summary and route/detour heatmaps.
+- Historical weather vs daily ride length and speed analysis (`./rad weather`)
+  using cached Open-Meteo ERA5 daily/hourly records for Leipzig, with CSVs,
+  summary, temperature/rain/sun/snow/ice/wind plots and caveats.
 - Probabilistic bike attribution report and per-ride CSV (`./rad bike-model`)
   with fractional expected km, validation metrics, very-sure threshold
   sensitivity, and honest small-sample caveats; curated YAML labels remain the
