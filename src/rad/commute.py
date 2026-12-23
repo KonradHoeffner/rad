@@ -992,6 +992,33 @@ def render_summary_markdown(
         )
     lines += [
         "",
+        "## Map and plots",
+        "",
+        "### Commute length and detour distance over time",
+        "",
+        "![Early-morning commute length and extra distance over time]"
+        "(commute_length_over_time.png)",
+        "",
+        "Top: actual commute length. Bottom: extra distance above the shortest "
+        "Valhalla bicycle baseline through the mandatory stops. Colors show "
+        "commute type, marker shape separates home→school→home loops, filled "
+        "markers are recorded Strava chains and hollow markers are Timeline "
+        "chains; lines show the centered 30-day rolling median and Theil–Sen "
+        "trend with bootstrap 95% confidence band.",
+        "",
+        "### Route map and off-baseline detour heatmap",
+        "",
+        "![Early-morning commute route heatmap and off-baseline excursions]"
+        "(commute_detour_heatmap.jpg)",
+        "",
+        "Left: heatmap of all early-morning commute routes on satellite imagery. "
+        "Right: only route sections more than 300 m from that chain's shortest "
+        "baseline route, highlighting forest/park loops and other off-baseline "
+        "excursions. Dashed lines mark the baseline corridors between home, "
+        "school and IMISE.",
+        "",
+        "Data tables: [commute_episodes.csv](commute_episodes.csv).",
+        "",
         "## Caveats",
         "",
         "- Early 2025 tracks are Timeline map-matched; recorded Strava GPX only "

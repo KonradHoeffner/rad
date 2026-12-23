@@ -149,6 +149,10 @@ def _report_label(relative_path: str) -> str:
     if name.startswith("reconciliation-"):
         return f"Abgleich {name.rsplit('-', 1)[-1]}"
     parts = name.split("/")
+    if parts[0] == "commute" and parts[-1] == "summary":
+        return "Arbeitsweg: Länge & Naturdetours"
+    if parts[0] == "weather" and parts[-1] == "summary":
+        return "Wetter & Fahrradfahren"
     if parts[0] == "clusters":
         if parts[-1] == "summary":
             return "Cluster: " + " / ".join(parts[1:-1])
