@@ -47,9 +47,9 @@ bikes:
     # From the "Protokoll" tab of the private bike spreadsheet.
     maintenance:
       last_waxed: 2026-12-11
-      # 2026-11-29 "Neue Kette shimano m6100" row has no bike label, but only
-      # Rose uses the Shimano M6100 chain.
-      chain_installed: 2026-11-29
+      # Stock chain; the new Shimano M6100 prepared on 2026-11-29 is a spare
+      # waiting for the road-bike conversion and is not installed yet.
+      chain_installed: 2026-06-15
   rabeneick:
     name: Rabeneick
     type: city
