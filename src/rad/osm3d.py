@@ -487,6 +487,16 @@ def _clip_polyline(points: list[tuple[float, float]], corridor: _Corridor, corri
     return runs
 
 
+def _point_in_polygon(x: float, y: float, poly: list[list[float]]) -> bool:
+    inside = False
+    for i in range(len(poly)):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % len(poly)]
+        if ((y1 > y) != (y2 > y)) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return inside
+
+
 def _build_scene_from_raw(payload: dict[str, Any], points: list[list[float]], *, corridor_m: float = 230.0) -> dict[str, Any]:
     project = _projector(points)
     corridor = _Corridor(points, project)
@@ -565,6 +575,7 @@ def _build_scene_from_raw(payload: dict[str, Any], points: list[list[float]], *,
             rings = _element_rings(element)
             if not rings:
                 continue
+            road_name = str(tags.get("name") or "").strip()[:80]
             for geom in rings:
                 coords = [(float(pt["lat"]), float(pt["lon"])) for pt in geom if "lat" in pt and "lon" in pt]
                 if len(coords) < 2:
@@ -573,11 +584,14 @@ def _build_scene_from_raw(payload: dict[str, Any], points: list[list[float]], *,
                 for run in _clip_polyline(xy, corridor, corridor_m + 20.0):
                     run = _simplify(run, 1.1)
                     if len(run) >= 2:
-                        roads.append({
+                        road = {
                             "p": [[round(x, 1), round(y, 1)] for x, y in run],
                             "w": round(width, 1),
                             "k": highway,
-                        })
+                        }
+                        if road_name:
+                            road["n"] = road_name
+                        roads.append(road)
             continue
         if tags.get("railway") in ("rail", "tram", "light_rail", "narrow_gauge"):
             kind = str(tags.get("railway"))
@@ -634,6 +648,19 @@ def _build_scene_from_raw(payload: dict[str, Any], points: list[list[float]], *,
                         })
 
     buildings.sort(key=lambda b: (b["x"], b["y"]))
+    # Trees inside building footprints should never be rendered through a roof.
+    if buildings and trees:
+        def tree_in_building(tree: list[float]) -> bool:
+            tx, ty = tree[0], tree[1]
+            for building in buildings:
+                minx, miny, maxx, maxy = building["box"]
+                if tx < minx - 0.6 or tx > maxx + 0.6 or ty < miny - 0.6 or ty > maxy + 0.6:
+                    continue
+                if _point_in_polygon(tx, ty, building["p"]):
+                    return True
+            return False
+
+        trees = [tree for tree in trees if not tree_in_building(tree)]
     trees.sort(key=lambda t: (t[0], t[1]))
     if len(trees) > 1800:
         trees = trees[:1800]

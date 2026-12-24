@@ -61,7 +61,11 @@ class Osm3dTests(unittest.TestCase):
                         (51.3400, 12.4100),
                     ],
                 ),
-                _way(3, {"highway": "residential"}, [(51.3300, 12.4005), (51.3301, 12.4010)]),
+                _way(
+                    3,
+                    {"highway": "residential", "name": "Parkstraße"},
+                    [(51.3300, 12.4005), (51.3301, 12.4010)],
+                ),
                 _way(4, {"railway": "tram"}, [(51.3300, 12.4010), (51.3300, 12.4030)]),
                 _way(
                     5,
@@ -75,6 +79,8 @@ class Osm3dTests(unittest.TestCase):
                     ],
                 ),
                 {"type": "node", "id": 6, "lat": 51.33005, "lon": 12.4006, "tags": {"natural": "tree"}},
+                # A tree mapped inside the building footprint must not float on its roof.
+                {"type": "node", "id": 8, "lat": 51.33028, "lon": 12.4006, "tags": {"natural": "tree"}},
                 {"type": "node", "id": 7, "lat": 51.3300, "lon": 12.4004, "tags": {"highway": "traffic_signals"}},
             ]
         }
@@ -87,6 +93,7 @@ class Osm3dTests(unittest.TestCase):
         self.assertEqual(building["n"], "Schule am Park")
         self.assertGreaterEqual(len(building["p"]), 4)
         self.assertTrue(scene["roads"])
+        self.assertTrue(any(road.get("n") == "Parkstraße" for road in scene["roads"]))
         self.assertTrue(scene["rails"])
         self.assertEqual(scene["rails"][0]["k"], "tram")
         self.assertEqual(len(scene["water"]), 1)

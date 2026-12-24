@@ -1,11 +1,120 @@
 from __future__ import annotations
 
+import array
+import gzip
 import json
 import math
+import sys
 from pathlib import Path
 
 from .geo import TrackPoint
 from .osm3d import build_osm_scene
+
+
+# Self-contained DEM helpers so the local game branch works without the
+# newer speed-page code from master. Tiles live under gitignored
+# work/elevation/N51E012.hgt(.gz).
+ELEVATION_TILE_DIR = Path("work") / "elevation"
+HGT_TILE_SAMPLES = 3601
+HGT_NODATA = -32768
+
+
+def _load_hgt_tile(
+    root: Path,
+    tile_lat: int,
+    tile_lon: int,
+    cache: dict,
+) -> array.array | None:
+    key = (str(root), tile_lat, tile_lon)
+    if key in cache:
+        return cache[key]
+    name = f"{'N' if tile_lat >= 0 else 'S'}{abs(tile_lat):02d}E{tile_lon:03d}"
+    base = Path(root) / ELEVATION_TILE_DIR
+    tile = None
+    for suffix in (".hgt.gz", ".hgt"):
+        path = base / f"{name}{suffix}"
+        if not path.exists():
+            continue
+        try:
+            if suffix.endswith(".gz"):
+                with gzip.open(path, "rb") as handle:
+                    raw = handle.read()
+            else:
+                raw = path.read_bytes()
+            expected = HGT_TILE_SAMPLES * HGT_TILE_SAMPLES * 2
+            if len(raw) != expected:
+                continue
+            values = array.array("h")
+            values.frombytes(raw)
+            if sys.byteorder == "little":
+                values.byteswap()
+            tile = values
+            break
+        except (OSError, ValueError):
+            continue
+    cache[key] = tile
+    return tile
+
+
+def _hgt_elevation_at(
+    tile: array.array, tile_lat: int, tile_lon: int, lat: float, lon: float
+) -> float | None:
+    y = (tile_lat + 1.0 - lat) * 3600.0
+    x = (lon - tile_lon) * 3600.0
+    if y < 0.0 or y > 3600.0 or x < 0.0 or x > 3600.0:
+        return None
+    y = min(3600.0, max(0.0, y))
+    x = min(3600.0, max(0.0, x))
+    y0 = min(3599, int(y))
+    x0 = min(3599, int(x))
+    fy = y - y0
+    fx = x - x0
+    values = []
+    for yy in (y0, y0 + 1):
+        for xx in (x0, x0 + 1):
+            value = tile[yy * HGT_TILE_SAMPLES + xx]
+            if value == HGT_NODATA:
+                value = tile[y0 * HGT_TILE_SAMPLES + x0]
+            if value == HGT_NODATA:
+                return None
+            values.append(float(value))
+    top = values[0] * (1.0 - fx) + values[1] * fx
+    bottom = values[2] * (1.0 - fx) + values[3] * fx
+    return top * (1.0 - fy) + bottom * fy
+
+
+def fill_missing_dem_elevations(points, root: Path, tile_cache: dict | None = None):
+    """Fill GPX points without elevation from cached SRTM/Skadi tiles."""
+    if not points or all(point.ele is not None for point in points):
+        return points, False
+    cache = tile_cache if tile_cache is not None else {}
+    filled = []
+    used_dem = False
+    for point in points:
+        if point.ele is not None:
+            filled.append(point)
+            continue
+        tile_lat = math.floor(point.lat)
+        tile_lon = math.floor(point.lon)
+        tile = _load_hgt_tile(root, tile_lat, tile_lon, cache)
+        elevation = (
+            _hgt_elevation_at(tile, tile_lat, tile_lon, point.lat, point.lon)
+            if tile is not None
+            else None
+        )
+        if elevation is None:
+            filled.append(point)
+        else:
+            used_dem = True
+            filled.append(
+                TrackPoint(
+                    lat=point.lat,
+                    lon=point.lon,
+                    ele=elevation,
+                    time=point.time,
+                )
+            )
+    return filled, used_dem
 
 
 def _elevated_route_points(root: Path, points: list[list[float]]) -> list[list[float]]:
@@ -13,8 +122,6 @@ def _elevated_route_points(root: Path, points: list[list[float]]) -> list[list[f
     elevations = [0.0] * len(points)
     if points:
         try:
-            from .speed import fill_missing_dem_elevations
-
             track = [TrackPoint(lat, lon) for lat, lon in points]
             filled, _ = fill_missing_dem_elevations(track, root)
             elevations = [
@@ -66,11 +173,6 @@ def _terrain_grid(
     min_y = (lat_min - lat0_deg) * math.pi / 180.0 * radius
     max_y = (lat_max - lat0_deg) * math.pi / 180.0 * radius
     fallback = sum(float(p[2]) for p in elevated_points) / len(elevated_points)
-    try:
-        from .speed import _hgt_elevation_at, _load_hgt_tile
-    except Exception:
-        _hgt_elevation_at = None
-        _load_hgt_tile = None
     tile_cache: dict = {}
     elevations: list[list[float]] = []
     for row in range(rows):
@@ -116,10 +218,6 @@ LANDMARK_COORDS: dict[str, tuple[float, float]] = {
 
 def _landmark_elevations(root: Path) -> dict[str, float]:
     """Sample cached DEM heights for distant landmarks so they sit correctly."""
-    try:
-        from .speed import _hgt_elevation_at, _load_hgt_tile
-    except Exception:
-        return {}
     cache: dict = {}
     result: dict[str, float] = {}
     for label, (lat, lon) in LANDMARK_COORDS.items():
@@ -492,6 +590,8 @@ h1 { margin:0 0 8px; font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.15; }
 .hud-block span { color:#c6d3e3; font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; }
 .hud-block strong { font-size:1rem; font-variant-numeric:tabular-nums; }
 .hud-power strong { color:#d9c2ff; }
+.hud-street div { min-width:150px; max-width:260px; }
+.hud-street strong { color:#ffe29a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .stamina-wrap { position:absolute; left:12px; bottom:12px; right:12px; background:rgba(11,17,27,.72); border:1px solid rgba(255,255,255,.16); border-radius:10px; padding:8px 12px; backdrop-filter:blur(4px); }
 .stamina-head { display:flex; justify-content:space-between; gap:12px; font-size:.78rem; color:#d6e0ec; }
 .stamina-head strong { font-variant-numeric:tabular-nums; }
@@ -563,6 +663,9 @@ kbd { display:inline-block; padding:2px 7px; border:1px solid #4b607d; border-bo
       <div class="game-huds">
         <div class="player-hud" id="hud-p1">
           <div class="game-hud">
+            <div class="hud-block hud-street">
+              <div><span>Straße</span><strong id="hud-street">Unbenannt</strong></div>
+            </div>
             <div class="hud-block">
               <div><span>Zeit</span><strong id="hud-time">0:00</strong></div>
               <div><span>Strecke</span><strong id="hud-dist">0,00 km</strong></div>
@@ -582,6 +685,9 @@ kbd { display:inline-block; padding:2px 7px; border:1px solid #4b607d; border-bo
         </div>
         <div class="player-hud hidden" id="hud-p2">
           <div class="game-hud">
+            <div class="hud-block hud-street">
+              <div><span>Straße</span><strong id="hud2-street">Unbenannt</strong></div>
+            </div>
             <div class="hud-block">
               <div><span>Zeit</span><strong id="hud2-time">0:00</strong></div>
               <div><span>Strecke</span><strong id="hud2-dist">0,00 km</strong></div>
@@ -683,6 +789,7 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
   const hudP2 = document.getElementById('hud-p2');
   const panel = document.getElementById('game-panel');
   const statusEl = document.getElementById('game-status');
+  const hudStreet = document.getElementById('hud-street');
   const hudTime = document.getElementById('hud-time');
   const hudDist = document.getElementById('hud-dist');
   const hudSpeed = document.getElementById('hud-speed');
@@ -693,10 +800,11 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
   const wbalBar = document.getElementById('wbal-bar');
   const hudHint = document.getElementById('hud-hint');
   const hudRefs1 = {
-    time: hudTime, dist: hudDist, speed: hudSpeed, power: hudPower,
+    street: hudStreet, time: hudTime, dist: hudDist, speed: hudSpeed, power: hudPower,
     target: hudTarget, lean: hudLean, wbal: hudWbal, bar: wbalBar, hint: hudHint
   };
   const hudRefs2 = {
+    street: document.getElementById('hud2-street'),
     time: document.getElementById('hud2-time'),
     dist: document.getElementById('hud2-dist'),
     speed: document.getElementById('hud2-speed'),
@@ -909,6 +1017,62 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
       const ds = next.s - prev.s;
       dense[i].curvature = ds > 2 ? wrapAngle(next.heading - prev.heading) / ds : 0;
     }
+    const osm = raw.osm || null;
+    // Resolve the named OSM street for every 5 m route sample so the HUD can
+    // show the current road (per player in split-screen).
+    const namedRoadSegments = [];
+    if (osm && Array.isArray(osm.roads)) {
+      const unnamedKinds = new Set(['footway', 'steps', 'path', 'track', 'proposed', 'raceway']);
+      for (const road of osm.roads) {
+        if (!road || !road.n || unnamedKinds.has(String(road.k || '').toLowerCase())) continue;
+        if (!Array.isArray(road.p) || road.p.length < 2) continue;
+        const roadName = String(road.n).trim();
+        if (!roadName) continue;
+        for (let i = 0; i + 1 < road.p.length; i++) {
+          const p0 = road.p[i], p1 = road.p[i + 1];
+          namedRoadSegments.push({
+            x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1],
+            minx: Math.min(p0[0], p1[0]), maxx: Math.max(p0[0], p1[0]),
+            miny: Math.min(p0[1], p1[1]), maxy: Math.max(p0[1], p1[1]),
+            n: roadName
+          });
+        }
+      }
+    }
+    const STREET_MAX_DIST = 75.0;
+    function nearestStreetName(x, y, preferred) {
+      let bestName = '';
+      let bestScore = Infinity;
+      const maxD2 = STREET_MAX_DIST * STREET_MAX_DIST;
+      for (let i = 0; i < namedRoadSegments.length; i++) {
+        const seg = namedRoadSegments[i];
+        if (x < seg.minx - STREET_MAX_DIST || x > seg.maxx + STREET_MAX_DIST ||
+            y < seg.miny - STREET_MAX_DIST || y > seg.maxy + STREET_MAX_DIST) continue;
+        const dx = seg.x2 - seg.x1, dy = seg.y2 - seg.y1;
+        const len2 = dx * dx + dy * dy;
+        let t = len2 > 0 ? ((x - seg.x1) * dx + (y - seg.y1) * dy) / len2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        const px = seg.x1 + dx * t, py = seg.y1 + dy * t;
+        const d2 = (x - px) * (x - px) + (y - py) * (y - py);
+        if (d2 > maxD2) continue;
+        const score = seg.n === preferred ? d2 * 0.8 : d2;
+        if (score < bestScore) {
+          bestScore = score;
+          bestName = seg.n;
+        }
+      }
+      return bestName || 'Unbenannt';
+    }
+    if (namedRoadSegments.length) {
+      let previousStreet = '';
+      for (let i = 0; i < dense.length; i++) {
+        const name = nearestStreetName(dense[i].x, dense[i].y, previousStreet);
+        dense[i].street = name;
+        if (name !== 'Unbenannt') previousStreet = name;
+      }
+    } else {
+      for (let i = 0; i < dense.length; i++) dense[i].street = 'Unbenannt';
+    }
     let area = 0;
     for (let i = 0; i < world.length; i++) {
       const a = world[i], b = world[(i + 1) % world.length];
@@ -919,7 +1083,6 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
     const minEle = Math.min.apply(null, dense.map(p => p.ele));
     const terrain = raw.terrain || null;
     const landmarkElevations = raw.landmark_elevations || {};
-    const osm = raw.osm || null;
     const osmBuildings = [];
     function terrainHeight(x, y) {
       if (terrain && terrain.elevations && terrain.cols > 1 && terrain.rows > 1) {
@@ -1184,6 +1347,7 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
       heading: a.heading,
       slope: a.slope,
       curvature: a.curvature || 0,
+      street: a.street || b.street || 'Unbenannt',
       s: t
     };
   }
@@ -2598,27 +2762,56 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
       }
     }
 
-    // City buildings and landmarks, far to near.
-    const visibleBuildings = [];
+    // City buildings, real OSM footprints and trees are drawn in one
+    // far-to-near painter list, so a building actually occludes trees behind
+    // it instead of trees floating on top of facades.
+    const sceneItems = [];
     for (const b of route.cityBuildings) {
       const pt = toLocal(b.x, b.y, b.ele);
-      if (pt.z > 1.5 && pt.z < MAX_DIST + 120) visibleBuildings.push({b, z: pt.z});
+      if (pt.z > 1.5 && pt.z < MAX_DIST + 120) sceneItems.push({kind: 'box', b, z: pt.z});
     }
-    visibleBuildings.sort((a, b) => b.z - a.z);
-    for (const item of visibleBuildings) {
-      const b = item.b;
-      drawBox3D(b.x, b.y, b.ele, b.w, b.d, b.h, b.color, b.roof, true);
-    }
-
-    // Real OSM footprints extruded as 3D walls with pitched roofs.
     if (route.osmBuildings && route.osmBuildings.length) {
-      const visibleOsm = [];
       for (const b of route.osmBuildings) {
         const pt = toLocal(b.x, b.y, b.ele);
-        if (pt.z > 1.5 && pt.z < MAX_DIST + 80) visibleOsm.push({b, z: pt.z});
+        if (pt.z > 1.5 && pt.z < MAX_DIST + 80) sceneItems.push({kind: 'osm', b, z: pt.z});
       }
-      visibleOsm.sort((a, b) => b.z - a.z);
-      for (const item of visibleOsm) drawPolyBuilding(item.b);
+    }
+    for (const tree of route.trees) {
+      const dx = tree.x - camX, dy = tree.y - camY;
+      const lx = dx * rightX + dy * rightY;
+      const z = dx * fwdX + dy * fwdY;
+      if (z > 3.0 && z < MAX_DIST + 40) sceneItems.push({kind: 'tree', tree, lx, z});
+    }
+    sceneItems.sort((a, b) => b.z - a.z);
+    for (const item of sceneItems) {
+      if (item.kind === 'box') {
+        const b = item.b;
+        drawBox3D(b.x, b.y, b.ele, b.w, b.d, b.h, b.color, b.roof, true);
+        continue;
+      }
+      if (item.kind === 'osm') {
+        drawPolyBuilding(item.b);
+        continue;
+      }
+      const tree = item.tree;
+      const z = item.z;
+      const scale = focal / z;
+      const bx = W * 0.5 + item.lx * scale;
+      const by = horizon - ((tree.ele - eyeY) * focal) / z;
+      const topY = horizon - ((tree.ele + tree.height - eyeY) * focal) / z;
+      const hPx = Math.max(2, by - topY);
+      const trunkW = Math.max(1, 0.24 * scale);
+      ctx.fillStyle = '#4a3525';
+      ctx.fillRect(bx - trunkW / 2, by - hPx * 0.38, trunkW, hPx * 0.38);
+      const radius = Math.max(2, tree.height * 0.28 * scale);
+      ctx.fillStyle = tree.shade === 0 ? '#3f6e3c' : '#487a42';
+      ctx.beginPath();
+      ctx.arc(bx, by - hPx * 0.56, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = tree.shade === 0 ? '#4f8148' : '#5a8e50';
+      ctx.beginPath();
+      ctx.arc(bx - radius * 0.22, by - hPx * 0.64, radius * 0.68, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     const visibleLandmarks = [];
@@ -2885,37 +3078,6 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
         ctx.lineTo(sx + w * 0.8, sy - h * 1.22);
         ctx.stroke();
       }
-    }
-
-    // Trees as simple 3D billboards on the outer side, far to near.
-    const visibleTrees = [];
-    for (const tree of route.trees) {
-      const dx = tree.x - camX, dy = tree.y - camY;
-      const lx = dx * rightX + dy * rightY;
-      const z = dx * fwdX + dy * fwdY;
-      if (z > 3.0 && z < MAX_DIST + 40) visibleTrees.push({tree, lx, z});
-    }
-    visibleTrees.sort((a, b) => b.z - a.z);
-    for (const item of visibleTrees) {
-      const tree = item.tree;
-      const z = item.z;
-      const scale = focal / z;
-      const bx = W * 0.5 + item.lx * scale;
-      const by = horizon - ((tree.ele - eyeY) * focal) / z;
-      const topY = horizon - ((tree.ele + tree.height - eyeY) * focal) / z;
-      const hPx = Math.max(2, by - topY);
-      const trunkW = Math.max(1, 0.24 * scale);
-      ctx.fillStyle = '#4a3525';
-      ctx.fillRect(bx - trunkW / 2, by - hPx * 0.38, trunkW, hPx * 0.38);
-      const radius = Math.max(2, tree.height * 0.28 * scale);
-      ctx.fillStyle = tree.shade === 0 ? '#3f6e3c' : '#487a42';
-      ctx.beginPath();
-      ctx.arc(bx, by - hPx * 0.56, radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = tree.shade === 0 ? '#4f8148' : '#5a8e50';
-      ctx.beginPath();
-      ctx.arc(bx - radius * 0.22, by - hPx * 0.64, radius * 0.68, 0, Math.PI * 2);
-      ctx.fill();
     }
 
     // Other riders: AI opponents from recorded GPX laps and, in two-player mode,
@@ -3296,6 +3458,8 @@ __WATER_LEGEND____AI_LEGEND__      <span><i style="background:#5f8f4b"></i>__GRA
 
   function updatePlayerHud(refs, target, playerNumber) {
     if (!refs || !target || !route) return;
+    const currentPos = routeAt(Math.min(target.s, route.lengthM));
+    if (refs.street) refs.street.textContent = (currentPos && currentPos.street) || 'Unbenannt';
     if (refs.time) refs.time.textContent = formatTime(target.elapsed);
     if (refs.dist) refs.dist.textContent = fmt2(Math.min(target.s, route.lengthM) / 1000) + ' / ' + fmt2(route.lengthM / 1000) + ' km';
     if (refs.speed) refs.speed.textContent = fmt1(target.speed * 3.6) + ' km/h';
