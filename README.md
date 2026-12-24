@@ -29,7 +29,7 @@ reports/<year>.md                    generated statistics
 reports/reconciliation-<year>.md     Strava/Timeline overlap and bike review
 reports/plots/                       overview plots and monthly summary CSV
 reports/bike-model/                  probabilistic bike attribution report + CSV
-reports/video/                       generated Leipzig video, heat/speed 16K posters + traffic-stop CSV (gitignored)
+reports/video/                       generated Leipzig video, heat/speed 32K posters + traffic-stop CSV (gitignored)
 reports/clusters/                    exploratory cluster graphics and summaries
 reports/commute/                     early-morning commute length/detour report, CSV and plots
 reports/weather/                     historical Leipzig weather vs daily ride length/speed report, CSV and plots
@@ -214,24 +214,45 @@ generated output: an overview with ride/km totals, a dashboard of active bikes
 (total km including estimated bike assignments, chain km since last
 waxing/replacement and last waxing date), year cards, an interactive Leaflet
 heatmap (`map.html`) using prebuilt map data, a speed histogram and gearing
-coverage page (`speed.html`), and all `reports/**/*.md` reports rendered
+coverage page (`speed.html`), and all
+`reports/**/*.md` reports rendered
 client-side (plus links to the existing cluster gallery and plots). The
 dashboard reads per-bike `maintenance` (`last_waxed`, `chain_installed`) from
 `bikes.yaml`; those dates come from the private bike spreadsheet's "Protokoll"
 tab, copied into the tracked config so CI builds do not depend on the local
-spreadsheet. The speed page histogram shows moving time in hours per 1 km/h
-speed bin (stacked by effective bike); coverage tables count rides. It uses
-per-ride average speeds, pure-Python
-estimated bikes and gearing assumptions documented on the page (confirmed
-38T chainrings on the city bikes, assumed 2.15 m wheels: Rabeneick Shimano
-Nexus 8 with 16T or 18T cog, BBF Vaasa Shimano Nexus 3 with 18T cog; Rose GRX
-820 40T with assumed 2.20 m wheels and 10–45, 11–30 or 11–34 cassettes;
-80–90 rpm comfort cadence; direct 1:1 gear highlighted),
-and reports coverage and between-gears shares. Very slow raw recordings
-(< 5 km/h average, typically multi-day or stand-time outliers) are corrected to
-pure riding time from GPX edges at 3–80 km/h when the filtered track covers at
-least 75 % of the reported distance; all other rides keep their archive
-metrics. The whole histogram/gearing
+spreadsheet. The speed page histogram shows time in hours per 1 km/h bin of
+momentary speed (stacked by effective bike); coverage tables are time-weighted
+by momentary speed as well. Speeds come from consecutive timestamped GPX
+points (0.1 km/h buckets), counting 1–60 km/h edges with gaps ≤ 1800 s and
+skipping stationary drift (< 1 km/h) and GPS jumps (> 60 km/h); rides without
+usable GPX timing (2 of 1,255) fall back to their activity average speed. It
+uses pure-Python estimated bikes and gearing assumptions documented on the
+page (confirmed 38T chainrings on the city bikes; tire-width-based wheel
+circumferences from 622 mm bead seat diameter: Rabeneick 47 mm tires →
+2.249 m with Shimano Nexus 8 and 16T or 18T cog, BBF Vaasa 40 mm tires →
+2.205 m with Shimano Nexus 3 and 18T cog; Rose GRX 820 40T: current 44 mm
+tires → 2.230 m with 10–45 cassette, planned 11–30/11–34 cassettes with 32 mm
+nominal tires expanding to ~35 mm real → 2.174 m effective; 80–90 rpm comfort
+cadence; direct 1:1 gear highlighted), and
+reports coverage and between-gears shares. The previous temporary 5 km/h
+slow-ride correction has been removed. Between "all rides" and the Cossi laps,
+an additional completed section removes crossing stops plus their roll-in and
+acceleration phases: interior GPX stop runs at ≤ 2 km/h lasting 3–300 s and
+the contiguous approach/restart edges below 15 km/h are excluded. On the
+archive this removes 25,717 stops / 83.0 h of 873.4 h, raising the Rose
+GRX 10–45 matching-ride coverage from 63.2 % / 7.8 % between / 29.0 % outside
+to 81.1 % / 10.7 % / 8.2. A fourth, separate section before the Cossi laps
+adds an estimated-power filter: steady-state cycling power is modelled from
+rolling resistance (cached Valhalla surfaces for 181 rides, otherwise asphalt),
+aerodynamic drag (cW·A 0.50 m² city / 0.36 m² Rose), slope from GPX elevation
+or cached SRTM/Skadi DEM tiles (`work/elevation/N*E*.hgt.gz`, 1,102 rides without
+GPX elevation filled; ±100 m smoothing), and assumed mass (81 kg rider with
+clothes + 5 kg backpack + bike: Rabeneick 17 kg, BBF 15 kg, Rose 10 kg),
+85 % drivetrain efficiency for the old waxed city hub gears and 97 % for the
+new waxed Rose derailleur, no acceleration term. Sections below a fixed 50 W
+(≈25 % of an assumed 200 W threshold power) are removed, keeping 391.0 h and
+lifting matching Rose coverage to 86.4 % / 12.3 % between / 1.2 % outside.
+The whole histogram/gearing
 section is repeated below for full Cospudener See laps extracted from GPX
 between consecutive closest passages of the public Strava segment
 `Cossi gegen Uhrzeiger proper` (segment 13701058) start/end at the
@@ -241,7 +262,11 @@ activity GPX, not Strava segment efforts). An interactive Leaflet map above the
 lap section (from tracked `data/cospudener-segment.json`, playback data in
 `site/data/speed-map.json`) shows the segment and detected laps, lets you pick
 a past ride by date/bike, play back the track with speed, and shows live gear
-and 80–90 rpm comfort status. The generated `site/` directory
+and 80–90 rpm comfort status. Directly below it, a second race panel plays all
+detected laps simultaneously as moving points without gearing: Rose Backroad
+in shades of purple, Rabeneick in blue, dark blue and black. Both playback
+panels have a fullscreen button that expands the whole panel and resizes the
+Leaflet map. The generated `site/` directory
 is gitignored.
 
 `.github/workflows/pages.yml` builds `site/` and deploys it as a GitHub Pages
@@ -254,15 +279,15 @@ under `imports/` and `work/` remain gitignored. For private browsing use the
 local `rad map`/`rad site` server over LAN/Tailscale or an access-controlled
 host instead.
 
-### Leipzig heatmap video and 16K posters
+### Leipzig heatmap video and 32K posters
 
 ```sh
-# Default 3840x2160 HEVC NVENC video + landscape and portrait 16K posters
+# Default 3840x2160 HEVC NVENC video + landscape and portrait 32K posters
 .venv/bin/python ./rad video
 # Fast 1080p draft without rendering video frames (both posters)
 .venv/bin/python ./rad video --width 1920 --height 1080 --poster-only \
   --out reports/video/2025-2026-leipzig-heatmap-1080p.mp4
-# Render the 1080p draft video as well (also renders both 16K posters)
+# Render the 1080p draft video as well (also renders both 32K posters)
 .venv/bin/python ./rad video --width 1920 --height 1080 \
   --out reports/video/2025-2026-leipzig-heatmap-1080p.mp4
 # Only one orientation (landscape or portrait)
@@ -283,11 +308,11 @@ Writes the video and high-resolution posters under `reports/video/` (or
 `--out`). These outputs are generated locally and **gitignored**, never
 committed; re-run the commands above to regenerate them. Poster filenames are
 independent of the draft resolution and use the DIN/ISO A aspect ratio
-(√2) with a 16K long edge, so any print size can be chosen later:
+(√2) with a 32K long edge, so any print size can be chosen later:
 
-- landscape: `15360×10861` → `<year-or-range>-leipzig-heatmap-poster.jpg`
+- landscape: `30720×21722` → `<year-or-range>-leipzig-heatmap-poster.jpg`
   (i.e. `2025-2026-leipzig-heatmap-poster.jpg`);
-- portrait: `10861×15360` → `<year-or-range>-leipzig-heatmap-poster-portrait.jpg`.
+- portrait: `21722×30720` → `<year-or-range>-leipzig-heatmap-poster-portrait.jpg`.
 
 `--poster-orientation landscape|portrait|both` defaults to `both` (the two
 posters are rendered sequentially). There are no A0–A4 size presets; use the
@@ -311,7 +336,7 @@ The same `./rad video` command also renders an analogous all-time poster showing
 orientations alongside the heat posters):
 
 ```sh
-# Render only the two 16K speed posters + traffic-stop CSV
+# Render only the two 32K speed posters + traffic-stop CSV
 .venv/bin/python ./rad video --poster-only --speed-poster-only
 # One orientation / custom output
 .venv/bin/python ./rad video --poster-only --speed-poster-only \
@@ -320,8 +345,8 @@ orientations alongside the heat posters):
 ```
 
 Outputs are gitignored under `reports/video/`:
-`<year-or-range>-leipzig-speed-poster.jpg` (15360×10861),
-`<year-or-range>-leipzig-speed-poster-portrait.jpg` (10861×15360), and
+`<year-or-range>-leipzig-speed-poster.jpg` (30720×21722),
+`<year-or-range>-leipzig-speed-poster-portrait.jpg` (21722×30720), and
 `<year-or-range>-traffic-stops.csv`. Colors run from red/orange at stops
 (0 km/h) through yellow/green/cyan to white at ≥30 km/h. Moving time comes
 from GPX timestamps: continuous edges outside 2–80 km/h and gaps >15 min are
@@ -332,18 +357,26 @@ moving metrics but GPX timestamps still span the pause, auto-pause/time gaps
 up to 180 s count as waiting, while longer pauses (>180 s) are treated as
 non-traffic stops and ignored. Stops within the home geofence from
 `commute.yaml` (plus 50 m buffer) are excluded. Stop episodes within 25 m are
-clustered; the poster marks all recurrent clusters above threshold and draws
-non-overlapping numeric labels `Ø N s · N×` for up to 35 clusters with average
-wait ≥20 s and ≥3 crossings (`--stop-label-min-s`, `--stop-min-crossings`,
-`--stop-label-limit`, `--stop-max-wait-s`). Red-outlined labels highlight
-clusters averaging at least twice the threshold. The CSV lists every cluster
-with ≥2 crossings with latitude/longitude, crossings, unique activities,
-average/median/max/total wait seconds and `above_threshold`. `--speed-poster`
-overrides the base path (portrait gets a `-portrait` suffix when both
-orientations are rendered); `--speed-poster-only` skips the video and heat
-posters. With no flags, `./rad video` renders the heat video, heat posters and
-speed posters. The speed legend and CSV make the auto-pause/time-gap handling
-explicit.
+clustered. Single-crossing off-road stops (likely breaks, not traffic lights)
+are removed before the speed grid, clustering and CSV are built: each single
+stop is located against the local Valhalla bicycle network (default
+`http://127.0.0.1:8002`, radius 40 m); it is kept when a `road`,
+`service_road` or `cycleway` edge, or a traffic control (traffic signal,
+stop/yield sign, roundabout) is nearby. Repeated off-road stops are kept. If
+Valhalla is unavailable the stops are kept conservatively and the CLI reports
+that no road filter was applied; `--skip-road-filter` disables the check and
+`--valhalla-url` overrides the service URL. The poster marks all recurrent
+clusters above threshold and draws non-overlapping numeric labels
+`Ø N s · N×` for up to 35 clusters with average wait ≥20 s and ≥3 crossings
+(`--stop-label-min-s`, `--stop-min-crossings`, `--stop-label-limit`,
+`--stop-max-wait-s`). Red-outlined labels highlight clusters averaging at
+least twice the threshold. The CSV lists every cluster with ≥2 crossings with
+latitude/longitude, crossings, unique activities, average/median/max/total
+wait seconds and `above_threshold`. `--speed-poster` overrides the base path
+(portrait gets a `-portrait` suffix when both orientations are rendered);
+`--speed-poster-only` skips the video and heat posters. With no flags,
+`./rad video` renders the heat video, heat posters and speed posters. The
+speed legend and CSV make the auto-pause/time-gap handling explicit.
 
 Default viewport: centre `51.292°N, 12.375°E`, height `12.5 km` (aspect follows
 width/height); override with `--center-lat`, `--center-lon`, `--height-km`.
@@ -580,7 +613,7 @@ Manual bike corrections always win over rules and Strava gear:
 - Animated Leipzig heatmap video (`./rad video`) over all archived years with
   chronological build-up and exponential cooling, configurable resolution,
   HEVC NVENC GPU drafts, satellite basemap, curated edge destination tags and
-  separate 16K all-time cumulative landscape and portrait posters (DIN/√2
+  separate 32K all-time cumulative landscape and portrait posters (DIN/√2
   aspect ratio, `--poster-orientation landscape|portrait|both`; no A-size
   presets).
 - Monthly distance + Leipzig climate and weekday-by-bike overview plots

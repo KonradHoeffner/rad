@@ -13,6 +13,7 @@ from rad.heatmap_video import (
     DEFAULT_HEIGHT_KM,
     MapViewport,
     _day_coordinate,
+    _locate_item_is_road_crossing,
     _speed_grids_for_poster,
     _speed_lut,
     _speed_rgba_from_grid,
@@ -24,6 +25,7 @@ from rad.heatmap_video import (
     default_stop_report_path,
     default_video_path,
     detect_stop_episodes,
+    filter_offroad_single_stops,
     speed_samples_from_points,
     write_stop_report,
     edge_anchor,
@@ -155,8 +157,8 @@ class HeatmapVideoHelperTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             default_poster_path(path, "2025–2026", "both")
-        self.assertEqual(default_poster_dimensions("landscape"), (15360, 10861))
-        self.assertEqual(default_poster_dimensions("portrait"), (10861, 15360))
+        self.assertEqual(default_poster_dimensions("landscape"), (30720, 21722))
+        self.assertEqual(default_poster_dimensions("portrait"), (21722, 30720))
         self.assertEqual(default_poster_dimensions("landscape", 3000), (3000, 2121))
         with self.assertRaises(ValueError):
             default_poster_dimensions("both")
@@ -191,6 +193,7 @@ class HeatmapVideoHelperTests(unittest.TestCase):
         self.assertEqual(zoom_for_dimensions(viewport, 3840, 2160), 15)
         self.assertGreaterEqual(zoom_for_dimensions(viewport, 7680, 4320), 16)
         self.assertGreaterEqual(zoom_for_dimensions(viewport, 15360, 8640), 16)
+        self.assertGreaterEqual(zoom_for_dimensions(viewport, 30720, 21722), 17)
 
     def test_edge_anchor_and_curated_edge_labels(self):
         viewport = MapViewport(
@@ -428,6 +431,113 @@ class HeatmapVideoHelperTests(unittest.TestCase):
         rgba = _speed_rgba_from_grid(np, speed_wait, support, lut)
         self.assertEqual(int(rgba[0, 0, 3]), 0)
         self.assertGreater(int(rgba[10, 10, 3]), 0)
+
+    def test_locate_item_classifies_road_crossings(self):
+        self.assertIsNone(_locate_item_is_road_crossing(None))
+        self.assertIsNone(_locate_item_is_road_crossing({}))
+        self.assertIsNone(_locate_item_is_road_crossing({"edges": "bad"}))
+        self.assertIs(
+            _locate_item_is_road_crossing(
+                {"edges": [{"edge": {"classification": {"use": "path"}}}]}
+            ),
+            False,
+        )
+        self.assertIs(
+            _locate_item_is_road_crossing(
+                {"edges": [{"edge": {"classification": {"use": "parking_aisle"}}}]}
+            ),
+            False,
+        )
+        self.assertIs(
+            _locate_item_is_road_crossing(
+                {"edges": [{"edge": {"classification": {"use": "service_other"}}}]}
+            ),
+            False,
+        )
+        self.assertIs(
+            _locate_item_is_road_crossing(
+                {"edges": [{"edge": {"classification": {"use": "road"}}}]}
+            ),
+            True,
+        )
+        self.assertIs(
+            _locate_item_is_road_crossing(
+                {"edges": [{"edge": {"classification": {"use": "cycleway"}}}]}
+            ),
+            True,
+        )
+        self.assertIs(
+            _locate_item_is_road_crossing(
+                {
+                    "edges": [
+                        {"edge": {"classification": {"use": "footway"}}},
+                        {"edge": {"classification": {"use": "road"}}},
+                    ]
+                }
+            ),
+            True,
+        )
+        self.assertIs(
+            _locate_item_is_road_crossing(
+                {
+                    "edges": [
+                        {
+                            "edge": {
+                                "classification": {"use": "service_other"},
+                                "traffic_signal": True,
+                            }
+                        }
+                    ]
+                }
+            ),
+            True,
+        )
+
+    def test_filter_offroad_single_stops_keeps_valid_stops(self):
+        stops = [
+            {"lat": 51.3000, "lon": 12.4000, "duration_s": 80.0, "activity_id": "a"},
+            {"lat": 51.3100, "lon": 12.4000, "duration_s": 30.0, "activity_id": "b"},
+            {"lat": 51.3200, "lon": 12.4000, "duration_s": 40.0, "activity_id": "c"},
+            {"lat": 51.3200, "lon": 12.4000, "duration_s": 50.0, "activity_id": "d"},
+            {"lat": 51.3300, "lon": 12.4000, "duration_s": 60.0, "activity_id": "e"},
+        ]
+        classifications = {51.3000: False, 51.3100: True, 51.3300: None}
+
+        def classify(coordinates):
+            return [classifications[round(lat, 4)] for lat, _lon in coordinates]
+
+        kept, clusters, info = filter_offroad_single_stops(
+            stops,
+            label_min_avg_s=20.0,
+            label_min_crossings=2,
+            classify_fn=classify,
+        )
+        self.assertEqual(len(kept), 4)
+        self.assertNotIn(stops[0], kept)
+        self.assertEqual(info["checked"], 3)
+        self.assertEqual(info["offroad"], 1)
+        self.assertEqual(info["road_crossing"], 1)
+        self.assertEqual(info["unknown"], 1)
+        self.assertEqual(info["removed_episodes"], 1)
+        self.assertAlmostEqual(info["removed_wait_s"], 80.0)
+        self.assertTrue(info["applied"])
+        crossing_counts = sorted(item["crossings"] for item in clusters)
+        self.assertEqual(crossing_counts, [1, 1, 2])
+        repeated = next(item for item in clusters if item["crossings"] == 2)
+        self.assertAlmostEqual(repeated["lat"], 51.3200, places=5)
+
+        # Unknown classifications (e.g. Valhalla unreachable) keep stops safely.
+        kept_unknown, unknown_clusters, unknown_info = filter_offroad_single_stops(
+            stops,
+            label_min_avg_s=20.0,
+            label_min_crossings=2,
+            classify_fn=lambda coordinates: [None] * len(coordinates),
+        )
+        self.assertEqual(len(kept_unknown), len(stops))
+        self.assertEqual(len(unknown_clusters), 4)
+        self.assertEqual(unknown_info["removed_episodes"], 0)
+        self.assertFalse(unknown_info["applied"])
+        self.assertEqual(unknown_info["unknown"], 3)
 
 
 if __name__ == "__main__":

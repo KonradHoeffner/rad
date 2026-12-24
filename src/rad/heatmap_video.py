@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+import gc
+import json
 import math
 import yaml
 import shutil
@@ -34,8 +36,8 @@ DEFAULT_CENTER_LON = 12.375
 DEFAULT_HEIGHT_KM = 12.5
 DEFAULT_WIDTH = 3840
 DEFAULT_HEIGHT = 2160
-DEFAULT_POSTER_LONG_EDGE = 15360  # 16K UHD long edge for zoomable posters
-MAX_POSTER_TILE_ZOOM = 16  # z16 already covers 16K width at the default viewport
+DEFAULT_POSTER_LONG_EDGE = 30720  # 32K UHD long edge for zoomable posters
+MAX_POSTER_TILE_ZOOM = 17  # z17 cached tiles keep basemap detail sharp at 32K
 POSTER_ASPECT_RATIO = math.sqrt(2.0)  # DIN A / ISO paper aspect, any print size
 POSTER_ORIENTATIONS = ("landscape", "portrait", "both")
 DEFAULT_FPS = 30
@@ -51,6 +53,9 @@ SPEED_STOP_MIN_DURATION_S = 10.0
 SPEED_STOP_MAX_WAIT_S = 180.0
 SPEED_STOP_MAX_GAP_S = 600.0
 SPEED_STOP_CLUSTER_RADIUS_M = 25.0
+SPEED_STOP_ROAD_RADIUS_M = 40.0
+SPEED_STOP_ROAD_USE_TYPES = ("road", "service_road", "cycleway")
+DEFAULT_VALHALLA_URL = "http://127.0.0.1:8002"
 SPEED_STOP_MIN_CROSSINGS = 3
 SPEED_STOP_LABEL_MIN_AVG_S = 20.0
 SPEED_STOP_LABEL_LIMIT = 35
@@ -126,7 +131,7 @@ def default_stop_report_path(
 def default_poster_dimensions(
     orientation: str = "landscape", long_edge: int = DEFAULT_POSTER_LONG_EDGE
 ) -> tuple[int, int]:
-    """Poster size at DIN/ISO A aspect ratio, scaled to a 16K long edge."""
+    """Poster size at DIN/ISO A aspect ratio, scaled to a 32K long edge."""
     if long_edge <= 0:
         raise ValueError("poster long edge must be positive")
     key = str(orientation).strip().lower()
@@ -146,7 +151,10 @@ def save_poster_image(image, path: str | Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     suffix = path.suffix.lower()
     if suffix in {".jpg", ".jpeg"}:
-        image.save(path, format="JPEG", quality=90, subsampling=2, optimize=True)
+        optimize = image.width * image.height <= 200_000_000
+        image.save(
+            path, format="JPEG", quality=90, subsampling=2, optimize=optimize
+        )
     elif suffix == ".webp":
         image.save(path, format="WEBP", quality=95, method=6)
     else:
@@ -778,7 +786,7 @@ def cluster_stop_episodes(
 ) -> list[dict]:
     """Aggregate waiting episodes into spatial stop clusters."""
     clusters: list[dict] = []
-    for episode in episodes:
+    for episode_index, episode in enumerate(episodes):
         lat = float(episode["lat"])
         lon = float(episode["lon"])
         duration = float(episode.get("duration_s") or 0.0)
@@ -796,6 +804,7 @@ def cluster_stop_episodes(
                 "lon": lon,
                 "durations": [],
                 "activity_ids": set(),
+                "episode_indices": [],
                 "n": 0,
             }
             clusters.append(best)
@@ -804,6 +813,7 @@ def cluster_stop_episodes(
         best["lon"] = (best["lon"] * count + lon) / (count + 1)
         best["n"] = count + 1
         best["durations"].append(duration)
+        best["episode_indices"].append(episode_index)
         if activity_id:
             best["activity_ids"].add(str(activity_id))
     result: list[dict] = []
@@ -832,6 +842,7 @@ def cluster_stop_episodes(
                 "above_threshold": bool(
                     avg >= label_min_avg_s and n >= label_min_crossings
                 ),
+                "episode_indices": list(cluster["episode_indices"]),
             }
         )
     result.sort(
@@ -842,6 +853,161 @@ def cluster_stop_episodes(
         )
     )
     return result
+
+
+def _locate_item_is_road_crossing(item) -> bool | None:
+    """Classify one Valhalla /locate result as on-road/crossing vs off-road.
+
+    Returns ``None`` when the response is malformed/missing. Stops on paths,
+    tracks, footways, driveways or parking aisles without a nearby road,
+    cycleway or traffic control are considered off-road breaks.
+    """
+    if not isinstance(item, dict):
+        return None
+    edges = item.get("edges")
+    if not isinstance(edges, list):
+        return None
+    for element in edges:
+        if not isinstance(element, dict):
+            continue
+        edge = element.get("edge") or {}
+        if not isinstance(edge, dict):
+            continue
+        classification = edge.get("classification") or {}
+        use = str(
+            classification.get("use") if isinstance(classification, dict) else ""
+        ).strip().lower()
+        if use in SPEED_STOP_ROAD_USE_TYPES:
+            return True
+        if (
+            edge.get("traffic_signal")
+            or edge.get("stop_sign")
+            or edge.get("yield_sign")
+            or edge.get("round_about")
+        ):
+            return True
+    return False
+
+
+def locate_road_crossings(
+    coordinates: list[tuple[float, float]],
+    *,
+    base_url: str = DEFAULT_VALHALLA_URL,
+    radius_m: float = SPEED_STOP_ROAD_RADIUS_M,
+    timeout_s: float = 20.0,
+    chunk_size: int = 100,
+) -> list[bool | None]:
+    """Batch-check stop locations against the local Valhalla road network.
+
+    Returns one value per coordinate: ``True`` near a road/cycleway or traffic
+    control, ``False`` off-road only, or ``None`` when Valhalla is unavailable.
+    Network failures degrade to ``None`` so callers can keep stops safely.
+    """
+    if not coordinates or not base_url:
+        return [None for _ in coordinates]
+    results: list[bool | None] = [None for _ in coordinates]
+    step = max(1, int(chunk_size))
+    for start in range(0, len(coordinates), step):
+        chunk = coordinates[start:start + step]
+        payload = {
+            "locations": [
+                {"lat": round(float(lat), 6), "lon": round(float(lon), 6), "radius": radius_m}
+                for lat, lon in chunk
+            ],
+            "costing": "bicycle",
+            "verbose": True,
+        }
+        request = urllib.request.Request(
+            base_url.rstrip("/") + "/locate",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Accept": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout_s) as response:
+                data = json.loads(response.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            continue
+        if isinstance(data, dict):
+            data = [data]
+        if not isinstance(data, list):
+            continue
+        for offset, item in enumerate(data[:len(chunk)]):
+            results[start + offset] = _locate_item_is_road_crossing(item)
+    return results
+
+
+def filter_offroad_single_stops(
+    stops: list[dict],
+    *,
+    label_min_avg_s: float = SPEED_STOP_LABEL_MIN_AVG_S,
+    label_min_crossings: int = SPEED_STOP_MIN_CROSSINGS,
+    cluster_radius_m: float = SPEED_STOP_CLUSTER_RADIUS_M,
+    classify_fn=None,
+    valhalla_url: str | None = DEFAULT_VALHALLA_URL,
+    locate_radius_m: float = SPEED_STOP_ROAD_RADIUS_M,
+) -> tuple[list[dict], list[dict], dict]:
+    """Remove single-crossing off-road stop episodes (likely breaks).
+
+    Repeated off-road stops are kept; single stops at roads, cycleways or
+    traffic controls are kept. If classification returns ``None`` (e.g. the
+    local Valhalla service is unreachable), the stop is kept conservatively.
+    """
+    clusters = cluster_stop_episodes(
+        stops,
+        radius_m=cluster_radius_m,
+        label_min_avg_s=label_min_avg_s,
+        label_min_crossings=label_min_crossings,
+    )
+    singles = [cluster for cluster in clusters if int(cluster.get("crossings") or 0) == 1]
+    info = {
+        "checked": len(singles),
+        "offroad": 0,
+        "road_crossing": 0,
+        "unknown": 0,
+        "removed_episodes": 0,
+        "removed_wait_s": 0.0,
+        "applied": False,
+    }
+    if not singles:
+        return list(stops), clusters, info
+    coordinates = [(float(cluster["lat"]), float(cluster["lon"])) for cluster in singles]
+    if classify_fn is not None:
+        classifications = list(classify_fn(coordinates))
+    else:
+        classifications = locate_road_crossings(
+            coordinates, base_url=valhalla_url or "", radius_m=locate_radius_m
+        )
+    if len(classifications) < len(singles):
+        classifications.extend([None] * (len(singles) - len(classifications)))
+    removed_indices: set[int] = set()
+    removed_wait = 0.0
+    for cluster, classification in zip(singles, classifications):
+        if classification is True:
+            info["road_crossing"] += 1
+        elif classification is False:
+            info["offroad"] += 1
+            indices = cluster.get("episode_indices") or []
+            for index in indices:
+                if 0 <= int(index) < len(stops):
+                    removed_indices.add(int(index))
+                    removed_wait += float(stops[int(index)].get("duration_s") or 0.0)
+        else:
+            info["unknown"] += 1
+    if not removed_indices:
+        info["applied"] = any(item is not None for item in classifications)
+        return list(stops), clusters, info
+    kept = [stop for index, stop in enumerate(stops) if index not in removed_indices]
+    info["removed_episodes"] = len(removed_indices)
+    info["removed_wait_s"] = round(removed_wait, 1)
+    info["applied"] = True
+    filtered_clusters = cluster_stop_episodes(
+        kept,
+        radius_m=cluster_radius_m,
+        label_min_avg_s=label_min_avg_s,
+        label_min_crossings=label_min_crossings,
+    )
+    return kept, filtered_clusters, info
 
 
 DEFAULT_HOME_LAT = 51.33065
@@ -1055,6 +1221,7 @@ def build_basemap(
     tile_dir: str | Path,
     offline: bool = False,
     workers: int = 16,
+    return_rgba: bool = False,
 ):
     """Fetch/cache Esri World Imagery + labels and crop them to the viewport.
 
@@ -1115,6 +1282,9 @@ def build_basemap(
         bottom - ty_min * 256,
     )
     image = canvas.resize((width, height), Image.Resampling.LANCZOS, box=crop_box)
+    del canvas
+    if return_rgba:
+        return image
     return np.asarray(image.convert("RGB"))
 
 
@@ -1513,17 +1683,32 @@ def _build_static_overlay(
         return max(1, int(round(value * scale)))
 
     # Subtle dark gradients at the top and bottom keep labels readable.
-    gradient = np.zeros((height, width, 4), dtype=np.uint8)
+    # Build only the two small strips instead of a full-frame RGBA array
+    # (saves several GB of RAM at 32K poster resolution).
     top_height = s(300)
-    for y in range(top_height):
-        alpha = int(120 * (1.0 - y / top_height) ** 1.5)
-        gradient[y, :, 3] = alpha
     bottom_height = s(380)
-    for offset in range(bottom_height):
-        y = height - bottom_height + offset
-        alpha = int(160 * (offset / bottom_height) ** 1.3)
-        gradient[y, :, 3] = alpha
-    overlay = Image.alpha_composite(overlay, Image.fromarray(gradient, "RGBA"))
+    strip_rows = 512
+    for strip_start in range(0, top_height, strip_rows):
+        strip_end = min(top_height, strip_start + strip_rows)
+        strip = np.zeros((strip_end - strip_start, width, 4), dtype=np.uint8)
+        for y in range(strip_start, strip_end):
+            strip[y - strip_start, :, 3] = int(
+                120 * (1.0 - y / top_height) ** 1.5
+            )
+        overlay.alpha_composite(Image.fromarray(strip, "RGBA"), dest=(0, strip_start))
+        del strip
+    for strip_start in range(0, bottom_height, strip_rows):
+        strip_end = min(bottom_height, strip_start + strip_rows)
+        strip = np.zeros((strip_end - strip_start, width, 4), dtype=np.uint8)
+        for offset in range(strip_start, strip_end):
+            strip[offset - strip_start, :, 3] = int(
+                160 * (offset / bottom_height) ** 1.3
+            )
+        overlay.alpha_composite(
+            Image.fromarray(strip, "RGBA"),
+            dest=(0, height - bottom_height + strip_start),
+        )
+        del strip
     draw = ImageDraw.Draw(overlay, "RGBA")
 
     sans_bold = _load_font(ImageFont, s(60), bold=True)
@@ -1817,6 +2002,7 @@ def _render_frame(
     date_text: str | None,
     stats_text: str,
     progress: float,
+    in_place: bool = False,
 ):
     values = 1.0 - np.exp(-np.maximum(heat, 0.0) / heat_scale)
     indices = np.clip(values * 255.0, 0, 255).astype(np.uint8)
@@ -1824,8 +2010,19 @@ def _render_frame(
     heat_image = Image.fromarray(heat_rgba, "RGBA").resize(
         (frame_width, frame_height), Image.Resampling.BICUBIC
     )
-    frame = Image.alpha_composite(base_image, heat_image)
-    frame = Image.alpha_composite(frame, static_overlay)
+    del values, indices, heat_rgba
+    if in_place:
+        frame = base_image
+        frame.alpha_composite(heat_image)
+        del heat_image
+        if static_overlay is not None:
+            frame.alpha_composite(static_overlay)
+    else:
+        frame = Image.alpha_composite(base_image, heat_image)
+        if static_overlay is not None:
+            frame = Image.alpha_composite(frame, static_overlay)
+    if static_overlay is None:
+        return frame
     draw = ImageDraw.Draw(frame, "RGBA")
 
     scale = layout["scale"]
@@ -1892,13 +2089,25 @@ def _render_speed_frame(
     frame_height: int,
     stats_text: str,
     max_kmh: float = SPEED_POSTER_MAX_KMH,
+    in_place: bool = False,
 ):
     rgba = _speed_rgba_from_grid(np, speed_kmh, support, lut, max_kmh=max_kmh)
     speed_image = Image.fromarray(rgba, "RGBA").resize(
         (frame_width, frame_height), Image.Resampling.BICUBIC
     )
-    frame = Image.alpha_composite(base_image, speed_image)
-    frame = Image.alpha_composite(frame, static_overlay)
+    del rgba
+    if in_place:
+        frame = base_image
+        frame.alpha_composite(speed_image)
+        del speed_image
+        if static_overlay is not None:
+            frame.alpha_composite(static_overlay)
+    else:
+        frame = Image.alpha_composite(base_image, speed_image)
+        if static_overlay is not None:
+            frame = Image.alpha_composite(frame, static_overlay)
+    if static_overlay is None:
+        return frame
     draw = ImageDraw.Draw(frame, "RGBA")
     scale = layout["scale"]
     s = lambda value: max(1, int(round(value * scale)))
@@ -1915,6 +2124,25 @@ def _render_speed_frame(
         stats_text, font=stats_font, fill=(248, 250, 252, 255),
     )
     return frame
+
+
+def _draw_poster_stats(ImageDraw, frame, layout: dict, stats_text: str) -> None:
+    """Draw compact right-aligned poster stats into the top-right panel."""
+    draw = ImageDraw.Draw(frame, "RGBA")
+    scale = layout["scale"]
+    s = lambda value: max(1, int(round(value * scale)))
+    right = layout["date_x"] + layout["date_w"] - s(44)
+    stats_font = layout["sans_bold"]
+    stats_width = draw.textlength(stats_text, font=stats_font)
+    stats_bbox = draw.textbbox((0, 0), stats_text, font=stats_font)
+    stats_height = stats_bbox[3] - stats_bbox[1]
+    stats_y = (
+        layout["date_y"] + (layout["date_h"] - stats_height) / 2.0 - stats_bbox[1]
+    )
+    draw.text(
+        (right - stats_width, stats_y),
+        stats_text, font=stats_font, fill=(248, 250, 252, 255),
+    )
 
 
 def _draw_stop_annotations(
@@ -2129,13 +2357,15 @@ def generate_heatmap_video(
     stop_min_crossings: int = SPEED_STOP_MIN_CROSSINGS,
     stop_label_limit: int = SPEED_STOP_LABEL_LIMIT,
     stop_max_wait_s: float = SPEED_STOP_MAX_WAIT_S,
+    skip_road_filter: bool = False,
+    valhalla_url: str | None = DEFAULT_VALHALLA_URL,
     progress_callback=None,
 ) -> dict:
     """Render an animated heatmap video of rides accumulating over time.
 
     Without ``year``/``start_year``/``end_year`` all activity years found in
     the archive are included. Posters are rendered separately at very high
-    resolution (16K long edge, DIN/ISO A aspect ratio) in landscape and
+    resolution (32K long edge, DIN/ISO A aspect ratio) in landscape and
     portrait. With ``poster_only=True`` only posters are rendered; no ffmpeg
     encoding or video frames are produced.
     """
@@ -2420,7 +2650,7 @@ def generate_heatmap_video(
         )
         # Poster heat is rendered on a quarter-width grid and upscaled bicubically;
         # the Gaussian brush scales with grid width so routes look identical at any
-        # output resolution without the enormous scatter cost of a full 16K grid.
+        # output resolution without the enormous scatter cost of a full 32K grid.
         poster_grid_width = max(1, poster_width // 4)
         poster_grid_height = max(1, poster_height // 4)
         poster_offsets_x, poster_offsets_y, poster_kernel = _scaled_stamp_kernel(
@@ -2436,10 +2666,26 @@ def generate_heatmap_video(
             poster_offsets_y,
             poster_kernel,
         )
-        poster_base_rgb = build_basemap(
-            poster_viewport, poster_width, poster_height, tile_dir, offline=offline
+        poster_base_image = build_basemap(
+            poster_viewport, poster_width, poster_height, tile_dir,
+            offline=offline, return_rgba=True,
         )
-        poster_base_image = Image.fromarray(poster_base_rgb, "RGB").convert("RGBA")
+        poster_frame = _render_frame(
+            np, Image, ImageDraw,
+            heat=poster_heat,
+            heat_scale=heat_scale,
+            lut=lut,
+            base_image=poster_base_image,
+            static_overlay=None,
+            layout={},
+            frame_width=poster_width,
+            frame_height=poster_height,
+            date_text=None,
+            stats_text=poster_stats_text,
+            progress=1.0,
+            in_place=True,
+        )
+        del poster_heat
         poster_edge_labels = load_edge_destinations(root, years, poster_viewport)
         poster_overlay, poster_layout = _build_static_overlay(
             Image, ImageDraw, ImageFont, poster_width, poster_height,
@@ -2450,21 +2696,12 @@ def generate_heatmap_video(
             include_timeline=False,
             compact_panels=True,
         )
-        poster_frame = _render_frame(
-            np, Image, ImageDraw,
-            heat=poster_heat,
-            heat_scale=heat_scale,
-            lut=lut,
-            base_image=poster_base_image,
-            static_overlay=poster_overlay,
-            layout=poster_layout,
-            frame_width=poster_width,
-            frame_height=poster_height,
-            date_text=None,
-            stats_text=poster_stats_text,
-            progress=1.0,
-        )
+        poster_frame.alpha_composite(poster_overlay)
+        del poster_overlay
+        _draw_poster_stats(ImageDraw, poster_frame, poster_layout, poster_stats_text)
         save_poster_image(poster_frame.convert("RGB"), poster_path)
+        del poster_frame, poster_base_image
+        gc.collect()
         poster_results.append(
             {
                 "path": str(poster_path),
@@ -2480,11 +2717,34 @@ def generate_heatmap_video(
     )
     if not speed_data["samples"]:
         raise RuntimeError(f"no timed samples found for speed poster {year_label}")
-    stop_clusters = cluster_stop_episodes(
-        speed_data["stops"],
-        label_min_avg_s=stop_label_min_s,
-        label_min_crossings=stop_min_crossings,
-    )
+    if skip_road_filter or not valhalla_url:
+        stop_clusters = cluster_stop_episodes(
+            speed_data["stops"],
+            label_min_avg_s=stop_label_min_s,
+            label_min_crossings=stop_min_crossings,
+        )
+        road_filter_info = {
+            "checked": 0,
+            "offroad": 0,
+            "road_crossing": 0,
+            "unknown": 0,
+            "removed_episodes": 0,
+            "removed_wait_s": 0.0,
+            "applied": False,
+        }
+    else:
+        print_progress("Filtering single off-road stops via Valhalla…")
+        kept_stops, stop_clusters, road_filter_info = filter_offroad_single_stops(
+            speed_data["stops"],
+            label_min_avg_s=stop_label_min_s,
+            label_min_crossings=stop_min_crossings,
+            valhalla_url=valhalla_url,
+        )
+        speed_data["stops"] = kept_stops
+        if road_filter_info["removed_wait_s"]:
+            speed_data["time_s"] = max(
+                0.0, speed_data["time_s"] - road_filter_info["removed_wait_s"]
+            )
     stop_report_path = write_stop_report(
         default_stop_report_path(out_path, year_label),
         stop_clusters,
@@ -2541,17 +2801,30 @@ def generate_heatmap_video(
             poster_offsets_y,
             poster_kernel,
         )
-        poster_base_rgb = build_basemap(
+        poster_base_image = build_basemap(
             poster_viewport_speed, poster_width, poster_height, tile_dir,
-            offline=offline,
+            offline=offline, return_rgba=True,
         )
-        poster_base_image = Image.fromarray(poster_base_rgb, "RGB").convert("RGBA")
+        poster_frame = _render_speed_frame(
+            np, Image, ImageDraw,
+            speed_kmh=speed_kmh,
+            support=speed_support,
+            lut=speed_lut,
+            base_image=poster_base_image,
+            static_overlay=None,
+            layout={},
+            frame_width=poster_width,
+            frame_height=poster_height,
+            stats_text=poster_stats_text,
+            in_place=True,
+        )
+        del speed_kmh, speed_support
         poster_edge_labels = load_edge_destinations(
             root, years, poster_viewport_speed
         )
         legend_note_lines = [
             f"Ziffern: Ø Wartezeit ≥ {stop_label_min_s:g} s (≥ {stop_min_crossings}× Stopps)",
-            f"GPX-Zeit inkl. Wartezeit; Pausen > {stop_max_wait_s:g} s zählen nicht.",
+            f"Einzelstopps abseits von Straßen entfernt; Pausen > {stop_max_wait_s:g} s zählen nicht.",
         ]
         poster_overlay, poster_layout = _build_static_overlay(
             Image, ImageDraw, ImageFont, poster_width, poster_height,
@@ -2576,19 +2849,12 @@ def generate_heatmap_video(
             min_crossings=stop_min_crossings,
             label_limit=stop_label_limit,
         )
-        poster_frame = _render_speed_frame(
-            np, Image, ImageDraw,
-            speed_kmh=speed_kmh,
-            support=speed_support,
-            lut=speed_lut,
-            base_image=poster_base_image,
-            static_overlay=poster_overlay,
-            layout=poster_layout,
-            frame_width=poster_width,
-            frame_height=poster_height,
-            stats_text=poster_stats_text,
-        )
+        poster_frame.alpha_composite(poster_overlay)
+        del poster_overlay
+        _draw_poster_stats(ImageDraw, poster_frame, poster_layout, poster_stats_text)
         save_poster_image(poster_frame.convert("RGB"), poster_path)
+        del poster_frame, poster_base_image
+        gc.collect()
         speed_poster_results.append(
             {
                 "path": str(poster_path),
@@ -2617,6 +2883,11 @@ def generate_heatmap_video(
         "stop_report": str(stop_report_path),
         "stop_clusters": len(stop_clusters),
         "stop_labels": primary_speed_poster["stop_labels"],
+        "stop_offroad_removed": road_filter_info["removed_episodes"],
+        "stop_offroad_removed_wait_s": road_filter_info["removed_wait_s"],
+        "road_filter_applied": road_filter_info["applied"],
+        "road_filter_checked": road_filter_info["checked"],
+        "road_filter_unknown": road_filter_info["unknown"],
         "years": years,
         "label": year_label,
         "start_date": start_date.isoformat(),

@@ -652,6 +652,8 @@ def _cmd_video(args: argparse.Namespace) -> int:
         stop_min_crossings=args.stop_min_crossings,
         stop_label_limit=args.stop_label_limit,
         stop_max_wait_s=args.stop_max_wait_s,
+        skip_road_filter=args.skip_road_filter,
+        valhalla_url=args.valhalla_url,
         progress_callback=lambda message: print(message, file=sys.stderr),
     )
     if result.get("speed_poster_only"):
@@ -688,6 +690,16 @@ def _cmd_video(args: argparse.Namespace) -> int:
         print(
             f"  traffic-stop report: {result['stop_report']} "
             f"({result['stop_clusters']} Stopp-Gruppen, {result['stop_episodes']} Wartezeiten)"
+        )
+    if result.get("stop_offroad_removed"):
+        print(
+            f"  off-road single stops removed: {result['stop_offroad_removed']} "
+            f"({result['stop_offroad_removed_wait_s']:.0f} s Wartezeit)"
+        )
+    elif result.get("road_filter_unknown"):
+        print(
+            f"  warning: Valhalla road filter unavailable for "
+            f"{result['road_filter_unknown']} single stops; kept conservatively"
         )
     return 0
 
@@ -1056,11 +1068,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--poster-width", type=int, default=None,
-        help="Poster width in pixels for one orientation (default: 15360 landscape / 10861 portrait).",
+        help="Poster width in pixels for one orientation (default: 30720 landscape / 21722 portrait).",
     )
     p.add_argument(
         "--poster-height", type=int, default=None,
-        help="Poster height in pixels for one orientation (default: 10861 landscape / 15360 portrait).",
+        help="Poster height in pixels for one orientation (default: 21722 landscape / 30720 portrait).",
     )
     p.add_argument(
         "--poster-only", action="store_true",
@@ -1085,6 +1097,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--stop-label-limit", type=int, default=35,
         help="Maximum number of wait-time labels per speed poster (default: 35).",
+    )
+    p.add_argument(
+        "--skip-road-filter", action="store_true",
+        help="Keep single off-road stops instead of removing them via local Valhalla locate.",
+    )
+    p.add_argument(
+        "--valhalla-url", default="http://127.0.0.1:8002",
+        help="Local Valhalla URL for road-crossing check (default: http://127.0.0.1:8002).",
     )
     p.add_argument(
         "--stop-max-wait-s", type=float, default=180.0,

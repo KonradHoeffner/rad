@@ -187,10 +187,10 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   `--crf`, `--preset`, `--half-life-days`, `--duration`, `--fps`, viewport
   flags and `--offline` are available.
 - Posters: both orientations render separately at DIN/ISO A aspect ratio
-  (√2) with a 16K long edge — landscape `15360×10861` (default filename
+  (√2) with a 32K long edge — landscape `30720×21722` (default filename
   `reports/video/<year-or-range>-leipzig-heatmap-poster.jpg`) and portrait
-  `10861×15360` (`...-leipzig-heatmap-poster-portrait.jpg`). They use 2× tile
-  zoom capped at z16, all-time cumulative heat (no time decay), no
+  `21722×30720` (`...-leipzig-heatmap-poster-portrait.jpg`). Their basemap uses tile
+  zoom capped at z17, all-time cumulative heat (no time decay), no
   recent-intensity legend, no bottom timeline rail (still image), compact top
   title/stats panels, routes 30% thinner than video
   (`POSTER_ROUTE_WIDTH_FACTOR = 0.7`, kernel brightness compensated), same
@@ -224,19 +224,31 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   (≤2 km/h, 10–180 s, adjacent episodes within 60 s/50 m merged and dropped if
   >`stop_max_wait_s`), so auto-pause/time gaps up to 180 s count as wait time
   and longer pauses (>180 s, e.g. errands) are ignored. Stops within the home
-  geofence from `commute.yaml` +50 m are excluded. Episodes are clustered
+  geofence from `commute.yaml` +50 m are excluded. Before gridding/clustering,
+  single-crossing stop clusters are checked against the local Valhalla
+  `/locate` service (default `http://127.0.0.1:8002`, bicycle costing,
+  40 m radius) and removed when only off-road uses (`path`, `track`,
+  `footway`, driveway/parking/service_other without road or traffic control)
+  are nearby; nearby `road`/`service_road`/`cycleway` edges or
+  traffic_signal/stop_sign/yield_sign/round_about keep the stop. Repeated
+  off-road stops are kept; missing/unreachable Valhalla leaves stops
+  conservatively in place (`--skip-road-filter` disables the check,
+  `--valhalla-url` overrides the URL). Episodes are clustered
   greedily within 25 m (`cluster_stop_episodes`); recurrent clusters with ≥3
   crossings and average wait ≥20 s are marked, and up to 35 non-overlapping
   pill labels `Ø N s · N×` are placed per poster (red outline at ≥2× threshold,
   amber otherwise). CLI flags: `--speed-poster`, `--speed-poster-only`,
   `--stop-label-min-s` (20), `--stop-min-crossings` (3), `--stop-label-limit`
-  (35), `--stop-max-wait-s` (180). Default `./rad video` renders heat video,
+  (35), `--stop-max-wait-s` (180), `--skip-road-filter`, `--valhalla-url`
+  (default `http://127.0.0.1:8002`). Default `./rad video` renders heat video,
   heat posters and speed posters; `--speed-poster-only` skips video and heat
   posters. CSV contains all clusters with ≥2 crossings (`lat, lon, crossings,
   unique_activities, avg_wait_s, median_wait_s, max_wait_s, total_wait_s,
-  above_threshold`). Real archive data: 1,254 speed-sampled rides, ~1.3M
-  samples, 1,913 daytime stop episodes after filtering, 775 clusters, 249
-  clusters with ≥2 crossings, 133 above the 20 s / 3-crossing label threshold.
+  above_threshold`). Real archive data: 1,255 speed-sampled rides, 1,305,803
+  samples, 1,913 daytime stop episodes before road filtering; the Valhalla
+  off-road check removes 168 single off-road episodes (10,653 s wait), leaving
+  1,745 episodes and 607 clusters (249 clusters with ≥2 crossings, 133 above
+  the 20 s / 3-crossing label threshold).
   Top clusters (excluding home): 51.2997, 12.39915 (77 crossings / 66
   activities, Ø 78.9 s), 51.33337, 12.37460 (48 / 8, Ø 83.2 s), 51.30095,
   12.35941 (39 / 32, Ø 78.9 s). Preview `/tmp/opencode/speed-preview2.jpg`
@@ -287,15 +299,39 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   spreadsheet's "Protokoll" tab), interactive `map.html` +
   `data/map-data.json`, speed histogram and gearing coverage page (`speed.html`:
   Nexus 8 16T/18T with confirmed 38T city chainrings, BBF Vaasa Nexus 3 with
-  assumed 18T cog, GRX 820 40T with 10–45/11–30/11–34, assumed wheel
-  circumferences, comfortable cadence 80–90 rpm, direct 1:1 gear highlighted,
-  covered/between-gears/outside shares; histogram y-axis is moving time in
-  hours per 1 km/h bin while coverage tables count rides; very slow raw rides
-  (< 5 km/h) use pure GPX riding time from 3–80 km/h edges when the filtered
-  track covers ≥ 75 % of reported distance; interactive Leaflet map of the
+  assumed 18T cog, GRX 820 40T with 10–45/11–30/11–34, tire-width-based wheel
+  circumferences from 622 mm bead seat diameter (Rabeneick 47 mm → 2.249 m,
+  BBF 40 mm → 2.205 m, Rose current 44 mm → 2.230 m, Rose 11–30/11–34 32 mm
+  nominal expanding to ~35 mm real → 2.174 m effective), comfortable cadence
+  80–90 rpm, direct 1:1 gear highlighted,
+  covered/between-gears/outside shares; histogram y-axis is time in hours per
+  1 km/h bin of momentary speed (time-weighted coverage shares), from
+  consecutive timestamped GPX point pairs in 0.1 km/h buckets; 1–60 km/h
+  edges with gaps ≤ 1800 s count, stationary <1 km/h and jumps >60 km/h are
+  excluded, and 2 rides without usable GPX timing fall back to activity
+  average speed in all sections; the temporary 5 km/h slow-ride average
+  correction was removed; an intermediate section between all rides and Cossi
+  removes crossing stops and roll-in/acceleration phases (interior stop runs
+  ≤ 2 km/h lasting 3–300 s, plus contiguous edges < 15 km/h before/after);
+  archive result removes 25,717 stops / 83.0 h from 873.4 h (790.5 h remain),
+  Rose GRX 10–45 matching coverage 63.2/7.8/29.0 % → 81.1/10.7/8.2 %; a fourth
+  section before Cossi models cycling power (rolling resistance from cached
+  Valhalla surfaces for 181 rides else asphalt, aero cW·A 0.50/0.36 m²,
+  slope from GPX elevation or cached SRTM/Skadi DEM tiles in gitignored
+  `work/elevation/N*E*.hgt.gz` (1,102 rides without GPX elevation filled;
+  ±100 m smoothing, so city Timeline rides are not treated flat while Rose
+  rides have elevation), mass 81 kg rider with clothes + 5 kg backpack +
+  17/15/10 kg Rabeneick/BBF/Rose, efficiency 85 % city hub gears / 97 % Rose
+  derailleur, both waxed, no acceleration) and drops sections below a fixed
+  50 W (~25 % of an assumed 200 W threshold power), leaving 391.0 h and
+  matching Rose coverage 86.4/12.3/1.2 %; interactive Leaflet map of the
   segment and detected laps with ride selector, playback, live speed/gear/80–90
   rpm comfort (geometry in tracked `data/cospudener-segment.json`, sidecar
-  `site/data/speed-map.json`); repeated below for
+  `site/data/speed-map.json`); directly below also a race playback panel with
+  all laps at once and no gearing, Rose purple shades and Rabeneick blue to
+  black; both playback panels include fullscreen buttons (Fullscreen API on
+  the panel, Leaflet `invalidateSize` after resize);
+  repeated below for
   full Cospudener See laps extracted from GPX between consecutive closest
   passages of the Strava segment `Cossi gegen Uhrzeiger proper` (13701058)
   start/end at the Buszubringer (9.5–12 km counterclockwise loops, lap average
@@ -379,7 +415,7 @@ result.
       the pre-Strava 749-ride archive) or mark them historical; re-run
       `./rad clusters` variants as needed.
 - [ ] Approve the poster layout and render any desired final video cut; render
-      and inspect the new landscape `15360×10861` and portrait `10861×15360`
+      and inspect the new landscape `30720×21722` and portrait `21722×30720`
       posters locally (no DIN A presets remain).
 - [ ] Keep `reports/<year>.md`, `data/<year>.csv` and source/docs in sync
       after data changes (`./rad stats --year YYYY`, `./rad validate`).
