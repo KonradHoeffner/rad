@@ -331,6 +331,29 @@ def _cmd_map(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_fetch_osm(args: argparse.Namespace) -> int:
+    from .game import build_game_route, build_school_route
+    from .osm3d import fetch_osm_cache
+
+    root = _repo(args)
+    routes = (
+        ("cossi", build_game_route(root)),
+        ("school", build_school_route(root)),
+    )
+    for key, route in routes:
+        points = [[p[0], p[1]] for p in (route.get("points") or [])]
+        if len(points) < 2:
+            print(f"{key}: no route points, skipped")
+            continue
+        result = fetch_osm_cache(root, key, points, refresh=args.refresh)
+        print(
+            f"{key}: {result['elements']} OSM elements "
+            f"({'cached' if result['cached'] else 'fetched'}) -> {result['path']}"
+        )
+    print("OSM geometry cache written under work/osm/ (gitignored).")
+    return 0
+
+
 def _cmd_site(args: argparse.Namespace) -> int:
     root = _repo(args)
     out = Path(args.out).expanduser().resolve() if args.out else root / "site"
@@ -882,6 +905,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--heat-spacing-m", type=float, default=35.0,
                    help="Distance between heat sample points (default: 35 m).")
     p.set_defaults(func=_cmd_map)
+
+    p = sub.add_parser(
+        "fetch-osm",
+        help="Fetch real OpenStreetMap buildings, roads, rails, water and trees around the game routes.",
+    )
+    p.add_argument("--refresh", action="store_true", help="Re-download cached OSM data.")
+    p.set_defaults(func=_cmd_fetch_osm)
 
     p = sub.add_parser(
         "site",

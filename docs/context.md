@@ -330,8 +330,25 @@ Repairing a GPX gap grows moving time but does not change elapsed wall time.
   `site/data/speed-map.json`); directly below also a race playback panel with
   all laps at once and no gearing, Rose purple shades and Rabeneick blue to
   black; both playback panels include fullscreen buttons (Fullscreen API on
-  the panel, Leaflet `invalidateSize` after resize);
-  repeated below for
+  the panel, Leaflet `invalidateSize` after resize); the site also includes a
+  3D Cossi lap game
+  (`game.html` + `data/cossi-game.json`, route from
+  `data/cospudener-segment.json` with DEM elevations): first-person canvas,
+  bike choice, 200 W CP / 18 kJ W′ stamina, power/rolling/aero/gravity
+  physics, bicycle steering/grip model, braking with ↓ or numpad 5 for player
+  2, crash into buildings with automatic remount after ~1.6 s, falling into
+  the Cossi lake requiring swimming back and climbing out, optional
+  two-player splitscreen with mutual rider visibility, 38 recorded GPX laps as
+  AI opponents from `data/speed-map.json`, cached Esri satellite ground with
+  real DEM heightfield, and real OpenStreetMap geometries (buildings with
+  heights and pitched roofs, roads, paths, tram rails, trees; `./rad fetch-osm`
+  caches under gitignored `work/osm/`) plus landmarks including Pier 1,
+  Aussichtsturm, Belantis-Pyramide, Kraftwerk Lippendorf, Messe-M and
+  Völkerschlachtdenkmal; the same 3D game is available for the school route
+  (`school.html` + `data/school-game.json`, tracked `data/school-route.json`
+  home → Werner-Vogel-Schulzentrum, ~4.56 km, no lake, no invented trees, real
+  DEM terrain and OSM building footprints/roads/tram rails, same
+  controls/physics/splitscreen); repeated below for
   full Cospudener See laps extracted from GPX between consecutive closest
   passages of the Strava segment `Cossi gegen Uhrzeiger proper` (13701058)
   start/end at the Buszubringer (9.5–12 km counterclockwise loops, lap average

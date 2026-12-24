@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 from .bike_estimation import effective_bike_map
 from .bikes import load_bikes
+from .game import build_game_route, build_satellite_ground, build_school_route, game_html
 from .mapapp import _map_html, build_map_data
 from .model import load_activities, local_start
 from .speed import write_speed_page
@@ -317,6 +318,8 @@ footer { margin-top:42px; color:var(--muted); font-size:.8rem; }
   <nav class="grid">
     <a class="card" href="map.html"><strong>Interaktive Heatmap</strong><span>Alle aufgezeichneten Fahrten als Häufigkeitskarte; Fahrten anklicken für Details.</span></a>
     <a class="card" href="speed.html"><strong>Tempo &amp; Übersetzung</strong><span>Geschwindigkeitshistogramm und Abdeckung durch Nexus 8 bzw. GRX 820.</span></a>
+    <a class="card" href="game.html"><strong>Cossi-Rennen 3D</strong><span>Die Cossi-Runde in 3D abfahren: Leistung, W′-Reserve, Wendekreis und Grip.</span></a>
+    <a class="card" href="school.html"><strong>Schulweg-Rennen 3D</strong><span>Unser Schulweg in 3D: Leistung, W′-Reserve, Wendekreis und Grip.</span></a>
     __GALLERY_LINK__
     __REPORT_CARD__
   </nav>
@@ -481,6 +484,43 @@ def build_site(
         encoding="utf-8",
     )
     speed_result = write_speed_page(root, out / "speed.html")
+    game_route = build_game_route(root)
+    game_ground = build_satellite_ground(
+        root,
+        game_route.get("points") or [],
+        out / "data" / "cossi-ground.jpg",
+        "data/cossi-ground.jpg",
+    )
+    if game_ground:
+        game_route["ground"] = game_ground
+    game_data_path = out / "data" / "cossi-game.json"
+    game_data_path.parent.mkdir(parents=True, exist_ok=True)
+    game_data_path.write_text(
+        json.dumps(game_route, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    (out / "game.html").write_text(
+        game_html("cossi", length_km=game_route["length_km"]),
+        encoding="utf-8",
+    )
+    school_route = build_school_route(root)
+    school_ground = build_satellite_ground(
+        root,
+        school_route.get("points") or [],
+        out / "data" / "school-ground.jpg",
+        "data/school-ground.jpg",
+    )
+    if school_ground:
+        school_route["ground"] = school_ground
+    school_data_path = out / "data" / "school-game.json"
+    school_data_path.write_text(
+        json.dumps(school_route, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    (out / "school.html").write_text(
+        game_html("school", length_km=school_route["length_km"]),
+        encoding="utf-8",
+    )
 
     stats = _collect_stats(root, as_of=as_of)
     report_paths = _report_files(root)
@@ -502,5 +542,9 @@ def build_site(
         "map_bytes": map_path.stat().st_size,
         "speed_rides": speed_result["rides"],
         "speed_bytes": speed_result["bytes"],
+        "game_points": len(game_route.get("points") or []),
+        "school_game_points": len(school_route.get("points") or []),
+        "game_ground": bool(game_ground),
+        "school_ground": bool(school_ground),
         "active_bikes": len(stats["active_bikes"]),
     }

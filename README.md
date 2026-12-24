@@ -214,8 +214,21 @@ generated output: an overview with ride/km totals, a dashboard of active bikes
 (total km including estimated bike assignments, chain km since last
 waxing/replacement and last waxing date), year cards, an interactive Leaflet
 heatmap (`map.html`) using prebuilt map data, a speed histogram and gearing
-coverage page (`speed.html`), and all
-`reports/**/*.md` reports rendered
+coverage page (`speed.html`), a 3D Cossi lap game (`game.html` +
+`data/cossi-game.json` with real DEM terrain and landmark elevations;
+power/W′ stamina, realistic bicycle steering and grip, braking with ↓ or
+numpad 5 for player 2, lake fall/swim/climb-back, 38 recorded GPX lap tracks
+as AI opponents from `data/speed-map.json`, mutual visibility in two-player
+splitscreen, satellite ground from cached Esri tiles, real OpenStreetMap
+building footprints with heights and pitched roofs, OSM roads/paths/tram
+rails/trees, plus landmarks including Pier 1, Aussichtsturm,
+Belantis-Pyramide, Kraftwerk Lippendorf, Messe-M and Völkerschlachtdenkmal),
+the same 3D game for the school route home → Werner-Vogel-Schulzentrum
+(`school.html` + `data/school-game.json`, route from tracked
+`data/school-route.json`; city buildings with windows, bridges, cars, trams,
+buses, pedestrians, traffic lights, crosswalks, side streets, bike paths and
+rails on real DEM heights, without invented trees; same controls and
+splitscreen), and all `reports/**/*.md` reports rendered
 client-side (plus links to the existing cluster gallery and plots). The
 dashboard reads per-bike `maintenance` (`last_waxed`, `chain_installed`) from
 `bikes.yaml`; those dates come from the private bike spreadsheet's "Protokoll"
@@ -268,6 +281,11 @@ in shades of purple, Rabeneick in blue, dark blue and black. Both playback
 panels have a fullscreen button that expands the whole panel and resizes the
 Leaflet map. The generated `site/` directory
 is gitignored.
+
+Real OSM game geometry is fetched once via `./rad fetch-osm` and cached under
+the gitignored `work/osm/` directory (attribution © OpenStreetMap-Mitwirkende,
+ODbL); the site build falls back to procedural geometry when the cache is
+absent.
 
 `.github/workflows/pages.yml` builds `site/` and deploys it as a GitHub Pages
 artifact on pushes to `master` or manual dispatch; no generated site files need

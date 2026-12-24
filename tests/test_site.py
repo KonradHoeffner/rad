@@ -66,6 +66,22 @@ class SiteTests(unittest.TestCase):
                 "2026-05-02T1000-strava-1",
                 [TrackPoint(51.340, 12.370, time=when), TrackPoint(51.341, 12.375, time=when)],
             )
+            (root / "data").mkdir(parents=True, exist_ok=True)
+            (root / "data" / "school-route.json").write_text(
+                json.dumps(
+                    {
+                        "name": "Schulweg: Home → Werner-Vogel-Schulzentrum",
+                        "length_km": 0.3,
+                        "points": [
+                            [51.3306, 12.4085],
+                            [51.3280, 12.4040],
+                            [51.3250, 12.4000],
+                            [51.3220, 12.3990],
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
             reports = root / "reports"
             (reports / "clusters" / "2026-all").mkdir(parents=True)
             (reports / "video").mkdir(parents=True)
@@ -96,6 +112,81 @@ class SiteTests(unittest.TestCase):
             self.assertIn("Shimano Nexus 8", speed_html)
             self.assertIn("Shimano GRX 820", speed_html)
             self.assertEqual(result["speed_rides"], 1)
+            self.assertIn('href="game.html"', index)
+            self.assertTrue((out / "game.html").is_file())
+            game_html = (out / "game.html").read_text(encoding="utf-8")
+            self.assertIn("Cossi-Rennen 3D", game_html)
+            self.assertIn("WHEELBASE_M", game_html)
+            self.assertIn("GRIP_GRASS", game_html)
+            self.assertIn("hud-lean", game_html)
+            self.assertIn("mode-select", game_html)
+            self.assertIn("Zweispieler-Splitscreen", game_html)
+            self.assertIn("hud-p2", game_html)
+            self.assertIn("Numpad8", game_html)
+            self.assertIn("Numpad4", game_html)
+            self.assertIn("game-gl", game_html)
+            self.assertIn("data/speed-map.json", game_html)
+            self.assertIn("ROSE_PALETTE", game_html)
+            self.assertIn("RABENEICK_PALETTE", game_html)
+            self.assertIn("aiOpponents", game_html)
+            self.assertIn("initSatellite", game_html)
+            self.assertIn("renderGroundViewport", game_html)
+            for marker in (
+                "Völkerschlachtdenkmal", "Messe-M", "Pier 1", "Belantis-Pyramide",
+                "Kraftwerk", "Aussichtsturm", "inWater", "climbing", "SWIM_SIDE_SPEED",
+                "drawBox3D", "cityBuildings", "trafficLights", "sideStreets", "bridges",
+                "bridgeSpecs", "tram", "pedestrian", "Zebrastreifen", "Radwege",
+                "crashed", "Numpad5", "brake", "terrainHeight",
+                "terrainElevation", "groundHeightTexture",
+                "drawPolyBuilding", "osmBuildings", "drawOsmGround",
+                "drawOsmRails", "OpenStreetMap",
+            ):
+                self.assertIn(marker, game_html)
+            game_data = json.loads((out / "data" / "cossi-game.json").read_text(encoding="utf-8"))
+            self.assertIn("points", game_data)
+            self.assertIn("length_km", game_data)
+            self.assertIn("terrain", game_data)
+            self.assertIn("landmark_elevations", game_data)
+            self.assertIn("osm", game_data)
+            if game_data.get("terrain"):
+                self.assertEqual(game_data["terrain"]["cols"], 49)
+                self.assertEqual(game_data["terrain"]["rows"], 49)
+                self.assertEqual(len(game_data["terrain"]["elevations"]), 49)
+            self.assertEqual(result["game_points"], len(game_data["points"]))
+            self.assertIn('href="school.html"', index)
+            self.assertTrue((out / "school.html").is_file())
+            school_html = (out / "school.html").read_text(encoding="utf-8")
+            self.assertIn("Schulweg-Rennen 3D", school_html)
+            self.assertIn("Schulweg geschafft", school_html)
+            self.assertIn("WHEELBASE_M", school_html)
+            self.assertIn("GRIP_GRASS", school_html)
+            self.assertIn("hud-lean", school_html)
+            self.assertIn("mode-select", school_html)
+            self.assertIn("Zweispieler-Splitscreen", school_html)
+            self.assertIn("hud-p2", school_html)
+            self.assertIn("Numpad8", school_html)
+            self.assertIn("Numpad4", school_html)
+            self.assertIn("data/school-game.json", school_html)
+            self.assertIn("game-gl", school_html)
+            self.assertIn("initSatellite", school_html)
+            self.assertIn("renderGroundViewport", school_html)
+            for marker in (
+                "Völkerschlachtdenkmal", "Messe-M", "cityBuildings", "trafficLights",
+                "sideStreets", "bridges", "tram", "pedestrian", "Zebrastreifen",
+                "Radwege", "Schienen", "crashed", "Numpad5", "terrainHeight",
+                "drawPolyBuilding", "osmBuildings", "drawOsmGround",
+                "drawOsmRails", "OpenStreetMap",
+            ):
+                self.assertIn(marker, school_html)
+            school_data = json.loads(
+                (out / "data" / "school-game.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(len(school_data["points"]), 4)
+            self.assertAlmostEqual(school_data["length_km"], 0.3)
+            self.assertIn("terrain", school_data)
+            self.assertIn("landmark_elevations", school_data)
+            self.assertIn("osm", school_data)
+            self.assertEqual(result["school_game_points"], len(school_data["points"]))
 
             map_html = (out / "map.html").read_text(encoding="utf-8")
             self.assertIn('fetch("data/map-data.json")', map_html)
